@@ -174456,7 +174456,7 @@
     },
     {
       "name": "Salis-Arcana",
-      "latest_version": "1.1.71-GTNH",
+      "latest_version": "1.1.72-GTNH",
       "private": false,
       "versions": [
         {
@@ -175000,6 +175000,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.1.56-GTNH-pre",
+          "changelog": "**Full Changelog**: https://github.com/GTNewHorizons/Salis-Arcana/compare/1.1.55-GTNH...1.1.56-GTNH-pre\n",
+          "prerelease": false,
+          "tagged_at": "2026-05-07T14:48:41+00:00",
+          "filename": "salisarcana-1.1.56-GTNH-pre.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Salis-Arcana/releases/assets/414479857",
+          "browser_download_url": "https://github.com/GTNewHorizons/Salis-Arcana/releases/download/1.1.56-GTNH-pre/salisarcana-1.1.56-GTNH-pre.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.1.57-GTNH",
           "changelog": "**Full Changelog**: https://github.com/GTNewHorizons/Salis-Arcana/compare/1.1.55-GTNH...1.1.57-GTNH\n",
           "prerelease": false,
@@ -175147,6 +175157,16 @@
           "filename": "salisarcana-1.1.71-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Salis-Arcana/releases/assets/539894801",
           "browser_download_url": "https://github.com/GTNewHorizons/Salis-Arcana/releases/download/1.1.71-GTNH/salisarcana-1.1.71-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.1.72-GTNH",
+          "changelog": "## What's Changed\n* Adapt to GTNH TC Wands api changes by @koolkrafter5 in https://github.com/GTNewHorizons/Salis-Arcana/pull/11\n\n## New Contributors\n* @koolkrafter5 made their first contribution in https://github.com/GTNewHorizons/Salis-Arcana/pull/11\n\n**Full Changelog**: https://github.com/GTNewHorizons/Salis-Arcana/compare/1.1.71-GTNH...1.1.72-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-11-28T05:56:07+00:00",
+          "filename": "salisarcana-1.1.72-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Salis-Arcana/releases/assets/803435098",
+          "browser_download_url": "https://github.com/GTNewHorizons/Salis-Arcana/releases/download/1.1.72-GTNH/salisarcana-1.1.72-GTNH.jar",
           "extra_assets": []
         }
       ],
