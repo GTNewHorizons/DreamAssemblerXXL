@@ -845,10 +845,11 @@ Mod is client-side only.
 >* Revert "Make Minor Version Bumps Legal (#161)" by @UltraProdigy in https://github.com/GTNewHorizons/Galaxy-Space-GTNH/pull/162 (1.1.146-GTNH)
 >* Make Minor Version Bumps Legal by @UltraProdigy in https://github.com/GTNewHorizons/Galaxy-Space-GTNH/pull/161 (1.1.145-GTNH)
 
-# Updated - Gravitation-Suite-Neo - 1.3.16 --> 1.4.0
-**Full Changelog**: https://github.com/GTNewHorizons/Gravitation-Suite-Neo/compare/1.3.16...1.4.0
+# Updated - Gravitation-Suite-Neo - 1.3.16 --> 1.4.1
+**Full Changelog**: https://github.com/GTNewHorizons/Gravitation-Suite-Neo/compare/1.3.16...1.4.1
 
 ## What's Changed:
+>* Refactor chat message localization by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Gravitation-Suite-Neo/pull/40 (1.4.1)
 >* Delete ru_RU.lang by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Gravitation-Suite-Neo/pull/38 (1.4.0)
 
 # Updated - GregoryTweaksForCrafting - 1.0.3 --> 1.1.0
