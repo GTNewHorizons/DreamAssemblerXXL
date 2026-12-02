@@ -1,11 +1,11 @@
 {
   "version": "previous_daily",
   "last_version": "previous_daily",
-  "last_updated": "2026-11-29T12:12:28.403957+00:00",
+  "last_updated": "2026-11-30T14:00:53.158304+00:00",
   "config": "2.10.0-nightly-2026-11-27-02",
   "github_mods": {
     "AdventureBackpack2": {
-      "version": "1.5.1-GTNH",
+      "version": "1.5.2-GTNH",
       "side": "BOTH"
     },
     "AFSU": {
@@ -57,7 +57,7 @@
       "side": "BOTH"
     },
     "Binnie": {
-      "version": "2.7.0",
+      "version": "2.7.1",
       "side": "BOTH"
     },
     "BlockLimiter": {
@@ -97,7 +97,7 @@
       "side": "BOTH"
     },
     "Chisel": {
-      "version": "2.18.5-GTNH",
+      "version": "2.18.6-GTNH",
       "side": "BOTH"
     },
     "ChiselTones": {
@@ -133,7 +133,7 @@
       "side": "CLIENT"
     },
     "Draconic-Evolution": {
-      "version": "1.6.3-GTNH",
+      "version": "1.6.4-GTNH",
       "side": "BOTH"
     },
     "Electro-Magic-Tools": {
@@ -201,7 +201,7 @@
       "side": "BOTH"
     },
     "GT5-Unofficial": {
-      "version": "5.09.55.46",
+      "version": "5.09.55.47",
       "side": "BOTH"
     },
     "GTNH-TC-Wands": {
@@ -209,7 +209,7 @@
       "side": "BOTH"
     },
     "GTNHLib": {
-      "version": "0.12.11",
+      "version": "0.12.12",
       "side": "BOTH"
     },
     "Hardcore-Ender-Expansion": {
@@ -221,7 +221,7 @@
       "side": "BOTH"
     },
     "Hodgepodge": {
-      "version": "2.8.14",
+      "version": "2.8.15",
       "side": "BOTH"
     },
     "HoloInventory": {
@@ -245,7 +245,7 @@
       "side": "BOTH"
     },
     "InGame-Info-XML": {
-      "version": "2.10.2",
+      "version": "2.10.3",
       "side": "BOTH"
     },
     "ironchest": {
@@ -333,7 +333,7 @@
       "side": "BOTH"
     },
     "NotEnoughItems": {
-      "version": "2.9.21-GTNH",
+      "version": "2.9.22-GTNH",
       "side": "BOTH"
     },
     "Nuclear-Control": {
@@ -681,7 +681,7 @@
       "side": "BOTH"
     },
     "Angelica": {
-      "version": "2.2.47",
+      "version": "2.2.49",
       "side": "CLIENT"
     },
     "AkashicTome": {
@@ -709,7 +709,7 @@
       "side": "BOTH"
     },
     "Et-Futurum-Requiem": {
-      "version": "2.7.6-GTNH",
+      "version": "2.7.7-GTNH",
       "side": "BOTH"
     },
     "IronTankMinecarts": {
@@ -833,11 +833,11 @@
       "side": "BOTH"
     },
     "Applied-Energistics-2-NH": {
-      "version": "1.0.16",
+      "version": "1.0.17",
       "side": "BOTH"
     },
     "Dashboard": {
-      "version": "1.0.27",
+      "version": "1.0.28",
       "side": "CLIENT"
     },
     "TaskNH": {
@@ -845,7 +845,7 @@
       "side": "BOTH"
     },
     "PlanNH": {
-      "version": "0.3.4",
+      "version": "0.3.5",
       "side": "CLIENT"
     },
     "Tempora": {
