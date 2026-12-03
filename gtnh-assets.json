@@ -20025,7 +20025,7 @@
     },
     {
       "name": "Applied-Energistics-2-NH",
-      "latest_version": "1.0.18",
+      "latest_version": "1.0.20",
       "private": false,
       "versions": [
         {
@@ -20216,6 +20216,26 @@
           "filename": "appliedenergistics2-1.0.18.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/819219681",
           "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.18/appliedenergistics2-1.0.18.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.19",
+          "changelog": "## What's Changed\n* Move CPU screen state colors into textures by @Ranzuu in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/82\n\n## New Contributors\n* @Ranzuu made their first contribution in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/82\n\n**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.18...1.0.19\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-03T13:35:01+00:00",
+          "filename": "appliedenergistics2-1.0.19.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/827343549",
+          "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.19/appliedenergistics2-1.0.19.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.20",
+          "changelog": "## What's Changed\n* make super stock replenisher appear in nei when using ssr by @MLGfruitshoot in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/89\n\n## New Contributors\n* @MLGfruitshoot made their first contribution in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/89\n\n**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.19...1.0.20\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-03T16:09:53+00:00",
+          "filename": "appliedenergistics2-1.0.20.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/827944811",
+          "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.20/appliedenergistics2-1.0.20.jar",
           "extra_assets": []
         }
       ],
@@ -36517,7 +36537,7 @@
     },
     {
       "name": "BetterQuesting",
-      "latest_version": "3.9.5-GTNH",
+      "latest_version": "3.9.6-GTNH",
       "private": false,
       "versions": [
         {
@@ -38758,6 +38778,16 @@
           "filename": "BetterQuesting-3.9.5-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/BetterQuesting/releases/assets/813224699",
           "browser_download_url": "https://github.com/GTNewHorizons/BetterQuesting/releases/download/3.9.5-GTNH/BetterQuesting-3.9.5-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "3.9.6-GTNH",
+          "changelog": "## What's Changed\n* cache server quest definitions on the client by @Pxx500 in https://github.com/GTNewHorizons/BetterQuesting/pull/287\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/BetterQuesting/compare/3.9.5-GTNH...3.9.6-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-03T13:33:59+00:00",
+          "filename": "BetterQuesting-3.9.6-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/BetterQuesting/releases/assets/827339023",
+          "browser_download_url": "https://github.com/GTNewHorizons/BetterQuesting/releases/download/3.9.6-GTNH/BetterQuesting-3.9.6-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -41509,7 +41539,7 @@
     },
     {
       "name": "BloodMagic",
-      "latest_version": "1.10.2",
+      "latest_version": "1.10.3",
       "private": false,
       "versions": [
         {
@@ -42910,6 +42940,16 @@
           "filename": "BloodMagic-1.10.2.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/BloodMagic/releases/assets/824132455",
           "browser_download_url": "https://github.com/GTNewHorizons/BloodMagic/releases/download/1.10.2/BloodMagic-1.10.2.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.10.3",
+          "changelog": "## What's Changed\n* Fix Attuned Crystal rclick by @czqwq in https://github.com/GTNewHorizons/BloodMagic/pull/161\n\n## New Contributors\n* @czqwq made their first contribution in https://github.com/GTNewHorizons/BloodMagic/pull/161\n\n**Full Changelog**: https://github.com/GTNewHorizons/BloodMagic/compare/1.10.2...1.10.3\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-03T13:34:03+00:00",
+          "filename": "BloodMagic-1.10.3.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/BloodMagic/releases/assets/827339288",
+          "browser_download_url": "https://github.com/GTNewHorizons/BloodMagic/releases/download/1.10.3/BloodMagic-1.10.3.jar",
           "extra_assets": []
         }
       ],
@@ -55666,7 +55706,7 @@
     },
     {
       "name": "Electro-Magic-Tools",
-      "latest_version": "1.8.2",
+      "latest_version": "1.8.3",
       "private": false,
       "versions": [
         {
@@ -56867,6 +56907,16 @@
           "filename": "EMT-1.8.2.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Electro-Magic-Tools/releases/assets/732802404",
           "browser_download_url": "https://github.com/GTNewHorizons/Electro-Magic-Tools/releases/download/1.8.2/EMT-1.8.2.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.8.3",
+          "changelog": "## What's Changed\n* Allow Both Electric Boots of Traveller (Nano and Quantum) to mitigate part of damage when missing energy for the full mitigation by @BoringDolphin312 in https://github.com/GTNewHorizons/Electro-Magic-Tools/pull/125\n\n## New Contributors\n* @BoringDolphin312 made their first contribution in https://github.com/GTNewHorizons/Electro-Magic-Tools/pull/125\n\n**Full Changelog**: https://github.com/GTNewHorizons/Electro-Magic-Tools/compare/1.8.2...1.8.3\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-03T13:33:43+00:00",
+          "filename": "EMT-1.8.3.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Electro-Magic-Tools/releases/assets/827337986",
+          "browser_download_url": "https://github.com/GTNewHorizons/Electro-Magic-Tools/releases/download/1.8.3/EMT-1.8.3.jar",
           "extra_assets": []
         }
       ],
@@ -72422,7 +72472,7 @@
     },
     {
       "name": "GT5-Unofficial",
-      "latest_version": "5.09.55.51",
+      "latest_version": "5.09.55.52",
       "private": false,
       "versions": [
         {
@@ -100764,6 +100814,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/824137194",
           "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.51/gregtech-5.09.55.51.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.52",
+          "changelog": "## What's Changed\n* Port Nanochip Assembly Complex and PCB Factory tooltips to markdown by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8713\n* add tank-style controls to Super and Quantum Chests by @Pxx500 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8748\n* Port MTEAdvEBF to MTEExtendedPowerMultiBlockBase by @Angry3vilbot in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9002\n* Port MTEAdvDistillationTower to MTEExtendedPowerMultiBlockBase by @Angry3vilbot in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9000\n* Port Void Miner tooltips to markdown by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9007\n* Port the Quadcell Plasma Collider tooltip to markdown by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9006\n* Port MTEAdvHeatExchanger to MTEExtendedPowerMultiBlockBase by @Angry3vilbot in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9003\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.51...5.09.55.52\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-03T13:35:28+00:00",
+          "filename": "gregtech-5.09.55.52.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/827345406",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.52/gregtech-5.09.55.52.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -103726,7 +103786,7 @@
     },
     {
       "name": "GTNHLib",
-      "latest_version": "0.12.13",
+      "latest_version": "0.12.14",
       "private": false,
       "versions": [
         {
@@ -106917,6 +106977,16 @@
           "filename": "gtnhlib-0.12.13.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/GTNHLib/releases/assets/814733022",
           "browser_download_url": "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.12.13/gtnhlib-0.12.13.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.12.14",
+          "changelog": "## What's Changed\n* fix invalid client class mixin registered on server MixinRenderBlocks_FlowerPot by @Alexdoru in https://github.com/GTNewHorizons/GTNHLib/pull/544\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GTNHLib/compare/0.12.13...0.12.14\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-03T13:44:35+00:00",
+          "filename": "gtnhlib-0.12.14.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GTNHLib/releases/assets/827380437",
+          "browser_download_url": "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.12.14/gtnhlib-0.12.14.jar",
           "extra_assets": []
         }
       ],
@@ -113616,7 +113686,7 @@
     },
     {
       "name": "Hodgepodge",
-      "latest_version": "2.8.17",
+      "latest_version": "2.8.18",
       "private": false,
       "versions": [
         {
@@ -120267,6 +120337,16 @@
           "filename": "hodgepodge-2.8.17.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Hodgepodge/releases/assets/821660493",
           "browser_download_url": "https://github.com/GTNewHorizons/Hodgepodge/releases/download/2.8.17/hodgepodge-2.8.17.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.8.18",
+          "changelog": "## What's Changed\n* Optimize mob loot for high level looting by @Alexdoru in https://github.com/GTNewHorizons/Hodgepodge/pull/1088\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.8.17...2.8.18\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-03T16:09:50+00:00",
+          "filename": "hodgepodge-2.8.18.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Hodgepodge/releases/assets/827944553",
+          "browser_download_url": "https://github.com/GTNewHorizons/Hodgepodge/releases/download/2.8.18/hodgepodge-2.8.18.jar",
           "extra_assets": []
         }
       ],
@@ -136345,7 +136425,7 @@
     },
     {
       "name": "MatterManipulator",
-      "latest_version": "0.2.7-GTNH",
+      "latest_version": "0.2.8-GTNH",
       "private": false,
       "versions": [
         {
@@ -137606,6 +137686,16 @@
           "filename": "matter-manipulator-0.2.7-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/MatterManipulator/releases/assets/819223998",
           "browser_download_url": "https://github.com/GTNewHorizons/MatterManipulator/releases/download/0.2.7-GTNH/matter-manipulator-0.2.7-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.2.8-GTNH",
+          "changelog": "## What's Changed\n* Prevent exact same block to take up place-budget by @Azusfin in https://github.com/GTNewHorizons/MatterManipulator/pull/139\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/MatterManipulator/compare/0.2.7-GTNH...0.2.8-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-03T13:34:06+00:00",
+          "filename": "matter-manipulator-0.2.8-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/MatterManipulator/releases/assets/827339617",
+          "browser_download_url": "https://github.com/GTNewHorizons/MatterManipulator/releases/download/0.2.8-GTNH/matter-manipulator-0.2.8-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -167570,7 +167660,7 @@
     },
     {
       "name": "OpenComputers",
-      "latest_version": "1.13.2-GTNH",
+      "latest_version": "1.13.3-GTNH",
       "private": false,
       "versions": [
         {
@@ -169381,6 +169471,16 @@
           "filename": "OpenComputers-1.13.2-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/OpenComputers/releases/assets/780624465",
           "browser_download_url": "https://github.com/GTNewHorizons/OpenComputers/releases/download/1.13.2-GTNH/OpenComputers-1.13.2-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.13.3-GTNH",
+          "changelog": "## What's Changed\n* Fix AE2 crafting requests from computers being cancelled on reload by @Maselkov in https://github.com/GTNewHorizons/OpenComputers/pull/239\n* Add ignoreMissing and lite options to Craftable.request by @Maselkov in https://github.com/GTNewHorizons/OpenComputers/pull/246\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/OpenComputers/compare/1.13.2-GTNH...1.13.3-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-03T13:34:47+00:00",
+          "filename": "OpenComputers-1.13.3-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/OpenComputers/releases/assets/827342646",
+          "browser_download_url": "https://github.com/GTNewHorizons/OpenComputers/releases/download/1.13.3-GTNH/OpenComputers-1.13.3-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -194572,7 +194672,7 @@
     },
     {
       "name": "TinkersConstruct",
-      "latest_version": "1.15.4-GTNH",
+      "latest_version": "1.15.5-GTNH",
       "private": false,
       "versions": [
         {
@@ -197603,6 +197703,16 @@
           "filename": "TConstruct-1.15.4-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/TinkersConstruct/releases/assets/824154384",
           "browser_download_url": "https://github.com/GTNewHorizons/TinkersConstruct/releases/download/1.15.4-GTNH/TConstruct-1.15.4-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.15.5-GTNH",
+          "changelog": "## What's Changed\n* Fix: Hunger is relieved only when dealing damage. by @Viptunbeqwfwew in https://github.com/GTNewHorizons/TinkersConstruct/pull/368\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/TinkersConstruct/compare/1.15.4-GTNH...1.15.5-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-03T13:34:14+00:00",
+          "filename": "TConstruct-1.15.5-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/TinkersConstruct/releases/assets/827340135",
+          "browser_download_url": "https://github.com/GTNewHorizons/TinkersConstruct/releases/download/1.15.5-GTNH/TConstruct-1.15.5-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -207868,6 +207978,6 @@
   ],
   "latest_experimental": 141,
   "latest_successful_experimental": 141,
-  "latest_daily": 868,
-  "latest_successful_daily": 868
+  "latest_daily": 869,
+  "latest_successful_daily": 869
 }
