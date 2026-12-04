@@ -646,10 +646,17 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23 (1.1.0)
 >* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24 (1.1.0)
 
-# Updated - GT5-Unofficial - 5.09.54.277 --> 5.09.55.52
-**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.277...5.09.55.52
+# Updated - GT5-Unofficial - 5.09.54.277 --> 5.09.55.54
+**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.277...5.09.55.54
 
 ## What's Changed:
+>* Fix DEFC Fusion Casing Tier Requirements by @GreatBrandon in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9010 (5.09.55.54)
+>* Fix hardcoded NEI recipe info by @shironakoushi in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8578 (5.09.55.54)
+>* Port MTEPowerSubStation to MTEExtendedPowerMultiBlockBase by @Angry3vilbot in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8995 (5.09.55.53)
+>* remove gtpp base class by @Sanduhr32 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9014 (5.09.55.53)
+>* Fix copying the Space Elevator's second ring setting by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9009 (5.09.55.53)
+>* Skip duplicate tooltip registration for the Beamline Pipe by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9008 (5.09.55.53)
+>* Change redstone mining level to 4 by @Ruling-0 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9013 (5.09.55.53)
 >* Port Nanochip Assembly Complex and PCB Factory tooltips to markdown by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8713 (5.09.55.52)
 >* add tank-style controls to Super and Quantum Chests by @Pxx500 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8748 (5.09.55.52)
 >* Port MTEAdvEBF to MTEExtendedPowerMultiBlockBase by @Angry3vilbot in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9002 (5.09.55.52)
@@ -889,10 +896,11 @@ Mod is client-side only.
 >* Expose essentia cost ranges of randomized aspect lists to ARI by @shinyashen in https://github.com/GTNewHorizons/Gadomancy/pull/64 (1.6.1)
 >* Fix "essential gas" typo in the Enervation Field Emitter research page by @abdelhadi703 in https://github.com/GTNewHorizons/Gadomancy/pull/63 (1.6.0)
 
-# Updated - Galacticraft - 3.4.39-GTNH --> 3.5.3-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/Galacticraft/compare/3.4.39-GTNH...3.5.3-GTNH
+# Updated - Galacticraft - 3.4.39-GTNH --> 3.5.4-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/Galacticraft/compare/3.4.39-GTNH...3.5.4-GTNH
 
 ## What's Changed:
+>* Split CompatibilityManager#checkForCompatibleMods into two methods and fixed GT5U BlockOres integration by @Charsy89 in https://github.com/GTNewHorizons/Galacticraft/pull/146 (3.5.4-GTNH)
 >* Migrate to ForgeMultipart Java API by @Algent in https://github.com/GTNewHorizons/Galacticraft/pull/159 (3.5.3-GTNH)
 >* Give NASA Workbench schematics distinct names by @shironakoushi in https://github.com/GTNewHorizons/Galacticraft/pull/155 (3.5.2-GTNH)
 >* Various exploit fixes by @Algent in https://github.com/GTNewHorizons/Galacticraft/pull/156 (3.5.1-GTNH)
@@ -961,10 +969,12 @@ Mod is client-side only.
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# Updated - Hodgepodge - 2.7.227 --> 2.8.18
-**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.7.227...2.8.18
+# Updated - Hodgepodge - 2.7.227 --> 2.8.19
+**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.7.227...2.8.19
 
 ## What's Changed:
+>* Add config to disable vanilla emerald generation by @Ruling-0 in https://github.com/GTNewHorizons/Hodgepodge/pull/1099 (2.8.19)
+>* Stop a failed FML channel send from kicking the next player by @Algent in https://github.com/GTNewHorizons/Hodgepodge/pull/1097 (2.8.19)
 >* Optimize mob loot for high level looting by @Alexdoru in https://github.com/GTNewHorizons/Hodgepodge/pull/1088 (2.8.18)
 >* Fix clicks in short scrolling lists with a custom content height by @zTotto in https://github.com/GTNewHorizons/Hodgepodge/pull/1091 (2.8.17)
 >* Fix hopper outline with wrench by @Armisael5 in https://github.com/GTNewHorizons/Hodgepodge/pull/1092 (2.8.16)
@@ -1023,10 +1033,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* Migrate to ForgeMultipart Java API by @Algent in https://github.com/GTNewHorizons/IguanaTweaksTConstruct/pull/44 (2.8.1)
 >* Add configurable one time bonus modifier slot items by @Algent in https://github.com/GTNewHorizons/IguanaTweaksTConstruct/pull/43 (2.8.0)
 
-# Updated - InGame-Info-XML - 2.9.8 --> 2.10.3
-**Full Changelog**: https://github.com/GTNewHorizons/InGame-Info-XML/compare/2.9.8...2.10.3
+# Updated - InGame-Info-XML - 2.9.8 --> 2.10.4
+**Full Changelog**: https://github.com/GTNewHorizons/InGame-Info-XML/compare/2.9.8...2.10.4
 
 ## What's Changed:
+>* Add biomeprecipitation Tag by @KyleAvalani in https://github.com/GTNewHorizons/InGame-Info-XML/pull/46 (2.10.4)
 >* Add a tag for equipped warp by @Eldrinn-Elantey in https://github.com/GTNewHorizons/InGame-Info-XML/pull/50 (2.10.3)
 >* Dashboard HUD support by @Ranzuu in https://github.com/GTNewHorizons/InGame-Info-XML/pull/48 (2.10.2)
 >* Fix nextrain Off-Thread Warning by @KyleAvalani in https://github.com/GTNewHorizons/InGame-Info-XML/pull/47 (2.10.1)
@@ -1496,10 +1507,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix world client leaks in ControlPanelRenderer by @Alexdoru in https://github.com/GTNewHorizons/ProjectBlue/pull/11 (1.3.1-GTNH)
 >* Fix control panel labels: second line drawn inside the control by @micvog in https://github.com/GTNewHorizons/ProjectBlue/pull/10 (1.3.0-GTNH)
 
-# Updated - ProjectRed - 4.12.51-GTNH --> 4.13.4-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/ProjectRed/compare/4.12.51-GTNH...4.13.4-GTNH
+# Updated - ProjectRed - 4.12.51-GTNH --> 4.13.5-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/ProjectRed/compare/4.12.51-GTNH...4.13.5-GTNH
 
 ## What's Changed:
+>* Keep placed IC chip labels visible by @boubou19 in https://github.com/GTNewHorizons/ProjectRed/pull/110 (4.13.5-GTNH)
 >* Fix IC timer crash on blueprint placement and keep IC timing across worlds by @Algent in https://github.com/GTNewHorizons/ProjectRed/pull/109 (4.13.4-GTNH)
 >* Support FMP client previews for wires, solar panels and IC gates by @Algent in https://github.com/GTNewHorizons/ProjectRed/pull/108 (4.13.3-GTNH)
 >* Migrate to ForgeMultipart Java API by @Algent in https://github.com/GTNewHorizons/ProjectRed/pull/106 (4.13.2-GTNH)
@@ -1996,4 +2008,4 @@ Mod is client-side only.
 >* Fix TTRenderStack by @evgengoldwar in https://github.com/GTNewHorizons/waila/pull/75 (1.20.0)
 
 # Credits
-Special thanks to @0hwx, @2ndDerivative, @abdelhadi703, @abel1502, @ABKQPO, @Ableytner, @ah-OOG-ah, @Alexdoru, @Algent, @alppp, @Angry3vilbot, @AnsonYeung, @Antaresque, @ArkanLabsTeam, @Armisael5, @Aspy1, @Auynonymous, @Azusfin, @barsikus007, @BoringDolphin312, @boubou19, @C0bra5, @Caedis, @Caleb-T-Owens, @Cardinalstars, @Charsy89, @Chitak985, @chrombread, @Connor-Colenso, @CPFe1, @cubefury, @czqwq, @danyadev, @DarkShadow44, @Discreater, @DreamYao520, @dvdmandt, @DylanTaylor1, @Eclipse-Sol, @Eldrinn-Elantey, @Elios5014, @evgengoldwar, @fehling135, @felixfour, @fluffle, @FourIsTheNumber, @freemanovec, @FYWinds, @GDCloudstrike, @Georggi, @github-actions[bot], @Glease, @glektarssza, @glowredman, @gorbit99, @Graymare, @ham-corp, @HaraldKorneliussen, @HeaoYe, @hinyb, @hussain-najeb, @Indemnity83, @iocmet, @JackOfNoneTrades, @JL2210, @jude123412, @JustRomanBZK, @K44tz, @kevku, @Kogepan229, @koolkrafter5, @kuba6000, @KyleAvalani, @Kynake, @label-sync-bot-gtnh[bot], @LazyFlesh, @leagris, @loenaaaa, @lolmat13, @LooseEthics, @luoyangyuli2001, @Lyfts, @Majora320, @MalTeeez, @MarloGr, @Maselkov, @mattiasploesch-cpu, @mgomezch, @micvog, @mitchej123, @MLGfruitshoot, @Moraquui, @N0t-Brian, @nh-labelbot[bot], @Nikolay-Sitnikov, @nimuck, @nullorator, @OneEyeMaker, @onion-evan, @OrderedSet86, @pali6, @paulzzh, @Pilad, @Pilzinsel64, @PLASMAchicken, @Pxx500, @querns, @RainVaporeon, @Ranzuu, @RealSilverMoon, @RecursivePineapple, @Ressed, @rieverholic, @Ruling-0, @Rwqzni, @Sanduhr32, @sbancuz, @serenibyss, @shinyashen, @shironakoushi, @Simolater, @sivaDog, @slprime, @sunshinekitsune, @SuperSoupr, @Tahkeh, @Taskeren, @thehoblit, @thewisking, @TheYoingLad, @tiffit, @toenailsin, @tomasz-brak, @TotallyNotOndre, @UltraProdigy, @Vaneyk1973, @vcwdfca, @vermz99, @Viptunbeqwfwew, @VortexSo4, @vVvDAPPA, @wlhlm, @Worive, @Xela10001, @XSXLL22, @Yoshy2002, @Yucheng-0909, @YueLengM, @zaru-noodles, @ZnxTech, @zTotto, @zyf051520, for their code contributions listed above, and to everyone else who helped, including all of our beta testers! <3
+Special thanks to @0hwx, @2ndDerivative, @abdelhadi703, @abel1502, @ABKQPO, @Ableytner, @ah-OOG-ah, @Alexdoru, @Algent, @alppp, @Angry3vilbot, @AnsonYeung, @Antaresque, @ArkanLabsTeam, @Armisael5, @Aspy1, @Auynonymous, @Azusfin, @barsikus007, @BoringDolphin312, @boubou19, @C0bra5, @Caedis, @Caleb-T-Owens, @Cardinalstars, @Charsy89, @Chitak985, @chrombread, @Connor-Colenso, @CPFe1, @cubefury, @czqwq, @danyadev, @DarkShadow44, @Discreater, @DreamYao520, @dvdmandt, @DylanTaylor1, @Eclipse-Sol, @Eldrinn-Elantey, @Elios5014, @evgengoldwar, @fehling135, @felixfour, @fluffle, @FourIsTheNumber, @freemanovec, @FYWinds, @GDCloudstrike, @Georggi, @github-actions[bot], @Glease, @glektarssza, @glowredman, @gorbit99, @Graymare, @GreatBrandon, @ham-corp, @HaraldKorneliussen, @HeaoYe, @hinyb, @hussain-najeb, @Indemnity83, @iocmet, @JackOfNoneTrades, @JL2210, @jude123412, @JustRomanBZK, @K44tz, @kevku, @Kogepan229, @koolkrafter5, @kuba6000, @KyleAvalani, @Kynake, @label-sync-bot-gtnh[bot], @LazyFlesh, @leagris, @loenaaaa, @lolmat13, @LooseEthics, @luoyangyuli2001, @Lyfts, @Majora320, @MalTeeez, @MarloGr, @Maselkov, @mattiasploesch-cpu, @mgomezch, @micvog, @mitchej123, @MLGfruitshoot, @Moraquui, @N0t-Brian, @nh-labelbot[bot], @Nikolay-Sitnikov, @nimuck, @nullorator, @OneEyeMaker, @onion-evan, @OrderedSet86, @pali6, @paulzzh, @Pilad, @Pilzinsel64, @PLASMAchicken, @Pxx500, @querns, @RainVaporeon, @Ranzuu, @RealSilverMoon, @RecursivePineapple, @Ressed, @rieverholic, @Ruling-0, @Rwqzni, @Sanduhr32, @sbancuz, @serenibyss, @shinyashen, @shironakoushi, @Simolater, @sivaDog, @slprime, @sunshinekitsune, @SuperSoupr, @Tahkeh, @Taskeren, @thehoblit, @thewisking, @TheYoingLad, @tiffit, @toenailsin, @tomasz-brak, @TotallyNotOndre, @UltraProdigy, @Vaneyk1973, @vcwdfca, @vermz99, @Viptunbeqwfwew, @VortexSo4, @vVvDAPPA, @wlhlm, @Worive, @Xela10001, @XSXLL22, @Yoshy2002, @Yucheng-0909, @YueLengM, @zaru-noodles, @ZnxTech, @zTotto, @zyf051520, for their code contributions listed above, and to everyone else who helped, including all of our beta testers! <3
