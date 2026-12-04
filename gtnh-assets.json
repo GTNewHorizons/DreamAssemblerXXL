@@ -1,7 +1,7 @@
 {
   "config": {
     "name": "GT-New-Horizons-Modpack",
-    "latest_version": "2.10.0-nightly-2026-12-04",
+    "latest_version": "2.10.0-nightly-2026-12-04-02",
     "needs_attention": false,
     "versions": [
       {
@@ -8623,6 +8623,16 @@
         "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/829677443",
         "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-04/2.10.0-nightly-2026-12-04.zip",
         "extra_assets": []
+      },
+      {
+        "version_tag": "2.10.0-nightly-2026-12-04-02",
+        "changelog": "",
+        "prerelease": false,
+        "tagged_at": "2026-12-04T18:28:15+00:00",
+        "filename": "2.10.0-nightly-2026-12-04-02.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/833428372",
+        "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-04-02/2.10.0-nightly-2026-12-04-02.zip",
+        "extra_assets": []
       }
     ],
     "type": "config",
@@ -15619,7 +15629,7 @@
     },
     {
       "name": "AlchemyGrate",
-      "latest_version": "1.4.1-GTNH",
+      "latest_version": "1.4.2-GTNH",
       "private": false,
       "versions": [
         {
@@ -15731,6 +15741,16 @@
           "filename": "alchgrate-1.4.1-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/AlchemyGrate/releases/assets/784585695",
           "browser_download_url": "https://github.com/GTNewHorizons/AlchemyGrate/releases/download/1.4.1-GTNH/alchgrate-1.4.1-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.4.2-GTNH",
+          "changelog": "## What's Changed\n* Allow the Alchemy Grate to be used in the Infernal Furnace by @koolkrafter5 in https://github.com/GTNewHorizons/AlchemyGrate/pull/10\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/AlchemyGrate/compare/1.4.1-GTNH...1.4.2-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T12:43:09+00:00",
+          "filename": "alchgrate-1.4.2-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/AlchemyGrate/releases/assets/832124659",
+          "browser_download_url": "https://github.com/GTNewHorizons/AlchemyGrate/releases/download/1.4.2-GTNH/alchgrate-1.4.2-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -20045,7 +20065,7 @@
     },
     {
       "name": "Applied-Energistics-2-NH",
-      "latest_version": "1.0.20",
+      "latest_version": "1.0.21",
       "private": false,
       "versions": [
         {
@@ -20257,6 +20277,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/827944811",
           "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.20/appliedenergistics2-1.0.20.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.21",
+          "changelog": "## What's Changed\n* Avoid per-slot ItemStack copies in AdaptorIInventory.addItems by @Algent in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/92\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.20...1.0.21\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T18:29:11+00:00",
+          "filename": "appliedenergistics2-1.0.21.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/833431518",
+          "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.21/appliedenergistics2-1.0.21.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -20265,7 +20295,7 @@
     },
     {
       "name": "Applied-Energistics-2-Unofficial",
-      "latest_version": "rv3-beta-1105-GTNH",
+      "latest_version": "rv3-beta-1106-GTNH",
       "private": false,
       "versions": [
         {
@@ -30017,6 +30047,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-Unofficial/releases/assets/805750562",
           "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-Unofficial/releases/download/rv3-beta-1105-GTNH/appliedenergistics2-rv3-beta-1105-GTNH.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "rv3-beta-1106-GTNH",
+          "changelog": "## What's Changed\n* Make the Super ME Replenisher colorable by @Worive in https://github.com/GTNewHorizons/Applied-Energistics-2-Unofficial/pull/1709\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-Unofficial/compare/rv3-beta-1105-GTNH...rv3-beta-1106-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T12:43:48+00:00",
+          "filename": "appliedenergistics2-rv3-beta-1106-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-Unofficial/releases/assets/832126758",
+          "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-Unofficial/releases/download/rv3-beta-1106-GTNH/appliedenergistics2-rv3-beta-1106-GTNH.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -36557,7 +36597,7 @@
     },
     {
       "name": "BetterQuesting",
-      "latest_version": "3.9.6-GTNH",
+      "latest_version": "3.9.7-GTNH",
       "private": false,
       "versions": [
         {
@@ -38808,6 +38848,16 @@
           "filename": "BetterQuesting-3.9.6-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/BetterQuesting/releases/assets/827339023",
           "browser_download_url": "https://github.com/GTNewHorizons/BetterQuesting/releases/download/3.9.6-GTNH/BetterQuesting-3.9.6-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "3.9.7-GTNH",
+          "changelog": "## What's Changed\n* Reduced onLivingDeath priority to LOWEST by @Viptunbeqwfwew in https://github.com/GTNewHorizons/BetterQuesting/pull/276\n\n## New Contributors\n* @Viptunbeqwfwew made their first contribution in https://github.com/GTNewHorizons/BetterQuesting/pull/276\n\n**Full Changelog**: https://github.com/GTNewHorizons/BetterQuesting/compare/3.9.6-GTNH...3.9.7-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T12:43:22+00:00",
+          "filename": "BetterQuesting-3.9.7-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/BetterQuesting/releases/assets/832125526",
+          "browser_download_url": "https://github.com/GTNewHorizons/BetterQuesting/releases/download/3.9.7-GTNH/BetterQuesting-3.9.7-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -41559,7 +41609,7 @@
     },
     {
       "name": "BloodMagic",
-      "latest_version": "1.10.3",
+      "latest_version": "1.10.4",
       "private": false,
       "versions": [
         {
@@ -42971,6 +43021,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/BloodMagic/releases/assets/827339288",
           "browser_download_url": "https://github.com/GTNewHorizons/BloodMagic/releases/download/1.10.3/BloodMagic-1.10.3.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "1.10.4",
+          "changelog": "## What's Changed\n* Remove duplicate fluid lines from the blood altar tooltip by @Eldrinn-Elantey in https://github.com/GTNewHorizons/BloodMagic/pull/163\n* Localize the current ritual name in WAILA by @Eldrinn-Elantey in https://github.com/GTNewHorizons/BloodMagic/pull/159\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/BloodMagic/compare/1.10.3...1.10.4\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T12:43:24+00:00",
+          "filename": "BloodMagic-1.10.4.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/BloodMagic/releases/assets/832125637",
+          "browser_download_url": "https://github.com/GTNewHorizons/BloodMagic/releases/download/1.10.4/BloodMagic-1.10.4.jar",
+          "extra_assets": []
         }
       ],
       "license": "CC-BY-4.0",
@@ -42979,7 +43039,7 @@
     },
     {
       "name": "Botania",
-      "latest_version": "1.14.2-GTNH",
+      "latest_version": "1.14.3-GTNH",
       "private": false,
       "versions": [
         {
@@ -44210,6 +44270,16 @@
           "filename": "Botania-1.14.2-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Botania/releases/assets/796106797",
           "browser_download_url": "https://github.com/GTNewHorizons/Botania/releases/download/1.14.2-GTNH/Botania-1.14.2-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.14.3-GTNH",
+          "changelog": "## What's Changed\n* lazily create the tab complete cache by @Alexdoru in https://github.com/GTNewHorizons/Botania/pull/170\n* Allow Entropinnyum to use iTNT by @LooseEthics in https://github.com/GTNewHorizons/Botania/pull/167\n* Botanical Brewery NEI Handler Catalysts by @koolkrafter5 in https://github.com/GTNewHorizons/Botania/pull/171\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Botania/compare/1.14.2-GTNH...1.14.3-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T12:43:30+00:00",
+          "filename": "Botania-1.14.3-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Botania/releases/assets/832125943",
+          "browser_download_url": "https://github.com/GTNewHorizons/Botania/releases/download/1.14.3-GTNH/Botania-1.14.3-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -56946,7 +57016,7 @@
     },
     {
       "name": "EnderCore",
-      "latest_version": "0.6.0",
+      "latest_version": "0.6.1",
       "private": false,
       "versions": [
         {
@@ -57418,6 +57488,16 @@
           "filename": "endercore-0.6.0.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/EnderCore/releases/assets/710315542",
           "browser_download_url": "https://github.com/GTNewHorizons/EnderCore/releases/download/0.6.0/endercore-0.6.0.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.6.1",
+          "changelog": "## What's Changed\n* Fix unconditional ArrowNockEvent cancellation in InfiniBow.java by @Dalphus in https://github.com/GTNewHorizons/EnderCore/pull/36\n\n## New Contributors\n* @Dalphus made their first contribution in https://github.com/GTNewHorizons/EnderCore/pull/36\n\n**Full Changelog**: https://github.com/GTNewHorizons/EnderCore/compare/0.5.15...0.6.1\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T12:43:15+00:00",
+          "filename": "endercore-0.6.1.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/EnderCore/releases/assets/832125113",
+          "browser_download_url": "https://github.com/GTNewHorizons/EnderCore/releases/download/0.6.1/endercore-0.6.1.jar",
           "extra_assets": []
         }
       ],
@@ -72502,7 +72582,7 @@
     },
     {
       "name": "GT5-Unofficial",
-      "latest_version": "5.09.55.54",
+      "latest_version": "5.09.55.57",
       "private": false,
       "versions": [
         {
@@ -100874,6 +100954,36 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/829684972",
           "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.54/gregtech-5.09.55.54.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.55",
+          "changelog": "## What's Changed\n* Make Coke Oven hatches behave like steam-tier hatches by @Worive in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8712\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.54...5.09.55.55\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T12:44:59+00:00",
+          "filename": "gregtech-5.09.55.55.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/832130929",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.55/gregtech-5.09.55.55.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.56",
+          "changelog": "## What's Changed\n* Center the Eye of Harmony and Void Miner NEI pages and show the Eye of Harmony gases as real fluid inputs by @shironakoushi in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8941\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.55...5.09.55.56\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T14:12:04+00:00",
+          "filename": "gregtech-5.09.55.56.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/832454584",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.56/gregtech-5.09.55.56.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.57",
+          "changelog": "## What's Changed\n* Stagger ME output bus/hatch flushes by @Algent in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9017\n* Fill basic machines from the NEI recipe \"+\" button by @zTotto in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8891\n* Copy the empty cell returned as the container of molten cells by @zTotto in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8894\n* Let players remove their Warded Glass with the Vajra by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9011\n* Document the Uncertainty Resolver rules in its tooltip by @shironakoushi in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8075\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.56...5.09.55.57\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T18:30:26+00:00",
+          "filename": "gregtech-5.09.55.57.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/833435756",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.57/gregtech-5.09.55.57.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -123365,7 +123475,7 @@
     },
     {
       "name": "InventoryBogoSorter",
-      "latest_version": "1.4.1-GTNH",
+      "latest_version": "1.4.2-GTNH",
       "private": false,
       "versions": [
         {
@@ -124687,6 +124797,16 @@
           "filename": "bogosorter-1.4.1-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/InventoryBogoSorter/releases/assets/819230482",
           "browser_download_url": "https://github.com/GTNewHorizons/InventoryBogoSorter/releases/download/1.4.1-GTNH/bogosorter-1.4.1-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.4.2-GTNH",
+          "changelog": "## What's Changed\n* Fixed config renaming causing crash by @cubefury in https://github.com/GTNewHorizons/InventoryBogoSorter/pull/244\n\n## New Contributors\n* @cubefury made their first contribution in https://github.com/GTNewHorizons/InventoryBogoSorter/pull/244\n\n**Full Changelog**: https://github.com/GTNewHorizons/InventoryBogoSorter/compare/1.4.1-GTNH...1.4.2-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T12:43:38+00:00",
+          "filename": "bogosorter-1.4.2-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/InventoryBogoSorter/releases/assets/832126326",
+          "browser_download_url": "https://github.com/GTNewHorizons/InventoryBogoSorter/releases/download/1.4.2-GTNH/bogosorter-1.4.2-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -141250,7 +141370,7 @@
     },
     {
       "name": "ModularUI2",
-      "latest_version": "2.4.5-1.7.10",
+      "latest_version": "2.4.6-1.7.10",
       "private": false,
       "versions": [
         {
@@ -142801,6 +142921,16 @@
           "filename": "modularui2-2.4.5-1.7.10.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ModularUI2/releases/assets/819220442",
           "browser_download_url": "https://github.com/GTNewHorizons/ModularUI2/releases/download/2.4.5-1.7.10/modularui2-2.4.5-1.7.10.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.4.6-1.7.10",
+          "changelog": "<!-- Release notes generated using configuration in .github/release.yml at 2.4.6-1.7.10 -->\n\n## What's Changed\n* Fix scrolling text truncation when scaled by @lstringslunar in https://github.com/GTNewHorizons/ModularUI2/pull/184\n\n## New Contributors\n* @lstringslunar made their first contribution in https://github.com/GTNewHorizons/ModularUI2/pull/184\n\n**Full Changelog**: https://github.com/GTNewHorizons/ModularUI2/compare/2.4.5-1.7.10...2.4.6-1.7.10\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T18:29:04+00:00",
+          "filename": "modularui2-2.4.6-1.7.10.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ModularUI2/releases/assets/833431161",
+          "browser_download_url": "https://github.com/GTNewHorizons/ModularUI2/releases/download/2.4.6-1.7.10/modularui2-2.4.6-1.7.10.jar",
           "extra_assets": []
         }
       ],
@@ -160415,7 +160545,7 @@
     },
     {
       "name": "NotEnoughItems",
-      "latest_version": "2.9.25-GTNH",
+      "latest_version": "2.9.27-GTNH",
       "private": false,
       "versions": [
         {
@@ -165826,6 +165956,26 @@
           "filename": "NotEnoughItems-2.9.25-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/NotEnoughItems/releases/assets/824131857",
           "browser_download_url": "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/2.9.25-GTNH/NotEnoughItems-2.9.25-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.9.26-GTNH",
+          "changelog": "## What's Changed\n* Count items held outside container slots in crafting chains by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1187\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.9.25-GTNH...2.9.26-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T12:26:42+00:00",
+          "filename": "NotEnoughItems-2.9.26-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/NotEnoughItems/releases/assets/832065265",
+          "browser_download_url": "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/2.9.26-GTNH/NotEnoughItems-2.9.26-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.9.27-GTNH",
+          "changelog": "## What's Changed\n* Fix GT FLuid Amount by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1188\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.9.26-GTNH...2.9.27-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T18:29:07+00:00",
+          "filename": "NotEnoughItems-2.9.27-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/NotEnoughItems/releases/assets/833431277",
+          "browser_download_url": "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/2.9.27-GTNH/NotEnoughItems-2.9.27-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -189352,7 +189502,7 @@
     },
     {
       "name": "ThaumicBases",
-      "latest_version": "1.10.1",
+      "latest_version": "1.10.2",
       "private": false,
       "versions": [
         {
@@ -190055,6 +190205,16 @@
           "filename": "Thaumic-Based-1.10.1.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicBases/releases/assets/824154419",
           "browser_download_url": "https://github.com/GTNewHorizons/ThaumicBases/releases/download/1.10.1/Thaumic-Based-1.10.1.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.10.2",
+          "changelog": "## What's Changed\n* Change Node Linker logic for instability events  by @Antaresque in https://github.com/GTNewHorizons/ThaumicBases/pull/78\n* Fix Node Linker replacing the blocks with instability event by @Antaresque in https://github.com/GTNewHorizons/ThaumicBases/pull/77\n* Fix Overchanter not syncing drained XP levels to client by @suichanwa in https://github.com/GTNewHorizons/ThaumicBases/pull/76\n\n## New Contributors\n* @Antaresque made their first contribution in https://github.com/GTNewHorizons/ThaumicBases/pull/78\n* @suichanwa made their first contribution in https://github.com/GTNewHorizons/ThaumicBases/pull/76\n\n**Full Changelog**: https://github.com/GTNewHorizons/ThaumicBases/compare/1.10.1...1.10.2\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T12:42:59+00:00",
+          "filename": "Thaumic-Based-1.10.2.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicBases/releases/assets/832124063",
+          "browser_download_url": "https://github.com/GTNewHorizons/ThaumicBases/releases/download/1.10.2/Thaumic-Based-1.10.2.jar",
           "extra_assets": []
         }
       ],
@@ -204193,7 +204353,7 @@
     },
     {
       "name": "WAILAPlugins",
-      "latest_version": "0.8.0",
+      "latest_version": "0.8.1",
       "private": false,
       "versions": [
         {
@@ -204375,6 +204535,16 @@
           "filename": "WAILAPlugins-0.8.0.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/WAILAPlugins/releases/assets/710379713",
           "browser_download_url": "https://github.com/GTNewHorizons/WAILAPlugins/releases/download/0.8.0/WAILAPlugins-0.8.0.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.8.1",
+          "changelog": "## What's Changed\n* Remove duplicate Blood Magic tooltips from WAILA by @Eldrinn-Elantey in https://github.com/GTNewHorizons/WAILAPlugins/pull/25\n\n## New Contributors\n* @Eldrinn-Elantey made their first contribution in https://github.com/GTNewHorizons/WAILAPlugins/pull/25\n\n**Full Changelog**: https://github.com/GTNewHorizons/WAILAPlugins/compare/0.7.2...0.8.1\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T12:43:05+00:00",
+          "filename": "WAILAPlugins-0.8.1.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/WAILAPlugins/releases/assets/832124439",
+          "browser_download_url": "https://github.com/GTNewHorizons/WAILAPlugins/releases/download/0.8.1/WAILAPlugins-0.8.1.jar",
           "extra_assets": []
         }
       ],
@@ -208058,6 +208228,6 @@
   ],
   "latest_experimental": 141,
   "latest_successful_experimental": 141,
-  "latest_daily": 870,
-  "latest_successful_daily": 870
+  "latest_daily": 871,
+  "latest_successful_daily": 871
 }
