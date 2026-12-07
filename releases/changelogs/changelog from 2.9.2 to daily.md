@@ -48,11 +48,13 @@
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# Updated - Angelica - 2.2.46 --> 2.2.50
+# Updated - Angelica - 2.2.46 --> 2.2.51
 Mod is client-side only.
-**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.46...2.2.50
+**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.46...2.2.51
 
 ## What's Changed:
+>* Fix SDL-GPU freezing on macOS by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2402 (2.2.51)
+>* Update celeritas to 2.6.3 by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2403 (2.2.51)
 >* Fix GL tests failing on some CI machines by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2389 (2.2.50)
 >* Optimize uniforms after all passes are registered by @DarkShadow44 in https://github.com/GTNewHorizons/Angelica/pull/2391 (2.2.50)
 >* Add API for aliasing blocks to other blocks for shaderpacks by @RecursivePineapple in https://github.com/GTNewHorizons/Angelica/pull/2381 (2.2.49)
@@ -453,11 +455,13 @@ Mod is client-side only.
 ## What's Changed:
 >* Make mod client side-only and allow disabling entirely by @JL2210 in https://github.com/GTNewHorizons/Darkerer/pull/2 (1.2.0)
 
-# New Mod - Dashboard:1.0.30
+# New Mod - Dashboard:1.0.31
 Mod is client-side only.
-**Full Changelog**: https://github.com/GTNewHorizons/Dashboard/compare/1.0.15...1.0.30
+**Full Changelog**: https://github.com/GTNewHorizons/Dashboard/compare/1.0.15...1.0.31
 
 ## What's Changed:
+>* Element snapping and armor display by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/39 (1.0.31)
+>* API: attach and lock elements by default by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/40 (1.0.31)
 >* Add Scoreboard section and collapsible Customize screen sections by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/34 (1.0.30)
 >* Info Text: phase 1 (editor UI) by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/36 (1.0.30)
 >* Add movable Chat element / QuickFixHunger Overhaul by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/30 (1.0.29)
@@ -668,10 +672,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23 (1.1.0)
 >* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24 (1.1.0)
 
-# Updated - GT5-Unofficial - 5.09.54.277 --> 5.09.55.62
-**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.277...5.09.55.62
+# Updated - GT5-Unofficial - 5.09.54.277 --> 5.09.55.63
+**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.277...5.09.55.63
 
 ## What's Changed:
+>* Ensure sound is removed on mte invalidation by @Azusfin in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9026 (5.09.55.63)
 >* fix(gt++framebox): makes it climbable by @leagris in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9028 (5.09.55.62)
 >* add a line about how to craft a circuit to the NAC by @chrombread in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9025 (5.09.55.61)
 >* Adding GTToolOutputMatcher by @RealSilverMoon in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9005 (5.09.55.60)
@@ -1333,10 +1338,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Add image of BlayTheNinth giving permission to continue development by @koolkrafter5 in https://github.com/GTNewHorizons/NetherPortalFix/pull/2 (1.5.0)
 
-# Updated - NewHorizonsCoreMod - 2.9.106 --> 2.10.21
-**Full Changelog**: https://github.com/GTNewHorizons/NewHorizonsCoreMod/compare/2.9.106...2.10.21
+# Updated - NewHorizonsCoreMod - 2.9.106 --> 2.10.22
+**Full Changelog**: https://github.com/GTNewHorizons/NewHorizonsCoreMod/compare/2.9.106...2.10.22
 
 ## What's Changed:
+>* Add Portable Cell Workbench recipe by @PopovNx in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2074 (2.10.22)
 >* Fix BarnardaC Saplings with different meta. by @N0t-Brian in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2071 (2.10.21)
 >* Fix Arcane Assembler infusion recipe by @Antaresque in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2070 (2.10.21)
 >* Restore the Chisel conversion to Glowing Amber Bricks by @Worive in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2069 (2.10.20)
@@ -1517,11 +1523,20 @@ Mod is client-side only.
 ## What's Changed:
 >* Add 2 new sky types: End Dimension and Outer Space by @Kynake in https://github.com/GTNewHorizons/PersonalSpace/pull/52 (1.1.1)
 
-# New Mod - PlanNH:0.3.6
+# New Mod - PlanNH:0.4.0
 Mod is client-side only.
-**Full Changelog**: https://github.com/GTNewHorizons/PlanNH/compare/0.2.3...0.3.6
+**Full Changelog**: https://github.com/GTNewHorizons/PlanNH/compare/0.2.3...0.4.0
 
 ## What's Changed:
+>* 1- Per port configuration UI by @sbancuz in https://github.com/GTNewHorizons/PlanNH/pull/85 (0.4.0)
+>* 2 - Put throughput on port widgets by @sbancuz in https://github.com/GTNewHorizons/PlanNH/pull/86 (0.4.0)
+>* 3 - Read help shortcuts from NEI key bindings by @sbancuz in https://github.com/GTNewHorizons/PlanNH/pull/88 (0.4.0)
+>* 4 - Standardize the ItemStack widget that was already used in some settings/profiles by @sbancuz in https://github.com/GTNewHorizons/PlanNH/pull/89 (0.4.0)
+>* 5 - profile badges by @sbancuz in https://github.com/GTNewHorizons/PlanNH/pull/90 (0.4.0)
+>* 6 - tooltips by @sbancuz in https://github.com/GTNewHorizons/PlanNH/pull/91 (0.4.0)
+>* 7 - Save settings when switching profiles by @sbancuz in https://github.com/GTNewHorizons/PlanNH/pull/92 (0.4.0)
+>* 8 - Make settings pretty by @sbancuz in https://github.com/GTNewHorizons/PlanNH/pull/93 (0.4.0)
+>* 9 - Separate icon and text keys by @sbancuz in https://github.com/GTNewHorizons/PlanNH/pull/112 (0.4.0)
 >* Bug fixes by @sbancuz in https://github.com/GTNewHorizons/PlanNH/pull/101 (0.3.6)
 >* Redo arrow routing from scratch because no-one else did it before me :( by @sbancuz in https://github.com/GTNewHorizons/PlanNH/pull/99 (0.3.5)
 >* Correctly clamp balancer timings by @sbancuz in https://github.com/GTNewHorizons/PlanNH/pull/97 (0.3.4)
@@ -1846,10 +1861,11 @@ Mod is client-side only.
 >* Fix fluid lang keys so molten metal names show up by @sivaDog in https://github.com/GTNewHorizons/Tinkers-Defense/pull/9 (1.4.1)
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Tinkers-Defense/pull/8 (1.4.0)
 
-# Updated - TinkersConstruct - 1.14.124-GTNH --> 1.15.6-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/TinkersConstruct/compare/1.14.124-GTNH...1.15.6-GTNH
+# Updated - TinkersConstruct - 1.14.124-GTNH --> 1.15.7-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/TinkersConstruct/compare/1.14.124-GTNH...1.15.7-GTNH
 
 ## What's Changed:
+>* [Opt] Skip on-hit dmg calc of projectiles for dying entites by @nimuck in https://github.com/GTNewHorizons/TinkersConstruct/pull/359 (1.15.7-GTNH)
 >* fix stack size of ghast drops by @Alexdoru in https://github.com/GTNewHorizons/TinkersConstruct/pull/367 (1.15.6-GTNH)
 >* Fix: Hunger is relieved only when dealing damage. by @Viptunbeqwfwew in https://github.com/GTNewHorizons/TinkersConstruct/pull/368 (1.15.5-GTNH)
 >* Refactoring by @Viptunbeqwfwew in https://github.com/GTNewHorizons/TinkersConstruct/pull/332 (1.15.4-GTNH)
@@ -2079,4 +2095,4 @@ Mod is client-side only.
 >* Fix TTRenderStack by @evgengoldwar in https://github.com/GTNewHorizons/waila/pull/75 (1.20.0)
 
 # Credits
-Special thanks to @0hwx, @2ndDerivative, @abdelhadi703, @abel1502, @ABKQPO, @Ableytner, @ah-OOG-ah, @Alexdoru, @Algent, @alppp, @Angry3vilbot, @AnsonYeung, @Antaresque, @ArkanLabsTeam, @Armisael5, @Aspy1, @Auynonymous, @Azusfin, @barsikus007, @BoringDolphin312, @boubou19, @C0bra5, @Caedis, @Caleb-T-Owens, @Cardinalstars, @Charsy89, @Chitak985, @chrombread, @Connor-Colenso, @CPFe1, @cubefury, @czqwq, @Dalphus, @danyadev, @DarkShadow44, @Discreater, @DreamYao520, @dvdmandt, @DylanTaylor1, @Eclipse-Sol, @Eldrinn-Elantey, @Elios5014, @evgengoldwar, @fehling135, @felixfour, @fluffle, @FourIsTheNumber, @freemanovec, @FYWinds, @GDCloudstrike, @Georggi, @github-actions[bot], @Glease, @glektarssza, @glowredman, @gorbit99, @Graymare, @GreatBrandon, @ham-corp, @HaraldKorneliussen, @HeaoYe, @hinyb, @hussain-najeb, @Indemnity83, @iocmet, @JackOfNoneTrades, @JL2210, @jude123412, @JustRomanBZK, @K44tz, @kevku, @Kikismine, @Kogepan229, @koolkrafter5, @kuba6000, @KyleAvalani, @Kynake, @label-sync-bot-gtnh[bot], @LazyFlesh, @leagris, @loenaaaa, @lolmat13, @LooseEthics, @lstringslunar, @luoyangyuli2001, @Lyfts, @lynxx131, @Majora320, @MalTeeez, @MarloGr, @Maselkov, @mattiasploesch-cpu, @mgomezch, @micvog, @MisterSzled, @mitchej123, @MLGfruitshoot, @Moraquui, @N0t-Brian, @nh-labelbot[bot], @Nikolay-Sitnikov, @nimuck, @nullorator, @OneEyeMaker, @onion-evan, @OrderedSet86, @pali6, @paulzzh, @Pilad, @Pilzinsel64, @PLASMAchicken, @Pxx500, @querns, @RainVaporeon, @Ranzuu, @RealSilverMoon, @RecursivePineapple, @Ressed, @rieverholic, @Ruling-0, @Rwqzni, @Sanduhr32, @sbancuz, @serenibyss, @shimotsuki113, @shinyashen, @shironakoushi, @Simolater, @sivaDog, @slprime, @suichanwa, @sunshinekitsune, @SuperSoupr, @Tahkeh, @Taskeren, @thehoblit, @thewisking, @TheYoingLad, @tiffit, @toenailsin, @tomasz-brak, @TotallyNotOndre, @UltraProdigy, @Vaneyk1973, @vcwdfca, @vermz99, @Viptunbeqwfwew, @VortexSo4, @vVvDAPPA, @wlhlm, @Worive, @Xela10001, @XSXLL22, @Yoshy2002, @Yucheng-0909, @YueLengM, @zaru-noodles, @ZnxTech, @zTotto, @zyf051520, for their code contributions listed above, and to everyone else who helped, including all of our beta testers! <3
+Special thanks to @0hwx, @2ndDerivative, @abdelhadi703, @abel1502, @ABKQPO, @Ableytner, @ah-OOG-ah, @Alexdoru, @Algent, @alppp, @Angry3vilbot, @AnsonYeung, @Antaresque, @ArkanLabsTeam, @Armisael5, @Aspy1, @Auynonymous, @Azusfin, @barsikus007, @BoringDolphin312, @boubou19, @C0bra5, @Caedis, @Caleb-T-Owens, @Cardinalstars, @Charsy89, @Chitak985, @chrombread, @Connor-Colenso, @CPFe1, @cubefury, @czqwq, @Dalphus, @danyadev, @DarkShadow44, @Discreater, @DreamYao520, @dvdmandt, @DylanTaylor1, @Eclipse-Sol, @Eldrinn-Elantey, @Elios5014, @evgengoldwar, @fehling135, @felixfour, @fluffle, @FourIsTheNumber, @freemanovec, @FYWinds, @GDCloudstrike, @Georggi, @github-actions[bot], @Glease, @glektarssza, @glowredman, @gorbit99, @Graymare, @GreatBrandon, @ham-corp, @HaraldKorneliussen, @HeaoYe, @hinyb, @hussain-najeb, @Indemnity83, @iocmet, @JackOfNoneTrades, @JL2210, @jude123412, @JustRomanBZK, @K44tz, @kevku, @Kikismine, @Kogepan229, @koolkrafter5, @kuba6000, @KyleAvalani, @Kynake, @label-sync-bot-gtnh[bot], @LazyFlesh, @leagris, @loenaaaa, @lolmat13, @LooseEthics, @lstringslunar, @luoyangyuli2001, @Lyfts, @lynxx131, @Majora320, @MalTeeez, @MarloGr, @Maselkov, @mattiasploesch-cpu, @mgomezch, @micvog, @MisterSzled, @mitchej123, @MLGfruitshoot, @Moraquui, @N0t-Brian, @nh-labelbot[bot], @Nikolay-Sitnikov, @nimuck, @nullorator, @OneEyeMaker, @onion-evan, @OrderedSet86, @pali6, @paulzzh, @Pilad, @Pilzinsel64, @PLASMAchicken, @PopovNx, @Pxx500, @querns, @RainVaporeon, @Ranzuu, @RealSilverMoon, @RecursivePineapple, @Ressed, @rieverholic, @Ruling-0, @Rwqzni, @Sanduhr32, @sbancuz, @serenibyss, @shimotsuki113, @shinyashen, @shironakoushi, @Simolater, @sivaDog, @slprime, @suichanwa, @sunshinekitsune, @SuperSoupr, @Tahkeh, @Taskeren, @thehoblit, @thewisking, @TheYoingLad, @tiffit, @toenailsin, @tomasz-brak, @TotallyNotOndre, @UltraProdigy, @Vaneyk1973, @vcwdfca, @vermz99, @Viptunbeqwfwew, @VortexSo4, @vVvDAPPA, @wlhlm, @Worive, @Xela10001, @XSXLL22, @Yoshy2002, @Yucheng-0909, @YueLengM, @zaru-noodles, @ZnxTech, @zTotto, @zyf051520, for their code contributions listed above, and to everyone else who helped, including all of our beta testers! <3
