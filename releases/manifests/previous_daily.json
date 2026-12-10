@@ -1,8 +1,8 @@
 {
   "version": "previous_daily",
   "last_version": "previous_daily",
-  "last_updated": "2026-12-08T17:32:37.693985+00:00",
-  "config": "2.10.0-nightly-2026-12-04-02",
+  "last_updated": "2026-12-09T19:23:47.818298+00:00",
+  "config": "2.10.0-nightly-2026-12-09",
   "github_mods": {
     "AdventureBackpack2": {
       "version": "1.5.3-GTNH",
@@ -53,7 +53,7 @@
       "side": "CLIENT"
     },
     "BetterQuesting": {
-      "version": "3.9.8-GTNH",
+      "version": "3.9.9-GTNH",
       "side": "BOTH"
     },
     "Binnie": {
@@ -133,7 +133,7 @@
       "side": "CLIENT"
     },
     "Draconic-Evolution": {
-      "version": "1.6.4-GTNH",
+      "version": "1.6.5-GTNH",
       "side": "BOTH"
     },
     "Electro-Magic-Tools": {
@@ -169,7 +169,7 @@
       "side": "BOTH"
     },
     "ForbiddenMagic": {
-      "version": "0.10.1-GTNH",
+      "version": "0.10.2-GTNH",
       "side": "BOTH"
     },
     "ForestryMC": {
@@ -201,7 +201,7 @@
       "side": "BOTH"
     },
     "GT5-Unofficial": {
-      "version": "5.09.55.66",
+      "version": "5.09.55.68",
       "side": "BOTH"
     },
     "GTNH-TC-Wands": {
@@ -209,7 +209,7 @@
       "side": "BOTH"
     },
     "GTNHLib": {
-      "version": "0.12.16",
+      "version": "0.12.17",
       "side": "BOTH"
     },
     "Hardcore-Ender-Expansion": {
@@ -221,7 +221,7 @@
       "side": "BOTH"
     },
     "Hodgepodge": {
-      "version": "2.8.22",
+      "version": "2.8.23",
       "side": "BOTH"
     },
     "HoloInventory": {
@@ -241,7 +241,7 @@
       "side": "BOTH"
     },
     "Infernal-Mobs": {
-      "version": "1.11.0-GTNH",
+      "version": "1.11.1-GTNH",
       "side": "BOTH"
     },
     "InGame-Info-XML": {
@@ -273,7 +273,7 @@
       "side": "BOTH"
     },
     "LootGames": {
-      "version": "2.3.1",
+      "version": "2.3.2",
       "side": "BOTH"
     },
     "LunatriusCore": {
@@ -325,7 +325,7 @@
       "side": "BOTH"
     },
     "NewHorizonsCoreMod": {
-      "version": "2.10.23",
+      "version": "2.10.24",
       "side": "BOTH"
     },
     "Nodal-Mechanics": {
@@ -557,7 +557,7 @@
       "side": "BOTH"
     },
     "WitchingGadgets": {
-      "version": "1.9.4-GTNH",
+      "version": "1.9.5-GTNH",
       "side": "BOTH"
     },
     "Yamcl": {
@@ -701,7 +701,7 @@
       "side": "BOTH"
     },
     "MatterManipulator": {
-      "version": "0.2.9-GTNH",
+      "version": "0.2.10-GTNH",
       "side": "BOTH"
     },
     "Darkerer": {
@@ -753,7 +753,7 @@
       "side": "BOTH"
     },
     "CropsNH": {
-      "version": "2.1.1",
+      "version": "2.1.2",
       "side": "BOTH"
     },
     "Fether": {
@@ -801,7 +801,7 @@
       "side": "BOTH"
     },
     "GTNHExtLib": {
-      "version": "1.1.1",
+      "version": "1.1.2",
       "side": "BOTH"
     },
     "GuideNH": {

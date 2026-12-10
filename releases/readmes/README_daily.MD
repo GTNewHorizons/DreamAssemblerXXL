@@ -1,6 +1,6 @@
 # GT New Horizons Mod Pack
 
-Version daily is out 2026-12-09
+Version daily is out 2026-12-10
 
 ## What is GT New Horizons?
 
@@ -265,7 +265,7 @@ Downloads can be found at https://www.gtnewhorizons.com/downloads/ - do not try 
 | [AFSU](https://github.com/GTNewHorizons/AFSU) | 1.4.0-GTNH |
 | [AkashicTome](https://github.com/GTNewHorizons/AkashicTome) | 1.3.1 |
 | [AlchemyGrate](https://github.com/GTNewHorizons/AlchemyGrate) | 1.4.2-GTNH |
-| [Amazing-Trophies](https://github.com/GTNewHorizons/Amazing-Trophies) | 1.5.0 |
+| [Amazing-Trophies](https://github.com/GTNewHorizons/Amazing-Trophies) | 1.5.1 |
 | [amunra](https://github.com/GTNewHorizons/amunra) | 0.9.1 |
 | [Angelica](https://github.com/GTNewHorizons/Angelica) | 2.2.52 |
 | [AngerMod](https://github.com/GTNewHorizons/AngerMod) | 1.1.0 |
@@ -297,7 +297,7 @@ Downloads can be found at https://www.gtnewhorizons.com/downloads/ - do not try 
 | [BlockLimiter](https://github.com/GTNewHorizons/BlockLimiter) | 0.8.0 |
 | [BlockRenderer6343](https://github.com/GTNewHorizons/BlockRenderer6343) | 1.5.1 |
 | [BloodArsenal](https://github.com/GTNewHorizons/BloodArsenal) | 1.6.0 |
-| [BloodMagic](https://github.com/GTNewHorizons/BloodMagic) | 1.10.5 |
+| [BloodMagic](https://github.com/GTNewHorizons/BloodMagic) | 1.10.6 |
 | [Botania](https://github.com/GTNewHorizons/Botania) | 1.14.4-GTNH |
 | [Botanic-horizons](https://github.com/GTNewHorizons/Botanic-horizons) | 1.13.0-GTNH |
 | [Bug-Torch](https://github.com/jss2a98aj/BugTorch) | 1.3.1 |
@@ -338,7 +338,7 @@ Downloads can be found at https://www.gtnewhorizons.com/downloads/ - do not try 
 | [EnderZoo](https://github.com/GTNewHorizons/EnderZoo) | 1.4.0 |
 | [EndlessIDs](https://www.curseforge.com/minecraft/mc-mods/endlessids/) | 1.7.4 |
 | [EnhancedLootBags](https://github.com/GTNewHorizons/EnhancedLootBags) | 1.4.0 |
-| [Et-Futurum-Requiem](https://github.com/GTNewHorizons/Et-Futurum-Requiem) | 2.7.8-GTNH |
+| [Et-Futurum-Requiem](https://github.com/GTNewHorizons/Et-Futurum-Requiem) | 2.7.9-GTNH |
 | [Eternal-Singularity](https://github.com/GTNewHorizons/Eternal-Singularity) | 1.5.0 |
 | [Extra Utilities](https://www.curseforge.com/minecraft/mc-mods/extra-utilities) | 1.2.12 |
 | [Extreme Sound Muffler](https://www.curseforge.com/minecraft/mc-mods/extreme-sound-muffler-legacy) | 1.1.1 |
@@ -352,15 +352,15 @@ Downloads can be found at https://www.gtnewhorizons.com/downloads/ - do not try 
 | [ForgeMultipart](https://github.com/GTNewHorizons/ForgeMultipart) | 2.0.1 |
 | [ForgeRelocation](https://github.com/GTNewHorizons/ForgeRelocation) | 0.4.1 |
 | [ForgeRelocationFMP](https://github.com/GTNewHorizons/ForgeRelocationFMP) | 0.3.1 |
-| [Freecam](https://github.com/GTNewHorizons/Freecam) | 1.1.4 |
+| [Freecam](https://github.com/GTNewHorizons/Freecam) | 1.1.5 |
 | [Gadomancy](https://github.com/GTNewHorizons/Gadomancy) | 1.6.1 |
 | [Galacticraft](https://github.com/GTNewHorizons/Galacticraft) | 3.5.7-GTNH |
-| [Galaxy-Space-GTNH](https://github.com/GTNewHorizons/Galaxy-Space-GTNH) | 1.1.147-GTNH |
+| [Galaxy-Space-GTNH](https://github.com/GTNewHorizons/Galaxy-Space-GTNH) | 1.1.148-GTNH |
 | [gendustry](https://github.com/GTNewHorizons/gendustry) | 1.10.0-GTNH |
 | [Gravitation-Suite-Neo](https://github.com/GTNewHorizons/Gravitation-Suite-Neo) | 1.4.1 |
 | [Gravitation-Suite-old](https://forum.industrial-craft.net/thread/6915-ic2-exp-1-7-10-gravitation-suite-v2-0-3/) | 2.0.3 |
 | [GregoryTweaksForCrafting](https://github.com/GTNewHorizons/GregoryTweaksForCrafting) | 1.1.0 |
-| [GT5-Unofficial](https://github.com/GTNewHorizons/GT5-Unofficial) | 5.09.55.68 |
+| [GT5-Unofficial](https://github.com/GTNewHorizons/GT5-Unofficial) | 5.09.55.70 |
 | [GTNH-Credits](https://github.com/GTNewHorizons/GTNH-Credits) | 1.5.0 |
 | [GTNH-TC-Wands](https://github.com/GTNewHorizons/GTNH-TC-Wands) | 1.5.1 |
 | [GTNHExtLib](https://github.com/GTNewHorizons/GTNHExtLib) | 1.1.2 |
@@ -407,7 +407,7 @@ Downloads can be found at https://www.gtnewhorizons.com/downloads/ - do not try 
 | [ModularUI](https://github.com/GTNewHorizons/ModularUI) | 1.4.1 |
 | [MouseTweaks](https://github.com/GTNewHorizons/MouseTweaks) | 2.6.0-GTNH |
 | [MrTJPCore](https://github.com/GTNewHorizons/MrTJPCore) | 1.4.1 |
-| [Natura](https://github.com/GTNewHorizons/Natura) | 2.9.1 |
+| [Natura](https://github.com/GTNewHorizons/Natura) | 2.9.2 |
 | [NaturesCompass](https://github.com/GTNewHorizons/NaturesCompass) | 1.6.1-GTNH |
 | [Navigator](https://github.com/GTNewHorizons/Navigator) | 1.2.0 |
 | [nei-custom-diagram](https://github.com/GTNewHorizons/nei-custom-diagram) | 1.9.3 |
@@ -434,7 +434,7 @@ Downloads can be found at https://www.gtnewhorizons.com/downloads/ - do not try 
 | [PersonalSpace](https://github.com/GTNewHorizons/PersonalSpace) | 1.1.1 |
 | [PlanNH](https://github.com/GTNewHorizons/PlanNH) | 0.4.0 |
 | [Player-API](https://github.com/GTNewHorizons/Player-API) | 1.6.0 |
-| [Postea](https://github.com/GTNewHorizons/Postea) | 1.3.1 |
+| [Postea](https://github.com/GTNewHorizons/Postea) | 1.4.0 |
 | [ProjectBlue](https://github.com/GTNewHorizons/ProjectBlue) | 1.3.3-GTNH |
 | [ProjectRed](https://github.com/GTNewHorizons/ProjectRed) | 4.13.6-GTNH |
 | [Railcraft](https://github.com/GTNewHorizons/Railcraft) | 9.18.2 |
@@ -448,7 +448,7 @@ Downloads can be found at https://www.gtnewhorizons.com/downloads/ - do not try 
 | [SC2](https://github.com/GTNewHorizons/SC2) | 2.4.0 |
 | [Schematica](https://github.com/GTNewHorizons/Schematica) | 1.13.4-GTNH |
 | [ServerUtilities](https://github.com/GTNewHorizons/ServerUtilities) | 2.5.11 |
-| [SGCraft](https://github.com/GTNewHorizons/SGCraft) | 1.5.1-GTNH |
+| [SGCraft](https://github.com/GTNewHorizons/SGCraft) | 1.5.2-GTNH |
 | [Share-Where-I-am](https://github.com/GTNewHorizons/Share-Where-I-am) | 2.2.0 |
 | [SimpleSkinBackport](https://github.com/GTNewHorizons/SimpleSkinBackport) | 1.1.1-GTNH |
 | [SleepingBags](https://github.com/GTNewHorizons/SleepingBags) | 0.4.1 |
