@@ -1,7 +1,7 @@
 {
   "config": {
     "name": "GT-New-Horizons-Modpack",
-    "latest_version": "2.10.0-nightly-2026-12-09",
+    "latest_version": "2.10.0-nightly-2026-12-11",
     "needs_attention": false,
     "versions": [
       {
@@ -8642,6 +8642,16 @@
         "filename": "2.10.0-nightly-2026-12-09.zip",
         "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/856565010",
         "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-09/2.10.0-nightly-2026-12-09.zip",
+        "extra_assets": []
+      },
+      {
+        "version_tag": "2.10.0-nightly-2026-12-11",
+        "changelog": "",
+        "prerelease": false,
+        "tagged_at": "2026-12-11T13:50:59+00:00",
+        "filename": "2.10.0-nightly-2026-12-11.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/865604670",
+        "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-11/2.10.0-nightly-2026-12-11.zip",
         "extra_assets": []
       }
     ],
@@ -39085,7 +39095,7 @@
     },
     {
       "name": "Binnie",
-      "latest_version": "2.7.1",
+      "latest_version": "2.7.2",
       "private": false,
       "versions": [
         {
@@ -40406,6 +40416,16 @@
           "filename": "binnie-mods-2.7.1.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Binnie/releases/assets/810013009",
           "browser_download_url": "https://github.com/GTNewHorizons/Binnie/releases/download/2.7.1/binnie-mods-2.7.1.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.7.2",
+          "changelog": "## What's Changed\n* Fix uninitialized GUI inventory slot issue by @StellarLunarr in https://github.com/GTNewHorizons/Binnie/pull/102\n\n## New Contributors\n* @StellarLunarr made their first contribution in https://github.com/GTNewHorizons/Binnie/pull/102\n\n**Full Changelog**: https://github.com/GTNewHorizons/Binnie/compare/2.7.1...2.7.2\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-11T13:51:27+00:00",
+          "filename": "binnie-mods-2.7.2.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Binnie/releases/assets/865606681",
+          "browser_download_url": "https://github.com/GTNewHorizons/Binnie/releases/download/2.7.2/binnie-mods-2.7.2.jar",
           "extra_assets": []
         }
       ],
@@ -57747,7 +57767,7 @@
     },
     {
       "name": "EnderIO",
-      "latest_version": "2.11.3",
+      "latest_version": "2.11.4",
       "private": false,
       "versions": [
         {
@@ -59908,6 +59928,16 @@
           "filename": "EnderIO-2.11.3.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/EnderIO/releases/assets/780619511",
           "browser_download_url": "https://github.com/GTNewHorizons/EnderIO/releases/download/2.11.3/EnderIO-2.11.3.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.11.4",
+          "changelog": "## What's Changed\n* Fix liquidConduit not connecting to steam machines by @RealSilverMoon in https://github.com/GTNewHorizons/EnderIO/pull/287\n\n## New Contributors\n* @RealSilverMoon made their first contribution in https://github.com/GTNewHorizons/EnderIO/pull/287\n\n**Full Changelog**: https://github.com/GTNewHorizons/EnderIO/compare/2.11.3...2.11.4\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-11T13:51:36+00:00",
+          "filename": "EnderIO-2.11.4.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/EnderIO/releases/assets/865607145",
+          "browser_download_url": "https://github.com/GTNewHorizons/EnderIO/releases/download/2.11.4/EnderIO-2.11.4.jar",
           "extra_assets": []
         }
       ],
@@ -72922,7 +72952,7 @@
     },
     {
       "name": "GT5-Unofficial",
-      "latest_version": "5.09.55.70",
+      "latest_version": "5.09.55.72",
       "private": false,
       "versions": [
         {
@@ -101454,6 +101484,26 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/858881800",
           "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.70/gregtech-5.09.55.70.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.71",
+          "changelog": "## What's Changed\n* SOFC Mk-1 & Mk-2 Rebalance by @mcmlevi in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8955\n* Fix: Restore industrial apiary methods provided to OpenComputers that were deleted by @hxync in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8730\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.70...5.09.55.71\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-10T20:04:53+00:00",
+          "filename": "gregtech-5.09.55.71.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/862107086",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.71/gregtech-5.09.55.71.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.72",
+          "changelog": "## What's Changed\n* Fix untranslated machine names in the Portable Scanner by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9046\n* Fix duplicate circuit names on ME crafting input hatches by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8983\n* Use GT iron plates in Railcraft Iron Tank Wall and Gauge assembler recipes by @suichanwa in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8991\n* move ulv - uv wireless hatches into the assembler by @chrombread in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9051\n\n## New Contributors\n* @suichanwa made their first contribution in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8991\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.71...5.09.55.72\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-11T13:52:55+00:00",
+          "filename": "gregtech-5.09.55.72.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/865612159",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.72/gregtech-5.09.55.72.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -104426,7 +104476,7 @@
     },
     {
       "name": "GTNHLib",
-      "latest_version": "0.12.17",
+      "latest_version": "0.12.18",
       "private": false,
       "versions": [
         {
@@ -107657,6 +107707,16 @@
           "filename": "gtnhlib-0.12.17.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/GTNHLib/releases/assets/856568724",
           "browser_download_url": "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.12.17/gtnhlib-0.12.17.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.12.18",
+          "changelog": "## What's Changed\n* Remove brackets from ChatComponentItemName by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GTNHLib/pull/549\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GTNHLib/compare/0.12.17...0.12.18\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-10T23:47:40+00:00",
+          "filename": "gtnhlib-0.12.18.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GTNHLib/releases/assets/862868407",
+          "browser_download_url": "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.12.18/gtnhlib-0.12.18.jar",
           "extra_assets": []
         }
       ],
@@ -112596,7 +112656,7 @@
     },
     {
       "name": "GuideNH",
-      "latest_version": "1.4.14",
+      "latest_version": "1.4.15",
       "private": false,
       "versions": [
         {
@@ -113327,6 +113387,16 @@
           "filename": "guidenh-1.4.14.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/GuideNH/releases/assets/838002663",
           "browser_download_url": "https://github.com/GTNewHorizons/GuideNH/releases/download/1.4.14/guidenh-1.4.14.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.4.15",
+          "changelog": "## What's Changed\n* fix web editor markdown page navigation by @ABKQPO in https://github.com/GTNewHorizons/GuideNH/pull/171\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GuideNH/compare/1.4.14...1.4.15\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-10T18:46:09+00:00",
+          "filename": "guidenh-1.4.15.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GuideNH/releases/assets/861786591",
+          "browser_download_url": "https://github.com/GTNewHorizons/GuideNH/releases/download/1.4.15/guidenh-1.4.15.jar",
           "extra_assets": []
         }
       ],
@@ -114366,7 +114436,7 @@
     },
     {
       "name": "Hodgepodge",
-      "latest_version": "2.8.23",
+      "latest_version": "2.8.24",
       "private": false,
       "versions": [
         {
@@ -121078,6 +121148,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/Hodgepodge/releases/assets/856614625",
           "browser_download_url": "https://github.com/GTNewHorizons/Hodgepodge/releases/download/2.8.23/hodgepodge-2.8.23.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "2.8.24",
+          "changelog": "## What's Changed\n* Fix Extra Utilities drum fluid color cache sharing across icons by @shimotsuki113 in https://github.com/GTNewHorizons/Hodgepodge/pull/1103\n\n## New Contributors\n* @shimotsuki113 made their first contribution in https://github.com/GTNewHorizons/Hodgepodge/pull/1103\n\n**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.8.23...2.8.24\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-10T20:03:02+00:00",
+          "filename": "hodgepodge-2.8.24.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Hodgepodge/releases/assets/862100162",
+          "browser_download_url": "https://github.com/GTNewHorizons/Hodgepodge/releases/download/2.8.24/hodgepodge-2.8.24.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -121773,7 +121853,7 @@
     },
     {
       "name": "HydroEnergy",
-      "latest_version": "1.5.1",
+      "latest_version": "1.5.2",
       "private": false,
       "versions": [
         {
@@ -122284,6 +122364,16 @@
           "filename": "hydroenergy-1.5.1.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/HydroEnergy/releases/assets/747372199",
           "browser_download_url": "https://github.com/GTNewHorizons/HydroEnergy/releases/download/1.5.1/hydroenergy-1.5.1.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.5.2",
+          "changelog": "## What's Changed\n* Move HydroEnergy names and tooltips out of GregTech.lang by @Eldrinn-Elantey in https://github.com/GTNewHorizons/HydroEnergy/pull/57\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/HydroEnergy/compare/1.5.1...1.5.2\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-11T13:51:42+00:00",
+          "filename": "hydroenergy-1.5.2.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/HydroEnergy/releases/assets/865607480",
+          "browser_download_url": "https://github.com/GTNewHorizons/HydroEnergy/releases/download/1.5.2/hydroenergy-1.5.2.jar",
           "extra_assets": []
         }
       ],
@@ -137195,7 +137285,7 @@
     },
     {
       "name": "MatterManipulator",
-      "latest_version": "0.2.10-GTNH",
+      "latest_version": "0.2.11-GTNH",
       "private": false,
       "versions": [
         {
@@ -138486,6 +138576,16 @@
           "filename": "matter-manipulator-0.2.10-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/MatterManipulator/releases/assets/856566661",
           "browser_download_url": "https://github.com/GTNewHorizons/MatterManipulator/releases/download/0.2.10-GTNH/matter-manipulator-0.2.10-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.2.11-GTNH",
+          "changelog": "## What's Changed\n* Fix AE2 dep by @Azusfin in https://github.com/GTNewHorizons/MatterManipulator/pull/149\n* Bump OC dep by @Azusfin in https://github.com/GTNewHorizons/MatterManipulator/pull/150\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/MatterManipulator/compare/0.2.10-GTNH...0.2.11-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-11T13:51:45+00:00",
+          "filename": "matter-manipulator-0.2.11-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/MatterManipulator/releases/assets/865607696",
+          "browser_download_url": "https://github.com/GTNewHorizons/MatterManipulator/releases/download/0.2.11-GTNH/matter-manipulator-0.2.11-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -141970,7 +142070,7 @@
     },
     {
       "name": "ModularUI2",
-      "latest_version": "2.4.6-1.7.10",
+      "latest_version": "2.4.7-1.7.10",
       "private": false,
       "versions": [
         {
@@ -143531,6 +143631,16 @@
           "filename": "modularui2-2.4.6-1.7.10.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ModularUI2/releases/assets/833431161",
           "browser_download_url": "https://github.com/GTNewHorizons/ModularUI2/releases/download/2.4.6-1.7.10/modularui2-2.4.6-1.7.10.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.4.7-1.7.10",
+          "changelog": "<!-- Release notes generated using configuration in .github/release.yml at 2.4.7-1.7.10 -->\n\n## What's Changed\n* Make ListWidget clamp scroll in postResize by @Ressed in https://github.com/GTNewHorizons/ModularUI2/pull/162\n\n## New Contributors\n* @Ressed made their first contribution in https://github.com/GTNewHorizons/ModularUI2/pull/162\n\n**Full Changelog**: https://github.com/GTNewHorizons/ModularUI2/compare/2.4.6-1.7.10...2.4.7-1.7.10\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-11T13:51:29+00:00",
+          "filename": "modularui2-2.4.7-1.7.10.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ModularUI2/releases/assets/865606788",
+          "browser_download_url": "https://github.com/GTNewHorizons/ModularUI2/releases/download/2.4.7-1.7.10/modularui2-2.4.7-1.7.10.jar",
           "extra_assets": []
         }
       ],
@@ -168560,7 +168670,7 @@
     },
     {
       "name": "OpenComputers",
-      "latest_version": "1.13.3-GTNH",
+      "latest_version": "1.13.4-GTNH",
       "private": false,
       "versions": [
         {
@@ -170381,6 +170491,16 @@
           "filename": "OpenComputers-1.13.3-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/OpenComputers/releases/assets/827342646",
           "browser_download_url": "https://github.com/GTNewHorizons/OpenComputers/releases/download/1.13.3-GTNH/OpenComputers-1.13.3-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.13.4-GTNH",
+          "changelog": "## What's Changed\n* Use AE2NH dep by @Azusfin in https://github.com/GTNewHorizons/OpenComputers/pull/248\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/OpenComputers/compare/1.13.3-GTNH...1.13.4-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-11T00:55:55+00:00",
+          "filename": "OpenComputers-1.13.4-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/OpenComputers/releases/assets/863076144",
+          "browser_download_url": "https://github.com/GTNewHorizons/OpenComputers/releases/download/1.13.4-GTNH/OpenComputers-1.13.4-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -193089,7 +193209,7 @@
     },
     {
       "name": "ThaumicHorizons",
-      "latest_version": "1.9.2",
+      "latest_version": "1.9.3",
       "private": false,
       "versions": [
         {
@@ -193902,6 +194022,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicHorizons/releases/assets/837997299",
           "browser_download_url": "https://github.com/GTNewHorizons/ThaumicHorizons/releases/download/1.9.2/ThaumicHorizons-1.9.2.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "1.9.3",
+          "changelog": "## What's Changed\n* Fix animated golem client max health resetting to 5 hearts on heal by @shimotsuki113 in https://github.com/GTNewHorizons/ThaumicHorizons/pull/161\n\n## New Contributors\n* @shimotsuki113 made their first contribution in https://github.com/GTNewHorizons/ThaumicHorizons/pull/161\n\n**Full Changelog**: https://github.com/GTNewHorizons/ThaumicHorizons/compare/1.9.2...1.9.3\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-11T13:51:52+00:00",
+          "filename": "ThaumicHorizons-1.9.3.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicHorizons/releases/assets/865608186",
+          "browser_download_url": "https://github.com/GTNewHorizons/ThaumicHorizons/releases/download/1.9.3/ThaumicHorizons-1.9.3.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -194361,7 +194491,7 @@
     },
     {
       "name": "ThaumicTinkerer",
-      "latest_version": "2.13.6",
+      "latest_version": "2.13.7",
       "private": false,
       "versions": [
         {
@@ -195402,6 +195532,16 @@
           "filename": "ThaumicTinkerer-2.13.6.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicTinkerer/releases/assets/813224861",
           "browser_download_url": "https://github.com/GTNewHorizons/ThaumicTinkerer/releases/download/2.13.6/ThaumicTinkerer-2.13.6.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.13.7",
+          "changelog": "## What's Changed\n* Dashboard HUD support by @Ranzuu in https://github.com/GTNewHorizons/ThaumicTinkerer/pull/112\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/ThaumicTinkerer/compare/2.13.6...2.13.7\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-11T13:51:45+00:00",
+          "filename": "ThaumicTinkerer-2.13.7.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicTinkerer/releases/assets/865607664",
+          "browser_download_url": "https://github.com/GTNewHorizons/ThaumicTinkerer/releases/download/2.13.7/ThaumicTinkerer-2.13.7.jar",
           "extra_assets": []
         }
       ],
@@ -207508,7 +207648,7 @@
     },
     {
       "name": "WitchingGadgets",
-      "latest_version": "1.9.5-GTNH",
+      "latest_version": "1.9.6-GTNH",
       "private": false,
       "versions": [
         {
@@ -209000,6 +209140,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/WitchingGadgets/releases/assets/856568045",
           "browser_download_url": "https://github.com/GTNewHorizons/WitchingGadgets/releases/download/1.9.5-GTNH/WitchingGadgets-1.9.5-GTNH.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "1.9.6-GTNH",
+          "changelog": "## What's Changed\n* Fix Mantle of the Raven triggering flight boost during zero-G freefall by @shimotsuki113 in https://github.com/GTNewHorizons/WitchingGadgets/pull/156\n\n## New Contributors\n* @shimotsuki113 made their first contribution in https://github.com/GTNewHorizons/WitchingGadgets/pull/156\n\n**Full Changelog**: https://github.com/GTNewHorizons/WitchingGadgets/compare/1.9.5-GTNH...1.9.6-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-10T18:44:30+00:00",
+          "filename": "WitchingGadgets-1.9.6-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/WitchingGadgets/releases/assets/861779968",
+          "browser_download_url": "https://github.com/GTNewHorizons/WitchingGadgets/releases/download/1.9.6-GTNH/WitchingGadgets-1.9.6-GTNH.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -209138,6 +209288,6 @@
   ],
   "latest_experimental": 141,
   "latest_successful_experimental": 141,
-  "latest_daily": 884,
-  "latest_successful_daily": 884
+  "latest_daily": 885,
+  "latest_successful_daily": 885
 }

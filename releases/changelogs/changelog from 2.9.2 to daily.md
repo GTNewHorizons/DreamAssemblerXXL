@@ -260,10 +260,11 @@ Mod is client-side only.
 >* Skip block break handling without task instances by @boubou19 in https://github.com/GTNewHorizons/BetterQuesting/pull/275 (3.9.1-GTNH)
 >* Move notification config options into their own category by @wlhlm in https://github.com/GTNewHorizons/BetterQuesting/pull/267 (3.9.0-GTNH)
 
-# Updated - Binnie - 2.6.52 --> 2.7.1
-**Full Changelog**: https://github.com/GTNewHorizons/Binnie/compare/2.6.52...2.7.1
+# Updated - Binnie - 2.6.52 --> 2.7.2
+**Full Changelog**: https://github.com/GTNewHorizons/Binnie/compare/2.6.52...2.7.2
 
 ## What's Changed:
+>* Fix uninitialized GUI inventory slot issue by @StellarLunarr in https://github.com/GTNewHorizons/Binnie/pull/102 (2.7.2)
 >* fix BCConfig not being registered by @Alexdoru in https://github.com/GTNewHorizons/Binnie/pull/129 (2.7.1)
 >* Edit lifespan changes health too by @MarloGr in https://github.com/GTNewHorizons/Binnie/pull/122 (2.7.0)
 
@@ -556,10 +557,11 @@ Mod is client-side only.
 >* Fix unconditional ArrowNockEvent cancellation in InfiniBow.java by @Dalphus in https://github.com/GTNewHorizons/EnderCore/pull/36 (0.6.1)
 >* Support vanilla fluids with U/R in NEI Widgets by @sbancuz in https://github.com/GTNewHorizons/EnderCore/pull/35 (0.6.0)
 
-# Updated - EnderIO - 2.10.55 --> 2.11.3
-**Full Changelog**: https://github.com/GTNewHorizons/EnderIO/compare/2.10.55...2.11.3
+# Updated - EnderIO - 2.10.55 --> 2.11.4
+**Full Changelog**: https://github.com/GTNewHorizons/EnderIO/compare/2.10.55...2.11.4
 
 ## What's Changed:
+>* Fix liquidConduit not connecting to steam machines by @RealSilverMoon in https://github.com/GTNewHorizons/EnderIO/pull/287 (2.11.4)
 >* Dashboard HUD support by @Ranzuu in https://github.com/GTNewHorizons/EnderIO/pull/284 (2.11.3)
 >* Add New Ender Fluid Conduits for Late Game by @shironakoushi in https://github.com/GTNewHorizons/EnderIO/pull/272 (2.11.2)
 >* Fix the inventory name display issue by @Discreater in https://github.com/GTNewHorizons/EnderIO/pull/283 (2.11.1)
@@ -684,10 +686,16 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23 (1.1.0)
 >* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24 (1.1.0)
 
-# Updated - GT5-Unofficial - 5.09.54.277 --> 5.09.55.70
-**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.277...5.09.55.70
+# Updated - GT5-Unofficial - 5.09.54.277 --> 5.09.55.72
+**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.277...5.09.55.72
 
 ## What's Changed:
+>* Fix untranslated machine names in the Portable Scanner by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9046 (5.09.55.72)
+>* Fix duplicate circuit names on ME crafting input hatches by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8983 (5.09.55.72)
+>* Use GT iron plates in Railcraft Iron Tank Wall and Gauge assembler recipes by @suichanwa in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8991 (5.09.55.72)
+>* move ulv - uv wireless hatches into the assembler by @chrombread in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9051 (5.09.55.72)
+>* SOFC Mk-1 & Mk-2 Rebalance by @mcmlevi in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8955 (5.09.55.71)
+>* Fix: Restore industrial apiary methods provided to OpenComputers that were deleted by @hxync in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8730 (5.09.55.71)
 >* remove old particles and cyclotron casing by @MLGfruitshoot in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9039 (5.09.55.70)
 >* Fix typo in Churitsu chemical formula by @NAMER3334 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9045 (5.09.55.69)
 >* Add GT fluid info to NEI fluid display tooltip by @slprime in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8660 (5.09.55.68)
@@ -934,10 +942,11 @@ Mod is client-side only.
 >* add DFU by @0hwx in https://github.com/GTNewHorizons/GTNHExtLib/pull/7 (1.1.1)
 >* Delegate JVM to the child class loader by @mitchej123 in https://github.com/GTNewHorizons/GTNHExtLib/pull/9 (1.1.0)
 
-# Updated - GTNHLib - 0.11.58 --> 0.12.17
-**Full Changelog**: https://github.com/GTNewHorizons/GTNHLib/compare/0.11.58...0.12.17
+# Updated - GTNHLib - 0.11.58 --> 0.12.18
+**Full Changelog**: https://github.com/GTNewHorizons/GTNHLib/compare/0.11.58...0.12.18
 
 ## What's Changed:
+>* Remove brackets from ChatComponentItemName by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GTNHLib/pull/549 (0.12.18)
 >* Fix QueueLogAppender classloading for server GUI by @yuhan3958 in https://github.com/GTNewHorizons/GTNHLib/pull/476 (0.12.17)
 >* Apply BoP flower Pot Rendering Mixins on Client Only  by @KAMKEEL in https://github.com/GTNewHorizons/GTNHLib/pull/479 (0.12.16)
 >* Dashboard HUD support by @Ranzuu in https://github.com/GTNewHorizons/GTNHLib/pull/497 (0.12.15)
@@ -1003,10 +1012,11 @@ Mod is client-side only.
 ## What's Changed:
 >* Optimize Images and Workflow by @UltraProdigy in https://github.com/GTNewHorizons/GregoryTweaksForCrafting/pull/4 (1.1.0)
 
-# Updated - GuideNH - 1.3.60 --> 1.4.14
-**Full Changelog**: https://github.com/GTNewHorizons/GuideNH/compare/1.3.60...1.4.14
+# Updated - GuideNH - 1.3.60 --> 1.4.15
+**Full Changelog**: https://github.com/GTNewHorizons/GuideNH/compare/1.3.60...1.4.15
 
 ## What's Changed:
+>* fix web editor markdown page navigation by @ABKQPO in https://github.com/GTNewHorizons/GuideNH/pull/171 (1.4.15)
 >* Add guide language and reading settings by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GuideNH/pull/168 (1.4.14)
 >* adapt to the changes made by nei by @ABKQPO in https://github.com/GTNewHorizons/GuideNH/pull/166 (1.4.13)
 >* Improve resource handling and runtime reliability by @ABKQPO in https://github.com/GTNewHorizons/GuideNH/pull/164 (1.4.13)
@@ -1045,10 +1055,11 @@ Mod is client-side only.
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# Updated - Hodgepodge - 2.7.227 --> 2.8.23
-**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.7.227...2.8.23
+# Updated - Hodgepodge - 2.7.227 --> 2.8.24
+**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.7.227...2.8.24
 
 ## What's Changed:
+>* Fix Extra Utilities drum fluid color cache sharing across icons by @shimotsuki113 in https://github.com/GTNewHorizons/Hodgepodge/pull/1103 (2.8.24)
 >* Fix ghost blocks when breaking blocks instantly by @Alexdoru in https://github.com/GTNewHorizons/Hodgepodge/pull/1093 (2.8.23)
 >* imp(PathSanitizer): make file names safe on all platforms by @leagris in https://github.com/GTNewHorizons/Hodgepodge/pull/1107 (2.8.23)
 >* switch to new RFB transform signature by @danyadev in https://github.com/GTNewHorizons/Hodgepodge/pull/758 (2.8.22)
@@ -1095,10 +1106,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* change the quantity unit from B to G by @ABKQPO in https://github.com/GTNewHorizons/HoloInventory/pull/68 (2.6.0-GTNH)
 
-# Updated - HydroEnergy - 1.4.26 --> 1.5.1
-**Full Changelog**: https://github.com/GTNewHorizons/HydroEnergy/compare/1.4.26...1.5.1
+# Updated - HydroEnergy - 1.4.26 --> 1.5.2
+**Full Changelog**: https://github.com/GTNewHorizons/HydroEnergy/compare/1.4.26...1.5.2
 
 ## What's Changed:
+>* Move HydroEnergy names and tooltips out of GregTech.lang by @Eldrinn-Elantey in https://github.com/GTNewHorizons/HydroEnergy/pull/57 (1.5.2)
 >* GT5 dependency bump & changes by @Sanduhr32 in https://github.com/GTNewHorizons/HydroEnergy/pull/56 (1.5.1)
 >* Fix hardcoded text and use full voltage prefixes for Hydro Pump/Turbine names by @shironakoushi in https://github.com/GTNewHorizons/HydroEnergy/pull/55 (1.5.0)
 
@@ -1264,10 +1276,12 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Add ability to override metadata for MultiItemBlock localization string by @tiffit in https://github.com/GTNewHorizons/Mantle/pull/13 (0.6.0)
 
-# Updated - MatterManipulator - 0.1.77-GTNH --> 0.2.10-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/MatterManipulator/compare/0.1.77-GTNH...0.2.10-GTNH
+# Updated - MatterManipulator - 0.1.77-GTNH --> 0.2.11-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/MatterManipulator/compare/0.1.77-GTNH...0.2.11-GTNH
 
 ## What's Changed:
+>* Fix AE2 dep by @Azusfin in https://github.com/GTNewHorizons/MatterManipulator/pull/149 (0.2.11-GTNH)
+>* Bump OC dep by @Azusfin in https://github.com/GTNewHorizons/MatterManipulator/pull/150 (0.2.11-GTNH)
 >* Actually deprecate old method and make scheduler as default by @Azusfin in https://github.com/GTNewHorizons/MatterManipulator/pull/135 (0.2.10-GTNH)
 >* Move Uplink names and tooltips into resources by @Eldrinn-Elantey in https://github.com/GTNewHorizons/MatterManipulator/pull/147 (0.2.10-GTNH)
 >* Use renderViewEntity instead of thePlayer for box and ruler rendering by @PopovNx in https://github.com/GTNewHorizons/MatterManipulator/pull/145 (0.2.9-GTNH)
@@ -1313,10 +1327,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* [Memory-opti:fix leak] Fix memory leak in ModularUIContext by @Alexdoru in https://github.com/GTNewHorizons/ModularUI/pull/94 (1.4.0)
 >* Optimize Images and Workflow by @UltraProdigy in https://github.com/GTNewHorizons/ModularUI/pull/95 (1.4.0)
 
-# Updated - ModularUI2 - 2.3.97-1.7.10 --> 2.4.6-1.7.10
-**Full Changelog**: https://github.com/GTNewHorizons/ModularUI2/compare/2.3.97-1.7.10...2.4.6-1.7.10
+# Updated - ModularUI2 - 2.3.97-1.7.10 --> 2.4.7-1.7.10
+**Full Changelog**: https://github.com/GTNewHorizons/ModularUI2/compare/2.3.97-1.7.10...2.4.7-1.7.10
 
 ## What's Changed:
+>* Make ListWidget clamp scroll in postResize by @Ressed in https://github.com/GTNewHorizons/ModularUI2/pull/162 (2.4.7-1.7.10)
 >* Fix scrolling text truncation when scaled by @lstringslunar in https://github.com/GTNewHorizons/ModularUI2/pull/184 (2.4.6-1.7.10)
 >* FluidStack rendered text unification by @Connor-Colenso in https://github.com/GTNewHorizons/ModularUI2/pull/183 (2.4.5-1.7.10)
 >* Marked gtnhlib as required dep for platforms by @JackOfNoneTrades in https://github.com/GTNewHorizons/ModularUI2/pull/181 (2.4.4-1.7.10)
@@ -1523,10 +1538,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix: keep Builder Guide and Cannon animations client-side by @Worive in https://github.com/GTNewHorizons/OpenBlocks/pull/70 (1.13.1-GTNH)
 >* Ignore grave interactions from a dead player by @Eldrinn-Elantey in https://github.com/GTNewHorizons/OpenBlocks/pull/66 (1.13.0-GTNH)
 
-# Updated - OpenComputers - 1.12.71-GTNH --> 1.13.3-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/OpenComputers/compare/1.12.71-GTNH...1.13.3-GTNH
+# Updated - OpenComputers - 1.12.71-GTNH --> 1.13.4-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/OpenComputers/compare/1.12.71-GTNH...1.13.4-GTNH
 
 ## What's Changed:
+>* Use AE2NH dep by @Azusfin in https://github.com/GTNewHorizons/OpenComputers/pull/248 (1.13.4-GTNH)
 >* Fix AE2 crafting requests from computers being cancelled on reload by @Maselkov in https://github.com/GTNewHorizons/OpenComputers/pull/239 (1.13.3-GTNH)
 >* Add ignoreMissing and lite options to Craftable.request by @Maselkov in https://github.com/GTNewHorizons/OpenComputers/pull/246 (1.13.3-GTNH)
 >* Migrate to ForgeMultipart Java API by @Algent in https://github.com/GTNewHorizons/OpenComputers/pull/241 (1.13.2-GTNH)
@@ -1866,10 +1882,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Nerfed seasonal boot discounts and unified Comet boot bonuses by @thehoblit in https://github.com/GTNewHorizons/ThaumicBoots/pull/55 (1.6.0)
 
-# Updated - ThaumicHorizons - 1.8.28 --> 1.9.2
-**Full Changelog**: https://github.com/GTNewHorizons/ThaumicHorizons/compare/1.8.28...1.9.2
+# Updated - ThaumicHorizons - 1.8.28 --> 1.9.3
+**Full Changelog**: https://github.com/GTNewHorizons/ThaumicHorizons/compare/1.8.28...1.9.3
 
 ## What's Changed:
+>* Fix animated golem client max health resetting to 5 hearts on heal by @shimotsuki113 in https://github.com/GTNewHorizons/ThaumicHorizons/pull/161 (1.9.3)
 >* Fix soul beacon and amulet mirror by @Viptunbeqwfwew in https://github.com/GTNewHorizons/ThaumicHorizons/pull/106 (1.9.2)
 >* Give the planar portal a display name by @Eldrinn-Elantey in https://github.com/GTNewHorizons/ThaumicHorizons/pull/156 (1.9.1)
 >* Fixes mooshroom infusion crash by @HaraldKorneliussen in https://github.com/GTNewHorizons/ThaumicHorizons/pull/136 (1.9.0)
@@ -1880,10 +1897,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Fix Contact Discharge augmentation check and melee damage interaction by @shimotsuki113 in https://github.com/GTNewHorizons/ThaumicMachina/pull/4 (0.3.1-GTNH)
 
-# Updated - ThaumicTinkerer - 2.12.35 --> 2.13.6
-**Full Changelog**: https://github.com/GTNewHorizons/ThaumicTinkerer/compare/2.12.35...2.13.6
+# Updated - ThaumicTinkerer - 2.12.35 --> 2.13.7
+**Full Changelog**: https://github.com/GTNewHorizons/ThaumicTinkerer/compare/2.12.35...2.13.7
 
 ## What's Changed:
+>* Dashboard HUD support by @Ranzuu in https://github.com/GTNewHorizons/ThaumicTinkerer/pull/112 (2.13.7)
 >* Blacklist doors from Dislocation Focus by @thehoblit in https://github.com/GTNewHorizons/ThaumicTinkerer/pull/122 (2.13.6)
 >* Fix NPE when stacking TT slabs by @Caedis in https://github.com/GTNewHorizons/ThaumicTinkerer/pull/120 (2.13.5)
 >* Tint compound aspect infused seeds to match their aspect color by @Tahkeh in https://github.com/GTNewHorizons/ThaumicTinkerer/pull/118 (2.13.4)
@@ -2040,10 +2058,11 @@ Mod is client-side only.
 >* Allow Charm of Fanciful Thoughts to be used as a bauble by @Kynake in https://github.com/GTNewHorizons/WitcheryExtras/pull/52 (1.5.1)
 >* Localized another GUI title with mixin by @Ranzuu in https://github.com/GTNewHorizons/WitcheryExtras/pull/47 (1.5.0)
 
-# Updated - WitchingGadgets - 1.8.54-GTNH --> 1.9.5-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/WitchingGadgets/compare/1.8.54-GTNH...1.9.5-GTNH
+# Updated - WitchingGadgets - 1.8.54-GTNH --> 1.9.6-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/WitchingGadgets/compare/1.8.54-GTNH...1.9.6-GTNH
 
 ## What's Changed:
+>* Fix Mantle of the Raven triggering flight boost during zero-G freefall by @shimotsuki113 in https://github.com/GTNewHorizons/WitchingGadgets/pull/156 (1.9.6-GTNH)
 >* Make Primordial Armor enchantable again by @czqwq in https://github.com/GTNewHorizons/WitchingGadgets/pull/153 (1.9.5-GTNH)
 >* Fix incorrect infernal blast furnace thaumonomicon entry by @GreatBrandon in https://github.com/GTNewHorizons/WitchingGadgets/pull/150 (1.9.4-GTNH)
 >* Migrate to ForgeMultipart Java API by @Algent in https://github.com/GTNewHorizons/WitchingGadgets/pull/149 (1.9.3-GTNH)
@@ -2150,4 +2169,4 @@ Mod is client-side only.
 >* Fix TTRenderStack by @evgengoldwar in https://github.com/GTNewHorizons/waila/pull/75 (1.20.0)
 
 # Credits
-Special thanks to @0hwx, @2ndDerivative, @abdelhadi703, @abel1502, @ABKQPO, @Ableytner, @ah-OOG-ah, @Alexdoru, @Algent, @alppp, @Angry3vilbot, @AnsonYeung, @Antaresque, @ArkanLabsTeam, @Armisael5, @Aspy1, @Auynonymous, @Azusfin, @barsikus007, @BoringDolphin312, @boubou19, @C0bra5, @Caedis, @Caleb-T-Owens, @Cardinalstars, @Charsy89, @Chitak985, @chrombread, @Connor-Colenso, @CPFe1, @cubefury, @czqwq, @Dalphus, @danyadev, @DarkShadow44, @Discreater, @DreamYao520, @dvdmandt, @DylanTaylor1, @Eclipse-Sol, @Eldrinn-Elantey, @Elios5014, @evgengoldwar, @fehling135, @felixfour, @fluffle, @FourIsTheNumber, @freemanovec, @FYWinds, @GDCloudstrike, @Georggi, @github-actions[bot], @Glease, @glektarssza, @glowredman, @gorbit99, @Graymare, @GreatBrandon, @ham-corp, @HaraldKorneliussen, @HeaoYe, @hinyb, @hussain-najeb, @Indemnity83, @iocmet, @JackOfNoneTrades, @JL2210, @jude123412, @JustRomanBZK, @K44tz, @KAMKEEL, @kevku, @Kikismine, @Kogepan229, @koolkrafter5, @kuba6000, @KyleAvalani, @Kynake, @label-sync-bot-gtnh[bot], @LazyFlesh, @leagris, @loenaaaa, @lolmat13, @LooseEthics, @lstringslunar, @luoyangyuli2001, @Lyfts, @lynxx131, @Majora320, @MalTeeez, @MarloGr, @Maselkov, @mattiasploesch-cpu, @mgomezch, @micvog, @MisterSzled, @mitchej123, @MLGfruitshoot, @Moraquui, @N0t-Brian, @NAMER3334, @nh-labelbot[bot], @Nikolay-Sitnikov, @nimuck, @nullorator, @OneEyeMaker, @onion-evan, @OrderedSet86, @pali6, @paulzzh, @Pilad, @Pilzinsel64, @PLASMAchicken, @PopovNx, @Pxx500, @querns, @RainVaporeon, @Ranzuu, @RealSilverMoon, @RecursivePineapple, @Ressed, @rieverholic, @Ruling-0, @Rwqzni, @Sanduhr32, @sbancuz, @serenibyss, @shimotsuki113, @shinyashen, @shironakoushi, @Simolater, @sivaDog, @slprime, @suichanwa, @sunshinekitsune, @SuperSoupr, @Tahkeh, @Taskeren, @thehoblit, @thewisking, @TheYoingLad, @tiffit, @toenailsin, @tomasz-brak, @TotallyNotOndre, @UltraProdigy, @Vaneyk1973, @vcwdfca, @vermz99, @Viptunbeqwfwew, @VortexSo4, @vVvDAPPA, @wlhlm, @Worive, @Xela10001, @XSXLL22, @Yoshy2002, @Yucheng-0909, @YueLengM, @yuhan3958, @zaru-noodles, @ZnxTech, @zTotto, @zyf051520, for their code contributions listed above, and to everyone else who helped, including all of our beta testers! <3
+Special thanks to @0hwx, @2ndDerivative, @abdelhadi703, @abel1502, @ABKQPO, @Ableytner, @ah-OOG-ah, @Alexdoru, @Algent, @alppp, @Angry3vilbot, @AnsonYeung, @Antaresque, @ArkanLabsTeam, @Armisael5, @Aspy1, @Auynonymous, @Azusfin, @barsikus007, @BoringDolphin312, @boubou19, @C0bra5, @Caedis, @Caleb-T-Owens, @Cardinalstars, @Charsy89, @Chitak985, @chrombread, @Connor-Colenso, @CPFe1, @cubefury, @czqwq, @Dalphus, @danyadev, @DarkShadow44, @Discreater, @DreamYao520, @dvdmandt, @DylanTaylor1, @Eclipse-Sol, @Eldrinn-Elantey, @Elios5014, @evgengoldwar, @fehling135, @felixfour, @fluffle, @FourIsTheNumber, @freemanovec, @FYWinds, @GDCloudstrike, @Georggi, @github-actions[bot], @Glease, @glektarssza, @glowredman, @gorbit99, @Graymare, @GreatBrandon, @ham-corp, @HaraldKorneliussen, @HeaoYe, @hinyb, @hussain-najeb, @hxync, @Indemnity83, @iocmet, @JackOfNoneTrades, @JL2210, @jude123412, @JustRomanBZK, @K44tz, @KAMKEEL, @kevku, @Kikismine, @Kogepan229, @koolkrafter5, @kuba6000, @KyleAvalani, @Kynake, @label-sync-bot-gtnh[bot], @LazyFlesh, @leagris, @loenaaaa, @lolmat13, @LooseEthics, @lstringslunar, @luoyangyuli2001, @Lyfts, @lynxx131, @Majora320, @MalTeeez, @MarloGr, @Maselkov, @mattiasploesch-cpu, @mcmlevi, @mgomezch, @micvog, @MisterSzled, @mitchej123, @MLGfruitshoot, @Moraquui, @N0t-Brian, @NAMER3334, @nh-labelbot[bot], @Nikolay-Sitnikov, @nimuck, @nullorator, @OneEyeMaker, @onion-evan, @OrderedSet86, @pali6, @paulzzh, @Pilad, @Pilzinsel64, @PLASMAchicken, @PopovNx, @Pxx500, @querns, @RainVaporeon, @Ranzuu, @RealSilverMoon, @RecursivePineapple, @Ressed, @rieverholic, @Ruling-0, @Rwqzni, @Sanduhr32, @sbancuz, @serenibyss, @shimotsuki113, @shinyashen, @shironakoushi, @Simolater, @sivaDog, @slprime, @StellarLunarr, @suichanwa, @sunshinekitsune, @SuperSoupr, @Tahkeh, @Taskeren, @thehoblit, @thewisking, @TheYoingLad, @tiffit, @toenailsin, @tomasz-brak, @TotallyNotOndre, @UltraProdigy, @Vaneyk1973, @vcwdfca, @vermz99, @Viptunbeqwfwew, @VortexSo4, @vVvDAPPA, @wlhlm, @Worive, @Xela10001, @XSXLL22, @Yoshy2002, @Yucheng-0909, @YueLengM, @yuhan3958, @zaru-noodles, @ZnxTech, @zTotto, @zyf051520, for their code contributions listed above, and to everyone else who helped, including all of our beta testers! <3
