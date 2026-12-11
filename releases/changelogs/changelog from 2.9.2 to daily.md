@@ -49,11 +49,12 @@
 ## What's Changed:
 >* Patch trophies looking broken on texture packs by @Connor-Colenso in https://github.com/GTNewHorizons/Amazing-Trophies/pull/33 (1.5.1)
 
-# Updated - Angelica - 2.2.46 --> 2.2.52
+# Updated - Angelica - 2.2.46 --> 2.2.53
 Mod is client-side only.
-**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.46...2.2.52
+**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.46...2.2.53
 
 ## What's Changed:
+>* Add font formatting API by @Ranzuu in https://github.com/GTNewHorizons/Angelica/pull/2409 (2.2.53)
 >* add api for mods to add options to video settings by @onion-evan in https://github.com/GTNewHorizons/Angelica/pull/2395 (2.2.52)
 >* Default terrain multi-draw mode to Auto by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2405 (2.2.52)
 >* Fix SDL-GPU freezing on macOS by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2402 (2.2.51)
@@ -194,10 +195,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Healing axe offhand fix by @Connor-Colenso in https://github.com/GTNewHorizons/Backhand/pull/204 (1.9.0)
 
-# Updated - Battlegear2-for-Backhand - 1.6.8-backhand --> 1.7.1-backhand
-**Full Changelog**: https://github.com/GTNewHorizons/Battlegear2-for-Backhand/compare/1.6.8-backhand...1.7.1-backhand
+# Updated - Battlegear2-for-Backhand - 1.6.8-backhand --> 1.7.2-backhand
+**Full Changelog**: https://github.com/GTNewHorizons/Battlegear2-for-Backhand/compare/1.6.8-backhand...1.7.2-backhand
 
 ## What's Changed:
+>* Dashboard HUD support by @Ranzuu in https://github.com/GTNewHorizons/Battlegear2-for-Backhand/pull/17 (1.7.2-backhand)
 >* Fix arrow variants disappearing when unloaded by @nimuck in https://github.com/GTNewHorizons/Battlegear2-for-Backhand/pull/18 (1.7.1-backhand)
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Battlegear2-for-Backhand/pull/16 (1.7.0-backhand)
 >* Fix the issue where Ender Arrows break blocks by @ABKQPO in https://github.com/GTNewHorizons/Battlegear2-for-Backhand/pull/15 (1.7.0-backhand)

@@ -1,8 +1,8 @@
 {
   "version": "previous_daily",
   "last_version": "previous_daily",
-  "last_updated": "2026-12-10T18:35:30.663863+00:00",
-  "config": "2.10.0-nightly-2026-12-09",
+  "last_updated": "2026-12-11T13:57:38.558732+00:00",
+  "config": "2.10.0-nightly-2026-12-11",
   "github_mods": {
     "AdventureBackpack2": {
       "version": "1.5.3-GTNH",
@@ -57,7 +57,7 @@
       "side": "BOTH"
     },
     "Binnie": {
-      "version": "2.7.1",
+      "version": "2.7.2",
       "side": "BOTH"
     },
     "BlockLimiter": {
@@ -145,7 +145,7 @@
       "side": "BOTH"
     },
     "EnderIO": {
-      "version": "2.11.3",
+      "version": "2.11.4",
       "side": "BOTH"
     },
     "EnderStorage": {
@@ -201,7 +201,7 @@
       "side": "BOTH"
     },
     "GT5-Unofficial": {
-      "version": "5.09.55.70",
+      "version": "5.09.55.72",
       "side": "BOTH"
     },
     "GTNH-TC-Wands": {
@@ -209,7 +209,7 @@
       "side": "BOTH"
     },
     "GTNHLib": {
-      "version": "0.12.17",
+      "version": "0.12.18",
       "side": "BOTH"
     },
     "Hardcore-Ender-Expansion": {
@@ -221,7 +221,7 @@
       "side": "BOTH"
     },
     "Hodgepodge": {
-      "version": "2.8.23",
+      "version": "2.8.24",
       "side": "BOTH"
     },
     "HoloInventory": {
@@ -229,7 +229,7 @@
       "side": "BOTH"
     },
     "HydroEnergy": {
-      "version": "1.5.1",
+      "version": "1.5.2",
       "side": "BOTH"
     },
     "IFU": {
@@ -353,7 +353,7 @@
       "side": "BOTH"
     },
     "OpenComputers": {
-      "version": "1.13.3-GTNH",
+      "version": "1.13.4-GTNH",
       "side": "BOTH"
     },
     "OpenModsLib": {
@@ -477,7 +477,7 @@
       "side": "BOTH"
     },
     "ThaumicHorizons": {
-      "version": "1.9.2",
+      "version": "1.9.3",
       "side": "BOTH"
     },
     "thaumicinsurgence": {
@@ -485,7 +485,7 @@
       "side": "BOTH"
     },
     "ThaumicTinkerer": {
-      "version": "2.13.6",
+      "version": "2.13.7",
       "side": "BOTH"
     },
     "TiC-Tooltips": {
@@ -557,7 +557,7 @@
       "side": "BOTH"
     },
     "WitchingGadgets": {
-      "version": "1.9.5-GTNH",
+      "version": "1.9.6-GTNH",
       "side": "BOTH"
     },
     "Yamcl": {
@@ -701,7 +701,7 @@
       "side": "BOTH"
     },
     "MatterManipulator": {
-      "version": "0.2.10-GTNH",
+      "version": "0.2.11-GTNH",
       "side": "BOTH"
     },
     "Darkerer": {
@@ -805,7 +805,7 @@
       "side": "BOTH"
     },
     "GuideNH": {
-      "version": "1.4.14",
+      "version": "1.4.15",
       "side": "BOTH"
     },
     "Automagy-GTNH": {
@@ -813,7 +813,7 @@
       "side": "BOTH"
     },
     "ModularUI2": {
-      "version": "2.4.6-1.7.10",
+      "version": "2.4.7-1.7.10",
       "side": "BOTH"
     },
     "Navigator": {

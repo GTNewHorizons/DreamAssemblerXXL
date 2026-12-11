@@ -16832,7 +16832,7 @@
     },
     {
       "name": "Angelica",
-      "latest_version": "2.2.52",
+      "latest_version": "2.2.53",
       "private": false,
       "versions": [
         {
@@ -19583,6 +19583,16 @@
           "filename": "angelica-2.2.52.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Angelica/releases/assets/851427802",
           "browser_download_url": "https://github.com/GTNewHorizons/Angelica/releases/download/2.2.52/angelica-2.2.52.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.2.53",
+          "changelog": "## What's Changed\n* Add font formatting API by @Ranzuu in https://github.com/GTNewHorizons/Angelica/pull/2409\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.52...2.2.53\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-11T19:00:40+00:00",
+          "filename": "angelica-2.2.53.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Angelica/releases/assets/866796236",
+          "browser_download_url": "https://github.com/GTNewHorizons/Angelica/releases/download/2.2.53/angelica-2.2.53.jar",
           "extra_assets": []
         }
       ],
@@ -33990,7 +34000,7 @@
     },
     {
       "name": "Battlegear2-for-Backhand",
-      "latest_version": "1.7.1-backhand",
+      "latest_version": "1.7.2-backhand",
       "private": false,
       "versions": [
         {
@@ -34211,6 +34221,16 @@
           "filename": "battlegear2-1.7.1-backhand.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Battlegear2-for-Backhand/releases/assets/796104722",
           "browser_download_url": "https://github.com/GTNewHorizons/Battlegear2-for-Backhand/releases/download/1.7.1-backhand/battlegear2-1.7.1-backhand.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.7.2-backhand",
+          "changelog": "## What's Changed\n* Dashboard HUD support by @Ranzuu in https://github.com/GTNewHorizons/Battlegear2-for-Backhand/pull/17\n\n## New Contributors\n* @Ranzuu made their first contribution in https://github.com/GTNewHorizons/Battlegear2-for-Backhand/pull/17\n\n**Full Changelog**: https://github.com/GTNewHorizons/Battlegear2-for-Backhand/compare/1.7.1-backhand...1.7.2-backhand\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-11T14:16:53+00:00",
+          "filename": "battlegear2-1.7.2-backhand.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Battlegear2-for-Backhand/releases/assets/865700193",
+          "browser_download_url": "https://github.com/GTNewHorizons/Battlegear2-for-Backhand/releases/download/1.7.2-backhand/battlegear2-1.7.2-backhand.jar",
           "extra_assets": []
         }
       ],
@@ -209288,6 +209308,6 @@
   ],
   "latest_experimental": 141,
   "latest_successful_experimental": 141,
-  "latest_daily": 885,
-  "latest_successful_daily": 885
+  "latest_daily": 886,
+  "latest_successful_daily": 886
 }
