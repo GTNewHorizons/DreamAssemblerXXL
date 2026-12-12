@@ -8667,20 +8667,20 @@
         "version_tag": "de_DE-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-10T16:36:48+00:00",
-        "filename": "GTNH-de_DE-Translation-Daily-2026-12-10+547.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/861278060",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/de_DE-latest/GTNH-de_DE-Translation-Daily-2026-12-10%2B547.zip",
+        "tagged_at": "2026-12-12T16:49:19+00:00",
+        "filename": "GTNH-de_DE-Translation-Daily-2026-12-12+549.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/870931446",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/de_DE-latest/GTNH-de_DE-Translation-Daily-2026-12-12%2B549.zip",
         "extra_assets": []
       },
       {
         "version_tag": "es_ES-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-10T16:16:21+00:00",
-        "filename": "GTNH-es_ES-Translation-Daily-2026-12-10+547.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/861193916",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/es_ES-latest/GTNH-es_ES-Translation-Daily-2026-12-10%2B547.zip",
+        "tagged_at": "2026-12-12T16:30:36+00:00",
+        "filename": "GTNH-es_ES-Translation-Daily-2026-12-12+549.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/870863563",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/es_ES-latest/GTNH-es_ES-Translation-Daily-2026-12-12%2B549.zip",
         "extra_assets": []
       },
       {
@@ -8697,70 +8697,70 @@
         "version_tag": "ja_JP-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-10T15:44:12+00:00",
-        "filename": "GTNH-ja_JP-Translation-Daily-2026-12-10+547.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/861067547",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ja_JP-latest/GTNH-ja_JP-Translation-Daily-2026-12-10%2B547.zip",
+        "tagged_at": "2026-12-12T15:57:40+00:00",
+        "filename": "GTNH-ja_JP-Translation-Daily-2026-12-12+549.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/870744276",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ja_JP-latest/GTNH-ja_JP-Translation-Daily-2026-12-12%2B549.zip",
         "extra_assets": []
       },
       {
         "version_tag": "ko_KR-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-10T15:54:16+00:00",
-        "filename": "GTNH-ko_KR-Translation-Daily-2026-12-10+547.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/861103658",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ko_KR-latest/GTNH-ko_KR-Translation-Daily-2026-12-10%2B547.zip",
+        "tagged_at": "2026-12-12T16:06:14+00:00",
+        "filename": "GTNH-ko_KR-Translation-Daily-2026-12-12+549.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/870775371",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ko_KR-latest/GTNH-ko_KR-Translation-Daily-2026-12-12%2B549.zip",
         "extra_assets": []
       },
       {
         "version_tag": "pl_PL-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-10T16:45:55+00:00",
-        "filename": "GTNH-pl_PL-Translation-Daily-2026-12-10+547.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/861314219",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pl_PL-latest/GTNH-pl_PL-Translation-Daily-2026-12-10%2B547.zip",
+        "tagged_at": "2026-12-12T16:59:39+00:00",
+        "filename": "GTNH-pl_PL-Translation-Daily-2026-12-12+549.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/870968790",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pl_PL-latest/GTNH-pl_PL-Translation-Daily-2026-12-12%2B549.zip",
         "extra_assets": []
       },
       {
         "version_tag": "pt_BR-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-10T16:06:02+00:00",
-        "filename": "GTNH-pt_BR-Translation-Daily-2026-12-10+547.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/861150336",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pt_BR-latest/GTNH-pt_BR-Translation-Daily-2026-12-10%2B547.zip",
+        "tagged_at": "2026-12-12T16:15:08+00:00",
+        "filename": "GTNH-pt_BR-Translation-Daily-2026-12-12+549.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/870810902",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pt_BR-latest/GTNH-pt_BR-Translation-Daily-2026-12-12%2B549.zip",
         "extra_assets": []
       },
       {
         "version_tag": "ru_RU-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-10T16:53:46+00:00",
-        "filename": "GTNH-ru_RU-Translation-Daily-2026-12-10+547.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/861348023",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ru_RU-latest/GTNH-ru_RU-Translation-Daily-2026-12-10%2B547.zip",
+        "tagged_at": "2026-12-12T17:08:53+00:00",
+        "filename": "GTNH-ru_RU-Translation-Daily-2026-12-12+549.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/871002485",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ru_RU-latest/GTNH-ru_RU-Translation-Daily-2026-12-12%2B549.zip",
         "extra_assets": []
       },
       {
         "version_tag": "tr_TR-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-10T16:28:01+00:00",
-        "filename": "GTNH-tr_TR-Translation-Daily-2026-12-10+547.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/861242333",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/tr_TR-latest/GTNH-tr_TR-Translation-Daily-2026-12-10%2B547.zip",
+        "tagged_at": "2026-12-12T16:39:44+00:00",
+        "filename": "GTNH-tr_TR-Translation-Daily-2026-12-12+549.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/870897116",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/tr_TR-latest/GTNH-tr_TR-Translation-Daily-2026-12-12%2B549.zip",
         "extra_assets": []
       },
       {
         "version_tag": "zh_CN-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-10T15:35:51+00:00",
-        "filename": "GTNH-zh_CN-Translation-Daily-2026-12-10+547.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/861034430",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/zh_CN-latest/GTNH-zh_CN-Translation-Daily-2026-12-10%2B547.zip",
+        "tagged_at": "2026-12-12T15:48:03+00:00",
+        "filename": "GTNH-zh_CN-Translation-Daily-2026-12-12+549.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/870713483",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/zh_CN-latest/GTNH-zh_CN-Translation-Daily-2026-12-12%2B549.zip",
         "extra_assets": []
       }
     ],
@@ -20155,7 +20155,7 @@
     },
     {
       "name": "Applied-Energistics-2-NH",
-      "latest_version": "1.0.23",
+      "latest_version": "1.0.24",
       "private": false,
       "versions": [
         {
@@ -20396,6 +20396,16 @@
           "filename": "appliedenergistics2-1.0.23.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/837997873",
           "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.23/appliedenergistics2-1.0.23.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.24",
+          "changelog": "## What's Changed\n* Expose a way to reset cached wireless location by @Azusfin in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/99\n\n## New Contributors\n* @Azusfin made their first contribution in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/99\n\n**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.23...1.0.24\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T14:31:42+00:00",
+          "filename": "appliedenergistics2-1.0.24.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/870438651",
+          "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.24/appliedenergistics2-1.0.24.jar",
           "extra_assets": []
         }
       ],
@@ -72972,7 +72982,7 @@
     },
     {
       "name": "GT5-Unofficial",
-      "latest_version": "5.09.55.72",
+      "latest_version": "5.09.55.74",
       "private": false,
       "versions": [
         {
@@ -101524,6 +101534,26 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/865612159",
           "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.72/gregtech-5.09.55.72.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.73",
+          "changelog": "## What's Changed\n* Add Mechanic's Bee by @UltraProdigy in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9052\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.72...5.09.55.73\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-11T20:17:48+00:00",
+          "filename": "gregtech-5.09.55.73.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/867078830",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.73/gregtech-5.09.55.73.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.74",
+          "changelog": "## What's Changed\n* Rework GT++ Mining Explosive to spherical raycast with merged drops by @shimotsuki113 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9058\n* fix funny circuit position by @MLGfruitshoot in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9064\n* Reset all digital tank toggle states on shift-breaking an empty tank by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9059\n* Require water and ozone in their designated hatches by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9023\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.73...5.09.55.74\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T14:33:47+00:00",
+          "filename": "gregtech-5.09.55.74.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/870446158",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.74/gregtech-5.09.55.74.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -113426,7 +113456,7 @@
     },
     {
       "name": "Hardcore-Ender-Expansion",
-      "latest_version": "1.14.4-GTNH",
+      "latest_version": "1.14.5-GTNH",
       "private": false,
       "versions": [
         {
@@ -113957,6 +113987,16 @@
           "filename": "HardcoreEnderExpansion-1.14.4-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Hardcore-Ender-Expansion/releases/assets/801484865",
           "browser_download_url": "https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/releases/download/1.14.4-GTNH/HardcoreEnderExpansion-1.14.4-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.14.5-GTNH",
+          "changelog": "## What's Changed\n* Reduce redundant world saves and fix corrupted energy placement by @Algent in https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/pull/63\n\n## New Contributors\n* @Algent made their first contribution in https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/pull/63\n\n**Full Changelog**: https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/compare/1.14.4-GTNH...1.14.5-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T14:31:28+00:00",
+          "filename": "HardcoreEnderExpansion-1.14.5-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Hardcore-Ender-Expansion/releases/assets/870437814",
+          "browser_download_url": "https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/releases/download/1.14.5-GTNH/HardcoreEnderExpansion-1.14.5-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -129269,7 +129309,7 @@
     },
     {
       "name": "LiquidLogged",
-      "latest_version": "0.2.6",
+      "latest_version": "0.2.7",
       "private": false,
       "versions": [
         {
@@ -129350,6 +129390,16 @@
           "filename": "liquidlogged-0.2.6.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/LiquidLogged/releases/assets/788152972",
           "browser_download_url": "https://github.com/GTNewHorizons/LiquidLogged/releases/download/0.2.6/liquidlogged-0.2.6.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.2.7",
+          "changelog": "## What's Changed\n* Fix water bypassing evaporation when filling blocks in the Nether by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/9\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/LiquidLogged/compare/0.2.6...0.2.7\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T14:31:36+00:00",
+          "filename": "liquidlogged-0.2.7.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/LiquidLogged/releases/assets/870438306",
+          "browser_download_url": "https://github.com/GTNewHorizons/LiquidLogged/releases/download/0.2.7/liquidlogged-0.2.7.jar",
           "extra_assets": []
         }
       ],
@@ -177628,7 +177678,7 @@
     },
     {
       "name": "ServerUtilities",
-      "latest_version": "2.5.11",
+      "latest_version": "2.5.12",
       "private": false,
       "versions": [
         {
@@ -179999,6 +180049,16 @@
           "filename": "ServerUtilities-2.5.11.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ServerUtilities/releases/assets/847359255",
           "browser_download_url": "https://github.com/GTNewHorizons/ServerUtilities/releases/download/2.5.11/ServerUtilities-2.5.11.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.5.12",
+          "changelog": "## What's Changed\n* Add padding to the settings and admin panel icons by @Eldrinn-Elantey in https://github.com/GTNewHorizons/ServerUtilities/pull/385\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/ServerUtilities/compare/2.5.11...2.5.12\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T10:55:10+00:00",
+          "filename": "ServerUtilities-2.5.12.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ServerUtilities/releases/assets/869709969",
+          "browser_download_url": "https://github.com/GTNewHorizons/ServerUtilities/releases/download/2.5.12/ServerUtilities-2.5.12.jar",
           "extra_assets": []
         }
       ],
@@ -185198,7 +185258,7 @@
     },
     {
       "name": "TaskNH",
-      "latest_version": "0.15.4",
+      "latest_version": "0.16.0",
       "private": false,
       "versions": [
         {
@@ -185519,6 +185579,16 @@
           "filename": "tasknh-0.15.4.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/TaskNH/releases/assets/788621551",
           "browser_download_url": "https://github.com/GTNewHorizons/TaskNH/releases/download/0.15.4/tasknh-0.15.4.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.16.0",
+          "changelog": "## What's Changed\n* Turn ItemTrackHandler into an instantiated class to fix World leaks by @Alexdoru in https://github.com/GTNewHorizons/TaskNH/pull/69\n* Add a ServerUtilities sidebar button for TaskNH by @Eldrinn-Elantey in https://github.com/GTNewHorizons/TaskNH/pull/71\n\n## New Contributors\n* @Alexdoru made their first contribution in https://github.com/GTNewHorizons/TaskNH/pull/69\n\n**Full Changelog**: https://github.com/GTNewHorizons/TaskNH/compare/0.15.4...0.16.0\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T11:09:46+00:00",
+          "filename": "tasknh-0.16.0.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/TaskNH/releases/assets/869755946",
+          "browser_download_url": "https://github.com/GTNewHorizons/TaskNH/releases/download/0.16.0/tasknh-0.16.0.jar",
           "extra_assets": []
         }
       ],
@@ -209308,6 +209378,6 @@
   ],
   "latest_experimental": 141,
   "latest_successful_experimental": 141,
-  "latest_daily": 886,
-  "latest_successful_daily": 886
+  "latest_daily": 887,
+  "latest_successful_daily": 887
 }

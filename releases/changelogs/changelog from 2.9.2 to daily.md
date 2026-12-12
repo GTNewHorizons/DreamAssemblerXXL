@@ -82,10 +82,11 @@ Mod is client-side only.
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# New Mod - Applied-Energistics-2-NH:1.0.23
-**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.0...1.0.23
+# New Mod - Applied-Energistics-2-NH:1.0.24
+**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.0...1.0.24
 
 ## What's Changed:
+>* Expose a way to reset cached wireless location by @Azusfin in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/99 (1.0.24)
 >* Crafting CPU priority feature by @Kikismine in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/78 (1.0.23)
 >* Fix missing slot textures by @koolkrafter5 in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/95 (1.0.22)
 >* Avoid per-slot ItemStack copies in AdaptorIInventory.addItems by @Algent in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/92 (1.0.21)
@@ -688,10 +689,15 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23 (1.1.0)
 >* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24 (1.1.0)
 
-# Updated - GT5-Unofficial - 5.09.54.277 --> 5.09.55.72
-**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.277...5.09.55.72
+# Updated - GT5-Unofficial - 5.09.54.277 --> 5.09.55.74
+**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.277...5.09.55.74
 
 ## What's Changed:
+>* Rework GT++ Mining Explosive to spherical raycast with merged drops by @shimotsuki113 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9058 (5.09.55.74)
+>* fix funny circuit position by @MLGfruitshoot in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9064 (5.09.55.74)
+>* Reset all digital tank toggle states on shift-breaking an empty tank by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9059 (5.09.55.74)
+>* Require water and ozone in their designated hatches by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9023 (5.09.55.74)
+>* Add Mechanic's Bee by @UltraProdigy in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9052 (5.09.55.73)
 >* Fix untranslated machine names in the Portable Scanner by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9046 (5.09.55.72)
 >* Fix duplicate circuit names on ME crafting input hatches by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8983 (5.09.55.72)
 >* Use GT iron plates in Railcraft Iron Tank Wall and Gauge assembler recipes by @suichanwa in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8991 (5.09.55.72)
@@ -1042,10 +1048,11 @@ Mod is client-side only.
 >* fix numeric list markdown by @ABKQPO in https://github.com/GTNewHorizons/GuideNH/pull/125 (1.4.1)
 >* move bq integration methods by @ABKQPO in https://github.com/GTNewHorizons/GuideNH/pull/122 (1.4.0)
 
-# Updated - Hardcore-Ender-Expansion - 1.12.32-GTNH --> 1.14.4-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/compare/1.12.32-GTNH...1.14.4-GTNH
+# Updated - Hardcore-Ender-Expansion - 1.12.32-GTNH --> 1.14.5-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/compare/1.12.32-GTNH...1.14.5-GTNH
 
 ## What's Changed:
+>* Reduce redundant world saves and fix corrupted energy placement by @Algent in https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/pull/63 (1.14.5-GTNH)
 >* Fix EnderDragon dropping too much XP by @nimuck in https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/pull/62 (1.14.4-GTNH)
 >* Fix duplicate lang key for glowing obsidian by @sivaDog in https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/pull/60 (1.14.3-GTNH)
 >* Fix world client leak in RenderTileEssenceAltar by @Alexdoru in https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/pull/55 (1.14.2-GTNH)
@@ -1186,10 +1193,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# New Mod - LiquidLogged:0.2.6
-**Full Changelog**: https://github.com/GTNewHorizons/LiquidLogged/compare/0.1.1...0.2.6
+# New Mod - LiquidLogged:0.2.7
+**Full Changelog**: https://github.com/GTNewHorizons/LiquidLogged/compare/0.1.1...0.2.7
 
 ## What's Changed:
+>* Fix water bypassing evaporation when filling blocks in the Nether by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/9 (0.2.7)
 >* Let water flow through supported blocks by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/6 (0.2.6)
 >* Fix water bucket filling the next cell with CoFH Core installed by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/5 (0.2.5)
 >* Make gradlew executable on Linux by @DarkShadow44 in https://github.com/GTNewHorizons/LiquidLogged/pull/4 (0.2.4)
@@ -1736,10 +1744,11 @@ Mod is client-side only.
 >* Update LunatriusCore dependency version to 1.3.0 by @Armisael5 in https://github.com/GTNewHorizons/Schematica/pull/30 (1.13.1-GTNH)
 >* Adding flipping for schematics by @Cardinalstars in https://github.com/GTNewHorizons/Schematica/pull/26 (1.13.0-GTNH)
 
-# Updated - ServerUtilities - 2.5.4 --> 2.5.11
-**Full Changelog**: https://github.com/GTNewHorizons/ServerUtilities/compare/2.5.4...2.5.11
+# Updated - ServerUtilities - 2.5.4 --> 2.5.12
+**Full Changelog**: https://github.com/GTNewHorizons/ServerUtilities/compare/2.5.4...2.5.12
 
 ## What's Changed:
+>* Add padding to the settings and admin panel icons by @Eldrinn-Elantey in https://github.com/GTNewHorizons/ServerUtilities/pull/385 (2.5.12)
 >* Cut the server-thread stall of backups from ~35s to ~2s on large worlds (Benched on Delta) by @Algent in https://github.com/GTNewHorizons/ServerUtilities/pull/384 (2.5.11)
 >* Dashboard HUD support by @Ranzuu in https://github.com/GTNewHorizons/ServerUtilities/pull/365 (2.5.10)
 >* fix: apply Witchery wake-up cancellation to integrated servers by @XSXLL22 in https://github.com/GTNewHorizons/ServerUtilities/pull/368 (2.5.9)
@@ -1845,10 +1854,12 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* Fix focus/katana damage attribution, Mage's Mace handling, and tooltips by @shimotsuki113 in https://github.com/GTNewHorizons/Tainted-Magic/pull/51 (7.8.1-GTNH)
 >* Remove spacesuit from fortress armor and voidmetal goggles by @FourIsTheNumber in https://github.com/GTNewHorizons/Tainted-Magic/pull/48 (7.8.0-GTNH)
 
-# Updated - TaskNH - 0.14.4 --> 0.15.4
-**Full Changelog**: https://github.com/GTNewHorizons/TaskNH/compare/0.14.4...0.15.4
+# Updated - TaskNH - 0.14.4 --> 0.16.0
+**Full Changelog**: https://github.com/GTNewHorizons/TaskNH/compare/0.14.4...0.16.0
 
 ## What's Changed:
+>* Turn ItemTrackHandler into an instantiated class to fix World leaks by @Alexdoru in https://github.com/GTNewHorizons/TaskNH/pull/69 (0.16.0)
+>* Add a ServerUtilities sidebar button for TaskNH by @Eldrinn-Elantey in https://github.com/GTNewHorizons/TaskNH/pull/71 (0.16.0)
 >* Open tasks by short ID or from the task list by @Eldrinn-Elantey in https://github.com/GTNewHorizons/TaskNH/pull/68 (0.15.4)
 >* QoL: Snap the HUD to screen edges and center, nudge with arrows by @Eldrinn-Elantey in https://github.com/GTNewHorizons/TaskNH/pull/62 (0.15.3)
 >* Dashboard HUD support by @Ranzuu in https://github.com/GTNewHorizons/TaskNH/pull/60 (0.15.2)
