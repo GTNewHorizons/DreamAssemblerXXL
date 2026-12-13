@@ -8335,6 +8335,16 @@
         "extra_assets": []
       },
       {
+        "version_tag": "2.9.3",
+        "changelog": "",
+        "prerelease": false,
+        "tagged_at": "2026-12-13T16:51:12+00:00",
+        "filename": "2.9.3.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/875472377",
+        "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.9.3/2.9.3.zip",
+        "extra_assets": []
+      },
+      {
         "version_tag": "2.10.0-nightly-2026-11-04",
         "changelog": "",
         "prerelease": false,
@@ -8727,10 +8737,10 @@
         "version_tag": "pl_PL-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-12T16:59:39+00:00",
-        "filename": "GTNH-pl_PL-Translation-Daily-2026-12-12+549.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/870968790",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pl_PL-latest/GTNH-pl_PL-Translation-Daily-2026-12-12%2B549.zip",
+        "tagged_at": "2026-12-13T15:56:31+00:00",
+        "filename": "GTNH-pl_PL-Translation-Daily-2026-12-13+550.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/875271610",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pl_PL-latest/GTNH-pl_PL-Translation-Daily-2026-12-13%2B550.zip",
         "extra_assets": []
       },
       {
@@ -8747,10 +8757,10 @@
         "version_tag": "ru_RU-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-12T17:08:53+00:00",
-        "filename": "GTNH-ru_RU-Translation-Daily-2026-12-12+549.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/871002485",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ru_RU-latest/GTNH-ru_RU-Translation-Daily-2026-12-12%2B549.zip",
+        "tagged_at": "2026-12-13T16:04:09+00:00",
+        "filename": "GTNH-ru_RU-Translation-Daily-2026-12-13+550.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/875301632",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ru_RU-latest/GTNH-ru_RU-Translation-Daily-2026-12-13%2B550.zip",
         "extra_assets": []
       },
       {

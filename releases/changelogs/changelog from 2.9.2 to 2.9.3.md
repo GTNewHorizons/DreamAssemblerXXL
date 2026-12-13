@@ -382,6 +382,10 @@ Mod is client-side only.
 >* Fixed config renaming causing crash (#244) by @boubou19 in https://github.com/GTNewHorizons/InventoryBogoSorter/pull/246 (1.3.57-GTNH)
 >* Disable lighting when drawing pinned slot overlays by @Algent in https://github.com/GTNewHorizons/InventoryBogoSorter/pull/238 (1.3.56-GTNH)
 
+# Updated - JourneyMap - 5.2.23-fairplay --> 5.2.24-fairplay
+Mod is client-side only.
+## What's Changed:
+DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
 # Updated - LootGames - 2.2.14 --> 2.2.15
 **Full Changelog**: https://github.com/GTNewHorizons/LootGames/compare/2.2.14...2.2.15
 
@@ -400,6 +404,9 @@ Mod is client-side only.
 >* Fixed OC transposers not being copied correctly (#138) by @boubou19 in https://github.com/GTNewHorizons/MatterManipulator/pull/152 (0.1.78-GTNH)
 >* Use renderViewEntity instead of thePlayer for box and ruler rendering (#145) by @boubou19 in https://github.com/GTNewHorizons/MatterManipulator/pull/153 (0.1.78-GTNH)
 
+# Updated - Mobs Info - 0.6.2 --> 0.6.3
+## What's Changed:
+DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
 # Updated - ModularUI - 1.3.4 --> 1.3.5
 **Full Changelog**: https://github.com/GTNewHorizons/ModularUI/compare/1.3.4...1.3.5
 
@@ -525,6 +532,9 @@ Mod is client-side only.
 ## What's Changed:
 >* Fix PBR artifacts on Stargate Base (#33) by @boubou19 in https://github.com/GTNewHorizons/SGCraft/pull/34 (1.4.16-GTNH)
 
+# Updated - Salis Arcana - 2.7.0 --> 2.10.0
+## What's Changed:
+DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
 # Updated - Schematica - 1.12.8-GTNH --> 1.12.9-GTNH
 Mod is client-side only.
 **Full Changelog**: https://github.com/GTNewHorizons/Schematica/compare/1.12.8-GTNH...1.12.9-GTNH
