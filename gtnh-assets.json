@@ -9880,6 +9880,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.4.29-GTNH",
+          "changelog": "## What's Changed\n* Use single instance of model for adventurer's hat by @OneEyeMaker in https://github.com/GTNewHorizons/AdventureBackpack2/pull/72\n* Allow Tainted Magic Thaumic Disassembler in backpack tool slots (#73) by @boubou19 in https://github.com/GTNewHorizons/AdventureBackpack2/pull/74\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/AdventureBackpack2/compare/1.4.28-GTNH...1.4.29-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:20:07+00:00",
+          "filename": "adventurebackpack-1.4.29-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/AdventureBackpack2/releases/assets/872180624",
+          "browser_download_url": "https://github.com/GTNewHorizons/AdventureBackpack2/releases/download/1.4.29-GTNH/adventurebackpack-1.4.29-GTNH.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.5.0-GTNH",
           "changelog": "## What's Changed\n* Fix/backpack nei and shift click by @ArkanLabsTeam in https://github.com/GTNewHorizons/AdventureBackpack2/pull/67\n\n## New Contributors\n* @ArkanLabsTeam made their first contribution in https://github.com/GTNewHorizons/AdventureBackpack2/pull/67\n\n**Full Changelog**: https://github.com/GTNewHorizons/AdventureBackpack2/compare/1.4.27-GTNH...1.5.0-GTNH\n",
           "prerelease": false,
@@ -16275,6 +16285,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.4.11",
+          "changelog": "## What's Changed\n* Patch trophies looking broken on texture packs by @Connor-Colenso in https://github.com/GTNewHorizons/Amazing-Trophies/pull/33\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Amazing-Trophies/compare/1.4.10...1.4.11\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:05:41+00:00",
+          "filename": "amazingtrophies-1.4.11.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Amazing-Trophies/releases/assets/872138796",
+          "browser_download_url": "https://github.com/GTNewHorizons/Amazing-Trophies/releases/download/1.4.11/amazingtrophies-1.4.11.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.5.0",
           "changelog": "**Full Changelog**: https://github.com/GTNewHorizons/Amazing-Trophies/compare/1.4.9...1.5.0\n",
           "prerelease": false,
@@ -16816,6 +16836,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "0.8.15",
+          "changelog": "## What's Changed\n* Don't load chunks when grass spreads (#51) by @boubou19 in https://github.com/GTNewHorizons/amunra/pull/52\n* Prevent boss spawner block from rendering with missing texture (#50) by @boubou19 in https://github.com/GTNewHorizons/amunra/pull/53\n\n## New Contributors\n* @boubou19 made their first contribution in https://github.com/GTNewHorizons/amunra/pull/52\n\n**Full Changelog**: https://github.com/GTNewHorizons/amunra/compare/0.8.14...0.8.15\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:52:44+00:00",
+          "filename": "AmunRa-GC-0.8.15.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/amunra/releases/assets/872268343",
+          "browser_download_url": "https://github.com/GTNewHorizons/amunra/releases/download/0.8.15/AmunRa-GC-0.8.15.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "0.9.0",
           "changelog": "## What's Changed\n* fix: use renderViewEntity in sky renderer by @Caedis in https://github.com/GTNewHorizons/amunra/pull/48\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/amunra/compare/0.8.13...0.9.0\n",
           "prerelease": false,
@@ -16836,7 +16866,7 @@
           "extra_assets": []
         }
       ],
-      "license": "MIT",
+      "license": "MIT License",
       "repo_url": "https://github.com/GTNewHorizons/amunra",
       "side": "BOTH"
     },
@@ -31230,6 +31260,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.1.8",
+          "changelog": "## What's Changed\n* Add showUnscannedItems (#18) by @boubou19 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/20\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/AspectRecipeIndex/compare/1.1.7...1.1.8\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:55:03+00:00",
+          "filename": "aspectrecipeindex-1.1.8.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/AspectRecipeIndex/releases/assets/872273808",
+          "browser_download_url": "https://github.com/GTNewHorizons/AspectRecipeIndex/releases/download/1.1.8/aspectrecipeindex-1.1.8.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.2.0",
           "changelog": "## What's Changed\n* Fix bracelets incorrectly show a recipe with inputs belonging to a wand by @Ressed in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/12\n\n## New Contributors\n* @Ressed made their first contribution in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/12\n\n**Full Changelog**: https://github.com/GTNewHorizons/AspectRecipeIndex/compare/1.1.5...1.2.0\n",
           "prerelease": false,
@@ -32272,6 +32312,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.102",
+          "changelog": "## What's Changed\n* Fix swrod of the cosmos firing onDeath twice for some mobs (#90) by @boubou19 in https://github.com/GTNewHorizons/Avaritia/pull/91\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Avaritia/compare/1.101...1.102\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T22:06:53+00:00",
+          "filename": "Avaritia-1.102.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Avaritia/releases/assets/871968781",
+          "browser_download_url": "https://github.com/GTNewHorizons/Avaritia/releases/download/1.102/Avaritia-1.102.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "2.0",
           "changelog": "## What's Changed\n* Fix cosmic overlay showing through blocks on drawers and barrels by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Avaritia/pull/89\n\n## New Contributors\n* @Eldrinn-Elantey made their first contribution in https://github.com/GTNewHorizons/Avaritia/pull/89\n\n**Full Changelog**: https://github.com/GTNewHorizons/Avaritia/compare/1.100...2.0\n",
           "prerelease": false,
@@ -32292,7 +32342,7 @@
           "extra_assets": []
         }
       ],
-      "license": "MIT",
+      "license": "MIT License",
       "repo_url": "https://github.com/GTNewHorizons/Avaritia",
       "side": "BOTH"
     },
@@ -34831,6 +34881,16 @@
           "filename": "BaublesExpanded-2.2.29-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Baubles-Expanded/releases/assets/788756660",
           "browser_download_url": "https://github.com/GTNewHorizons/Baubles-Expanded/releases/download/2.2.29-GTNH/BaublesExpanded-2.2.29-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.2.30-GTNH",
+          "changelog": "## What's Changed\n* Add missed updateScreen call into GuiPlayerExpanded (#60) by @boubou19 in https://github.com/GTNewHorizons/Baubles-Expanded/pull/63\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Baubles-Expanded/compare/2.2.29-GTNH...2.2.30-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T22:02:44+00:00",
+          "filename": "BaublesExpanded-2.2.30-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Baubles-Expanded/releases/assets/871955056",
+          "browser_download_url": "https://github.com/GTNewHorizons/Baubles-Expanded/releases/download/2.2.30-GTNH/BaublesExpanded-2.2.30-GTNH.jar",
           "extra_assets": []
         },
         {
@@ -38941,6 +39001,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "3.8.95-GTNH",
+          "changelog": "## What's Changed\n* Remove customize hint from quest notifications (#290) by @boubou19 in https://github.com/GTNewHorizons/BetterQuesting/pull/293\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/BetterQuesting/compare/3.8.94-GTNH...3.8.95-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:27:18+00:00",
+          "filename": "BetterQuesting-3.8.95-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/BetterQuesting/releases/assets/872200451",
+          "browser_download_url": "https://github.com/GTNewHorizons/BetterQuesting/releases/download/3.8.95-GTNH/BetterQuesting-3.8.95-GTNH.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "3.9.0-GTNH",
           "changelog": "## What's Changed\n* Move notification config options into their own category by @wlhlm in https://github.com/GTNewHorizons/BetterQuesting/pull/267\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/BetterQuesting/compare/3.8.90-GTNH...3.9.0-GTNH\n",
           "prerelease": false,
@@ -40436,6 +40506,16 @@
           "filename": "binnie-mods-2.6.52.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Binnie/releases/assets/766275406",
           "browser_download_url": "https://github.com/GTNewHorizons/Binnie/releases/download/2.6.52/binnie-mods-2.6.52.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.6.53",
+          "changelog": "## What's Changed\n* Fix uninitialized GUI inventory slot issue (#102) by @boubou19 in https://github.com/GTNewHorizons/Binnie/pull/131\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Binnie/compare/2.6.52...2.6.53\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:03:58+00:00",
+          "filename": "binnie-mods-2.6.53.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Binnie/releases/assets/872133509",
+          "browser_download_url": "https://github.com/GTNewHorizons/Binnie/releases/download/2.6.53/binnie-mods-2.6.53.jar",
           "extra_assets": []
         },
         {
@@ -43183,6 +43263,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.9.20",
+          "changelog": "## What's Changed\n* Fix missing Life Essence and guide translations (#160) by @boubou19 in https://github.com/GTNewHorizons/BloodMagic/pull/166\n* Fix Attuned Crystal rclick (#161) by @boubou19 in https://github.com/GTNewHorizons/BloodMagic/pull/167\n* Localize the current ritual name in WAILA (#159) by @boubou19 in https://github.com/GTNewHorizons/BloodMagic/pull/168\n* Fix Arcane Arteries crash (#162) by @boubou19 in https://github.com/GTNewHorizons/BloodMagic/pull/169\n* Do not give players the soul fray effect when they use the end portal to leave the end (#165) by @boubou19 in https://github.com/GTNewHorizons/BloodMagic/pull/170\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/BloodMagic/compare/1.9.19...1.9.20\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T22:38:32+00:00",
+          "filename": "BloodMagic-1.9.20.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/BloodMagic/releases/assets/872063285",
+          "browser_download_url": "https://github.com/GTNewHorizons/BloodMagic/releases/download/1.9.20/BloodMagic-1.9.20.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.10.0",
           "changelog": "## What's Changed\n* Make bound tools truly ignore durability damage rather than just repairing the damage when held for free by @koolkrafter5 in https://github.com/GTNewHorizons/BloodMagic/pull/150\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/BloodMagic/compare/1.9.16...1.10.0\n",
           "prerelease": false,
@@ -44460,6 +44550,16 @@
           "filename": "Botania-1.13.44-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Botania/releases/assets/766271607",
           "browser_download_url": "https://github.com/GTNewHorizons/Botania/releases/download/1.13.44-GTNH/Botania-1.13.44-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.13.45-GTNH",
+          "changelog": "## What's Changed\n* Cap the Worldshaper's Sextant radius (#172) by @boubou19 in https://github.com/GTNewHorizons/Botania/pull/175\n* lazily create the tab complete cache (#170) by @boubou19 in https://github.com/GTNewHorizons/Botania/pull/174\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Botania/compare/1.13.44-GTNH...1.13.45-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:39:12+00:00",
+          "filename": "Botania-1.13.45-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Botania/releases/assets/872234201",
+          "browser_download_url": "https://github.com/GTNewHorizons/Botania/releases/download/1.13.45-GTNH/Botania-1.13.45-GTNH.jar",
           "extra_assets": []
         },
         {
@@ -47537,7 +47637,16 @@
           "filename": "chiseltones-1.2.0-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ChiselTones/releases/assets/176570597",
           "browser_download_url": "https://github.com/GTNewHorizons/ChiselTones/releases/download/1.2.0-GTNH/chiseltones-1.2.0-GTNH.jar",
-          "maven_url": "https://nexus.gtnewhorizons.com/repository/releases/com/github/GTNewHorizons/ChiselTones/1.2.0-GTNH/ChiselTones-1.2.0-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.2.1-GTNH",
+          "changelog": "## What's Changed\n* Make tinted glass chiselable (#4) by @boubou19 in https://github.com/GTNewHorizons/ChiselTones/pull/5\n\n## New Contributors\n* @boubou19 made their first contribution in https://github.com/GTNewHorizons/ChiselTones/pull/5\n\n**Full Changelog**: https://github.com/GTNewHorizons/ChiselTones/compare/1.2.0-GTNH...1.2.1-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-13T00:43:29+00:00",
+          "filename": "chiseltones-1.2.1-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ChiselTones/releases/assets/872404369",
+          "browser_download_url": "https://github.com/GTNewHorizons/ChiselTones/releases/download/1.2.1-GTNH/chiseltones-1.2.1-GTNH.jar",
           "extra_assets": []
         },
         {
@@ -47788,6 +47897,16 @@
           "filename": "chromatictooltips-1.0.38-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ChromaticTooltips/releases/assets/766265639",
           "browser_download_url": "https://github.com/GTNewHorizons/ChromaticTooltips/releases/download/1.0.38-GTNH/chromatictooltips-1.0.38-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.39-GTNH",
+          "changelog": "## What's Changed\n* Fix Texture Theme Loading (#17) by @boubou19 in https://github.com/GTNewHorizons/ChromaticTooltips/pull/18\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/ChromaticTooltips/compare/1.0.38-GTNH...1.0.39-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:08:23+00:00",
+          "filename": "chromatictooltips-1.0.39-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ChromaticTooltips/releases/assets/872147868",
+          "browser_download_url": "https://github.com/GTNewHorizons/ChromaticTooltips/releases/download/1.0.39-GTNH/chromatictooltips-1.0.39-GTNH.jar",
           "extra_assets": []
         },
         {
@@ -57691,6 +57810,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "0.5.6-pre",
+          "changelog": "## What's Changed\n* Add durability tooltip to chisels and forgemultipart saws by @JohnButlerThird in https://github.com/GTNewHorizons/EnderCore/pull/27\n\n## New Contributors\n* @JohnButlerThird made their first contribution in https://github.com/GTNewHorizons/EnderCore/pull/27\n\n**Full Changelog**: https://github.com/GTNewHorizons/EnderCore/compare/0.5.3...0.5.6-pre\n",
+          "prerelease": false,
+          "tagged_at": "2026-01-24T19:13:08+00:00",
+          "filename": "endercore-0.5.6-pre.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/EnderCore/releases/assets/345342763",
+          "browser_download_url": "https://github.com/GTNewHorizons/EnderCore/releases/download/0.5.6-pre/endercore-0.5.6-pre.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "0.5.7",
           "changelog": "## What's Changed\n* cache DyeColor#values() by @Alexdoru in https://github.com/GTNewHorizons/EnderCore/pull/30\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/EnderCore/compare/0.5.5...0.5.7\n",
           "prerelease": false,
@@ -57781,6 +57910,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "0.5.16",
+          "changelog": "## What's Changed\n* Fix unconditional ArrowNockEvent cancellation in InfiniBow.java (#36) by @boubou19 in https://github.com/GTNewHorizons/EnderCore/pull/37\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/EnderCore/compare/0.5.15...0.5.16\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:53:23+00:00",
+          "filename": "endercore-0.5.16.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/EnderCore/releases/assets/872269957",
+          "browser_download_url": "https://github.com/GTNewHorizons/EnderCore/releases/download/0.5.16/endercore-0.5.16.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "0.6.0",
           "changelog": "## What's Changed\n* Support vanilla fluids with U/R in NEI Widgets by @sbancuz in https://github.com/GTNewHorizons/EnderCore/pull/35\n\n## New Contributors\n* @sbancuz made their first contribution in https://github.com/GTNewHorizons/EnderCore/pull/35\n\n**Full Changelog**: https://github.com/GTNewHorizons/EnderCore/compare/0.5.14...0.6.0\n",
           "prerelease": false,
@@ -57801,7 +57940,7 @@
           "extra_assets": []
         }
       ],
-      "license": "CC0-1.0",
+      "license": "Creative Commons Zero v1.0 Universal",
       "repo_url": "https://github.com/GTNewHorizons/EnderCore",
       "side": "BOTH"
     },
@@ -59931,6 +60070,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "2.10.56",
+          "changelog": "## What's Changed\n* Fix liquidConduit not connecting to steam machines (#287) by @boubou19 in https://github.com/GTNewHorizons/EnderIO/pull/291\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/EnderIO/compare/2.10.55...2.10.56\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:03:22+00:00",
+          "filename": "EnderIO-2.10.56.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/EnderIO/releases/assets/872131824",
+          "browser_download_url": "https://github.com/GTNewHorizons/EnderIO/releases/download/2.10.56/EnderIO-2.10.56.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "2.11.0",
           "changelog": "## What's Changed\n* Translate chat messages on the client instead of the server by @Eldrinn-Elantey in https://github.com/GTNewHorizons/EnderIO/pull/275\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/EnderIO/compare/2.10.52...2.11.0\n",
           "prerelease": false,
@@ -61877,6 +62026,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "2.6.67-GTNH",
+          "changelog": "## What's Changed\n* Fix banner patterns from resource packs with non-default PNG formats (#129) by @boubou19 in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/160\n* fix not being able to pick up water on top of a soul sand block (#151) by @boubou19 in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/161\n* Add mesa mineshafts and ocean monuments to /locate (#152) by @boubou19 in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/162\n* add tooltip on smoker and blast furnace (#155) by @boubou19 in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/163\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Et-Futurum-Requiem/compare/2.6.66-GTNH...2.6.67-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T22:15:16+00:00",
+          "filename": "etfuturum-2.6.67-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Et-Futurum-Requiem/releases/assets/871993880",
+          "browser_download_url": "https://github.com/GTNewHorizons/Et-Futurum-Requiem/releases/download/2.6.67-GTNH/etfuturum-2.6.67-GTNH.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "2.7.0-GTNH",
           "changelog": "## What's Changed\n* Fix boats sinking into the ground when rejoining by @micvog in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/126\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Et-Futurum-Requiem/compare/2.6.64-GTNH...2.7.0-GTNH\n",
           "prerelease": false,
@@ -63373,6 +63532,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.4.9",
+          "changelog": "## What's Changed\n* Fix WorldClient leak in SlotHighlighter (#40) by @boubou19 in https://github.com/GTNewHorizons/FindIt/pull/41\n\n## New Contributors\n* @boubou19 made their first contribution in https://github.com/GTNewHorizons/FindIt/pull/41\n\n**Full Changelog**: https://github.com/GTNewHorizons/FindIt/compare/1.4.8...1.4.9\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:21:45+00:00",
+          "filename": "findit-1.4.9.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/FindIt/releases/assets/872185426",
+          "browser_download_url": "https://github.com/GTNewHorizons/FindIt/releases/download/1.4.9/findit-1.4.9.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.5.0",
           "changelog": "## What's Changed\n* Fix some TEs not being Y-searchable by @Armisael5 in https://github.com/GTNewHorizons/FindIt/pull/39\n\n## New Contributors\n* @Armisael5 made their first contribution in https://github.com/GTNewHorizons/FindIt/pull/39\n\n**Full Changelog**: https://github.com/GTNewHorizons/FindIt/compare/1.4.7...1.5.0\n",
           "prerelease": false,
@@ -63393,7 +63562,7 @@
           "extra_assets": []
         }
       ],
-      "license": "MIT",
+      "license": "MIT License",
       "repo_url": "https://github.com/GTNewHorizons/FindIt",
       "side": "BOTH"
     },
@@ -63941,6 +64110,16 @@
           "filename": "Forbidden.Magic-0.9.20-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ForbiddenMagic/releases/assets/766132129",
           "browser_download_url": "https://github.com/GTNewHorizons/ForbiddenMagic/releases/download/0.9.20-GTNH/Forbidden.Magic-0.9.20-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.9.21-GTNH",
+          "changelog": "## What's Changed\n* Fix Blink focus teleporting twice by @PopovNx in https://github.com/GTNewHorizons/ForbiddenMagic/pull/37\n\n## New Contributors\n* @PopovNx made their first contribution in https://github.com/GTNewHorizons/ForbiddenMagic/pull/37\n\n**Full Changelog**: https://github.com/GTNewHorizons/ForbiddenMagic/compare/0.10.1-GTNH...0.9.21-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:49:19+00:00",
+          "filename": "Forbidden.Magic-0.9.21-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ForbiddenMagic/releases/assets/872259705",
+          "browser_download_url": "https://github.com/GTNewHorizons/ForbiddenMagic/releases/download/0.9.21-GTNH/Forbidden.Magic-0.9.21-GTNH.jar",
           "extra_assets": []
         },
         {
@@ -66645,6 +66824,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.0.14",
+          "changelog": "## What's Changed\n* Use camera instead of player for Thaumcraft particle origin (#41) by @boubou19 in https://github.com/GTNewHorizons/Freecam/pull/43\n* Keep CameraEntity chunk coordinates synced with camera position (#40) by @boubou19 in https://github.com/GTNewHorizons/Freecam/pull/42\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Freecam/compare/1.0.13...1.0.14\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:47:38+00:00",
+          "filename": "freecam-gtnh-1.0.14.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Freecam/releases/assets/872255673",
+          "browser_download_url": "https://github.com/GTNewHorizons/Freecam/releases/download/1.0.14/freecam-gtnh-1.0.14.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.1.0",
           "changelog": "## What's Changed\n* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23\n* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Freecam/compare/1.0.11...1.1.0\n",
           "prerelease": false,
@@ -68622,6 +68811,16 @@
           "filename": "Galacticraft-3.4.39-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Galacticraft/releases/assets/776043867",
           "browser_download_url": "https://github.com/GTNewHorizons/Galacticraft/releases/download/3.4.39-GTNH/Galacticraft-3.4.39-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "3.4.40-GTNH",
+          "changelog": "## What's Changed\n* Fix underwater oxygen drain rate, infinite tank damage, and double drain (#160) by @boubou19 in https://github.com/GTNewHorizons/Galacticraft/pull/164\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Galacticraft/compare/3.4.39-GTNH...3.4.40-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-13T00:36:15+00:00",
+          "filename": "Galacticraft-3.4.40-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Galacticraft/releases/assets/872385580",
+          "browser_download_url": "https://github.com/GTNewHorizons/Galacticraft/releases/download/3.4.40-GTNH/Galacticraft-3.4.40-GTNH.jar",
           "extra_assets": []
         },
         {
@@ -100816,6 +101015,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "5.09.54.278",
+          "changelog": "## What's Changed\n* Skip TE renderer for MTEs without custom renders (#9032) by @Armisael5 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9035\n* Ensure sound is removed on mte invalidation (#9026) by @Azusfin in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9042\n* Fix singleplayer pollution not spreading when you leave a dimension (#8728) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9066\n* [2.9.x] Adds GT Amor Speedboost slowdown while sneaking (#8866) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9067\n* Add Antimatter Output Hatch GUI (#8911) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9068\n* Prevent Shulkers from crashing the Extreme Entity Crusher (#8949) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9069\n* [2.9.x Bug Fix] Rewrite MTEBoilerLava OnRightClick() and associated methods. (#8640) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9070\n* Localize default machine names in the Drone Downlink editor (#8967) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9071\n* Fix GORGE rendering NaN (Shaders issues) (#8739) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9072\n* add in per voltage tier (#8977) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9073\n* [Tooltip] Fix Industrial Chemical Bath Dimensions (#8990) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9074\n* Set a map color for the Toxic Everglades biome (#8901) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9075\n* unset keys by default (#8682) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9076\n* Port Void Miner tooltips to markdown (#9007) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9077\n* Skip duplicate tooltip registration for the Beamline Pipe (#9008) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9078\n* Fix DEFC Fusion Casing Tier Requirements (#9010) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9079\n* Copy the empty cell returned as the container of molten cells (#8894) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9080\n* Document the Uncertainty Resolver rules in its tooltip (#8075) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9081\n* Fix MOC log spam when placed without coils (#9024) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9082\n* add a line about how to craft a circuit to the NAC (#9025) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9083\n* fix(gt++framebox): makes it climbable (#9028) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9084\n* avoid allocating an array when checking for empty machine outputs (#9033) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9085\n* Localize GTPP non-ore block mining level information (#9030) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9086\n* Add switch to disable drone spawn on DDL (#8974) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9087\n* Fix typo in Churitsu chemical formula (#9045) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9088\n* Use GT iron plates in Railcraft Iron Tank Wall and Gauge assembler recipes (#8991) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9089\n* fix funny circuit position (#9064) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9090\n* Reset all digital tank toggle states on shift-breaking an empty tank (#9059) by @boubou19 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9091\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.277...5.09.54.278\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T22:37:09+00:00",
+          "filename": "gregtech-5.09.54.278.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/872059318",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.54.278/gregtech-5.09.54.278.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "5.09.55.0",
           "changelog": "## What's Changed\n* Fix control circuit recipe conflict with the IV wireless charger by @Worive in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8636\n* Rename empty Packager Schematic to blank by @wlhlm in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8642\n* use cheese proof module setting with structure check by @Sanduhr32 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8645\n* Make after:etfuturum dependency on GT5 explicit by @mgomezch in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8643\n* [IC2 Deprecation] Replace IC2 Uranium with GT one by @hussain-najeb in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8610\n\n## New Contributors\n* @mgomezch made their first contribution in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8643\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.270...5.09.55.0\n",
           "prerelease": false,
@@ -104530,6 +104739,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.0.7",
+          "changelog": "## What's Changed\n* Fix QueueLogAppender classloading for server GUI (#11) by @boubou19 in https://github.com/GTNewHorizons/GTNHExtLib/pull/12\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GTNHExtLib/compare/1.0.6...1.0.7\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:48:08+00:00",
+          "filename": "gtnhextlib-1.0.7.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GTNHExtLib/releases/assets/872256917",
+          "browser_download_url": "https://github.com/GTNewHorizons/GTNHExtLib/releases/download/1.0.7/gtnhextlib-1.0.7.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.1.0",
           "changelog": "## What's Changed\n* Delegate JVM to the child class loader by @mitchej123 in https://github.com/GTNewHorizons/GTNHExtLib/pull/9\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GTNHExtLib/compare/1.0.4...1.1.0\n",
           "prerelease": false,
@@ -107617,6 +107836,16 @@
           "filename": "gtnhlib-0.11.58.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/GTNHLib/releases/assets/773396197",
           "browser_download_url": "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.11.58/gtnhlib-0.11.58.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.11.59",
+          "changelog": "## What's Changed\n* Fix QueueLogAppender classloading for server GUI (#476) by @boubou19 in https://github.com/GTNewHorizons/GTNHLib/pull/552\n* fix invalid client class mixin registered on server MixinRenderBlocks_FlowerPot (#544) by @boubou19 in https://github.com/GTNewHorizons/GTNHLib/pull/551\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GTNHLib/compare/0.11.58...0.11.59\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:36:11+00:00",
+          "filename": "gtnhlib-0.11.59.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GTNHLib/releases/assets/872225294",
+          "browser_download_url": "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.11.59/gtnhlib-0.11.59.jar",
           "extra_assets": []
         },
         {
@@ -113330,6 +113559,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.3.61",
+          "changelog": "## What's Changed\n* Improve resource handling and runtime reliability (#164) by @ABKQPO in https://github.com/GTNewHorizons/GuideNH/pull/165\n* fix web editor markdown page navigation (#171) by @boubou19 in https://github.com/GTNewHorizons/GuideNH/pull/173\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GuideNH/compare/1.3.60...1.3.61\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:06:17+00:00",
+          "filename": "guidenh-1.3.61.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GuideNH/releases/assets/872140670",
+          "browser_download_url": "https://github.com/GTNewHorizons/GuideNH/releases/download/1.3.61/guidenh-1.3.61.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.4.0",
           "changelog": "## What's Changed\n* move bq integration methods by @ABKQPO in https://github.com/GTNewHorizons/GuideNH/pull/122\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GuideNH/compare/1.3.55...1.4.0\n",
           "prerelease": false,
@@ -113977,6 +114216,16 @@
           "filename": "HardcoreEnderExpansion-1.12.32-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Hardcore-Ender-Expansion/releases/assets/788698721",
           "browser_download_url": "https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/releases/download/1.12.32-GTNH/HardcoreEnderExpansion-1.12.32-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.12.33-GTNH",
+          "changelog": "## What's Changed\n* Fix EnderDragon dropping too much XP (#62) by @boubou19 in https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/pull/65\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/compare/1.12.32-GTNH...1.12.33-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T22:10:37+00:00",
+          "filename": "HardcoreEnderExpansion-1.12.33-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Hardcore-Ender-Expansion/releases/assets/871980528",
+          "browser_download_url": "https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/releases/download/1.12.33-GTNH/HardcoreEnderExpansion-1.12.33-GTNH.jar",
           "extra_assets": []
         },
         {
@@ -121010,6 +121259,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "2.7.228",
+          "changelog": "## What's Changed\n* disable mixin making potion array larger with ENDLESSIDS (#1083) by @boubou19 in https://github.com/GTNewHorizons/Hodgepodge/pull/1111\n* Disable particle collision checks to save performance (#1082) by @boubou19 in https://github.com/GTNewHorizons/Hodgepodge/pull/1112\n* Fix clicks in short scrolling lists with a custom content height (#1091) by @boubou19 in https://github.com/GTNewHorizons/Hodgepodge/pull/1113\n* Use local variable ordinals instead of names in MixinGuiCreateFlatWorld_FixItemCrash (#1102) by @boubou19 in https://github.com/GTNewHorizons/Hodgepodge/pull/1114\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.7.227...2.7.228\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T22:43:27+00:00",
+          "filename": "hodgepodge-2.7.228.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Hodgepodge/releases/assets/872077140",
+          "browser_download_url": "https://github.com/GTNewHorizons/Hodgepodge/releases/download/2.7.228/hodgepodge-2.7.228.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "2.8.0",
           "changelog": "## What's Changed\n* Fix structures and trees cut off at chunk edges during chunk gen throttling by @mitchej123 in https://github.com/GTNewHorizons/Hodgepodge/pull/1040\n* Fix WorldServer leak - Enable MixinBlockRedstoneTorch with BugTorch by @Alexdoru in https://github.com/GTNewHorizons/Hodgepodge/pull/1042\n* Fix F3+Q crash by @Armisael5 in https://github.com/GTNewHorizons/Hodgepodge/pull/1046\n* Include Release Branches in Build and Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Hodgepodge/pull/1049\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.7.222...2.8.0\n",
           "prerelease": false,
@@ -123965,6 +124224,16 @@
           "filename": "InGameInfoXML-2.9.9.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/InGame-Info-XML/releases/assets/766168750",
           "browser_download_url": "https://github.com/GTNewHorizons/InGame-Info-XML/releases/download/2.9.9/InGameInfoXML-2.9.9.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.9.10",
+          "changelog": "## What's Changed\n* Add biomeprecipitation Tag (#46) by @boubou19 in https://github.com/GTNewHorizons/InGame-Info-XML/pull/53\n* Add a tag for equipped warp (#50) by @boubou19 in https://github.com/GTNewHorizons/InGame-Info-XML/pull/52\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/InGame-Info-XML/compare/2.9.9...2.9.10\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:46:15+00:00",
+          "filename": "InGameInfoXML-2.9.10.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/InGame-Info-XML/releases/assets/872252091",
+          "browser_download_url": "https://github.com/GTNewHorizons/InGame-Info-XML/releases/download/2.9.10/InGameInfoXML-2.9.10.jar",
           "extra_assets": []
         },
         {
@@ -132265,6 +132534,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "2.2.15",
+          "changelog": "## What's Changed\n* Remove GL_DEPTH_TEST disabling (#41) by @boubou19 in https://github.com/GTNewHorizons/LootGames/pull/42\n\n## New Contributors\n* @boubou19 made their first contribution in https://github.com/GTNewHorizons/LootGames/pull/42\n\n**Full Changelog**: https://github.com/GTNewHorizons/LootGames/compare/2.2.14...2.2.15\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:06:56+00:00",
+          "filename": "lootgames-2.2.15.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/LootGames/releases/assets/872142618",
+          "browser_download_url": "https://github.com/GTNewHorizons/LootGames/releases/download/2.2.15/lootgames-2.2.15.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "2.3.0",
           "changelog": "## What's Changed\n* Fix loot games not syncing in CC by @RecursivePineapple in https://github.com/GTNewHorizons/LootGames/pull/39\n\n## New Contributors\n* @RecursivePineapple made their first contribution in https://github.com/GTNewHorizons/LootGames/pull/39\n\n**Full Changelog**: https://github.com/GTNewHorizons/LootGames/compare/2.2.13...2.3.0\n",
           "prerelease": false,
@@ -138579,6 +138858,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "0.1.78-GTNH",
+          "changelog": "## What's Changed\n* Format the ME hatch cache capacity with ChatComponentNumber (#136) by @boubou19 in https://github.com/GTNewHorizons/MatterManipulator/pull/151\n* Fixed OC transposers not being copied correctly (#138) by @boubou19 in https://github.com/GTNewHorizons/MatterManipulator/pull/152\n* Use renderViewEntity instead of thePlayer for box and ruler rendering (#145) by @boubou19 in https://github.com/GTNewHorizons/MatterManipulator/pull/153\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/MatterManipulator/compare/0.1.77-GTNH...0.1.78-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T22:46:55+00:00",
+          "filename": "matter-manipulator-0.1.78-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/MatterManipulator/releases/assets/872086227",
+          "browser_download_url": "https://github.com/GTNewHorizons/MatterManipulator/releases/download/0.1.78-GTNH/matter-manipulator-0.1.78-GTNH.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "0.2.0-GTNH",
           "changelog": "## What's Changed\n* Fix Sound muffing when copying GT blocks by @tomasz-brak in https://github.com/GTNewHorizons/MatterManipulator/pull/120\n\n## New Contributors\n* @tomasz-brak made their first contribution in https://github.com/GTNewHorizons/MatterManipulator/pull/120\n\n**Full Changelog**: https://github.com/GTNewHorizons/MatterManipulator/compare/0.1.75-GTNH...0.2.0-GTNH\n",
           "prerelease": false,
@@ -143671,6 +143960,16 @@
           "filename": "modularui2-2.3.97-1.7.10.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ModularUI2/releases/assets/788581812",
           "browser_download_url": "https://github.com/GTNewHorizons/ModularUI2/releases/download/2.3.97-1.7.10/modularui2-2.3.97-1.7.10.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.3.98-1.7.10",
+          "changelog": "<!-- Release notes generated using configuration in .github/release.yml at 2.3.98-1.7.10 -->\n\n## What's Changed\n* Fix scrolling text truncation when scaled (#184) by @boubou19 in https://github.com/GTNewHorizons/ModularUI2/pull/185\n* Make ListWidget clamp scroll in postResize (#162) by @boubou19 in https://github.com/GTNewHorizons/ModularUI2/pull/186\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/ModularUI2/compare/2.3.97-1.7.10...2.3.98-1.7.10\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:00:48+00:00",
+          "filename": "modularui2-2.3.98-1.7.10.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ModularUI2/releases/assets/872125211",
+          "browser_download_url": "https://github.com/GTNewHorizons/ModularUI2/releases/download/2.3.98-1.7.10/modularui2-2.3.98-1.7.10.jar",
           "extra_assets": []
         },
         {
@@ -159765,6 +160064,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "2.9.107",
+          "changelog": "## What's Changed\n* Restore the Chisel conversion to Glowing Amber Bricks (#2069) by @boubou19 in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2080\n* Fix BarnardaC Saplings with different meta. (#2071) by @boubou19 in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2081\n* Fix Arcane Assembler infusion recipe (#2070) by @boubou19 in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2082\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/NewHorizonsCoreMod/compare/2.9.106...2.9.107\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T22:57:07+00:00",
+          "filename": "GTNewHorizonsCoreMod-2.9.107.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/NewHorizonsCoreMod/releases/assets/872114617",
+          "browser_download_url": "https://github.com/GTNewHorizons/NewHorizonsCoreMod/releases/download/2.9.107/GTNewHorizonsCoreMod-2.9.107.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "2.10.0",
           "changelog": "## What's Changed\n* Allow all HV circuits when crafting Data Orb by @Ableytner in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2020\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/NewHorizonsCoreMod/compare/2.9.102...2.10.0\n",
           "prerelease": false,
@@ -166589,6 +166898,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "2.8.177-GTNH",
+          "changelog": "## What's Changed\n* Fix item hotkeys on crafting tree Crafting slots (#1151) by @boubou19 in https://github.com/GTNewHorizons/NotEnoughItems/pull/1196\n* Normalize discharged GT electric tool metadata in recipe queries (#1180) by @boubou19 in https://github.com/GTNewHorizons/NotEnoughItems/pull/1197\n* Ignore hidden panels when looking for the hovered recipe (#1185) by @boubou19 in https://github.com/GTNewHorizons/NotEnoughItems/pull/1198\n* Restore INEIGuiAdapter overrides for mod compat (#1191) by @boubou19 in https://github.com/GTNewHorizons/NotEnoughItems/pull/1199\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.176-GTNH...2.8.177-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T22:40:38+00:00",
+          "filename": "NotEnoughItems-2.8.177-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/NotEnoughItems/releases/assets/872068647",
+          "browser_download_url": "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/2.8.177-GTNH/NotEnoughItems-2.8.177-GTNH.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "2.9.0-GTNH",
           "changelog": "## What's Changed\n* Remove per-world config override by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1094\n* Fix ConcurrentModificationException when iterating the crafting recipe list by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1103\n* Stop auto-creating NEI config files, add export buttons instead by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1104\n* Add getResultStacks/getAuxiliaryStacks to IRecipeHandler by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1105\n* Move RecipeTransferRectHandler out of TemplateRecipeHandler and tidy up PositionedStack by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1106\n* Remove creative tab style option for recipe tabs by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1107\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.173-GTNH...2.9.0-GTNH\n",
           "prerelease": false,
@@ -172709,6 +173028,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.2.14-GTNH",
+          "changelog": "## What's Changed\n* Hide covered cables behind control panels (#15) by @boubou19 in https://github.com/GTNewHorizons/ProjectBlue/pull/16\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/ProjectBlue/compare/1.2.13-GTNH...1.2.14-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:18:24+00:00",
+          "filename": "ProjectBlue-1.2.14-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ProjectBlue/releases/assets/872176338",
+          "browser_download_url": "https://github.com/GTNewHorizons/ProjectBlue/releases/download/1.2.14-GTNH/ProjectBlue-1.2.14-GTNH.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.3.0-GTNH",
           "changelog": "## What's Changed\n* Fix control panel labels: second line drawn inside the control by @micvog in https://github.com/GTNewHorizons/ProjectBlue/pull/10\n\n## New Contributors\n* @micvog made their first contribution in https://github.com/GTNewHorizons/ProjectBlue/pull/10\n\n**Full Changelog**: https://github.com/GTNewHorizons/ProjectBlue/compare/1.2.10-GTNH...1.3.0-GTNH\n",
           "prerelease": false,
@@ -173676,6 +174005,16 @@
           "filename": "ProjRed-4.12.51-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ProjectRed/releases/assets/769854031",
           "browser_download_url": "https://github.com/GTNewHorizons/ProjectRed/releases/download/4.12.51-GTNH/ProjRed-4.12.51-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "4.12.52-GTNH",
+          "changelog": "## What's Changed\n* Fix IC timer crash on blueprint placement and keep IC timing across worlds (#109) by @boubou19 in https://github.com/GTNewHorizons/ProjectRed/pull/112\n* Keep placed IC chip labels visible (#110) by @boubou19 in https://github.com/GTNewHorizons/ProjectRed/pull/113\n* Fix translucent edges on IC blueprints (#114) by @boubou19 in https://github.com/GTNewHorizons/ProjectRed/pull/115\n* Illumar lamps occasionally don't count as valid lighting for blocking spawns when chunks are reloaded (#102) by @boubou19 in https://github.com/GTNewHorizons/ProjectRed/pull/116\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/ProjectRed/compare/4.12.51-GTNH...4.12.52-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T22:49:39+00:00",
+          "filename": "ProjRed-4.12.52-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ProjectRed/releases/assets/872094787",
+          "browser_download_url": "https://github.com/GTNewHorizons/ProjectRed/releases/download/4.12.52-GTNH/ProjRed-4.12.52-GTNH.jar",
           "extra_assets": []
         },
         {
@@ -175049,6 +175388,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "9.17.38",
+          "changelog": "## What's Changed\n* Fix brick item and slab textures (#136) by @boubou19 in https://github.com/GTNewHorizons/Railcraft/pull/138\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Railcraft/compare/9.17.37...9.17.38\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:17:55+00:00",
+          "filename": "Railcraft-9.17.38.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Railcraft/releases/assets/872175188",
+          "browser_download_url": "https://github.com/GTNewHorizons/Railcraft/releases/download/9.17.38/Railcraft-9.17.38.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "9.18.0",
           "changelog": "## What's Changed\n* Fix English word order for Woven backpack names by @Yucheng-0909 in https://github.com/GTNewHorizons/Railcraft/pull/132\n\n## New Contributors\n* @Yucheng-0909 made their first contribution in https://github.com/GTNewHorizons/Railcraft/pull/132\n\n**Full Changelog**: https://github.com/GTNewHorizons/Railcraft/compare/9.17.35...9.18.0\n",
           "prerelease": false,
@@ -175416,6 +175765,16 @@
           "filename": "RandomThings-2.7.14.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Random-Things/releases/assets/788783264",
           "browser_download_url": "https://github.com/GTNewHorizons/Random-Things/releases/download/2.7.14/RandomThings-2.7.14.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.7.15",
+          "changelog": "## What's Changed\n* fix EntitySpirit dropping invalid stacks with high looting (#32) by @boubou19 in https://github.com/GTNewHorizons/Random-Things/pull/33\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Random-Things/compare/2.7.14...2.7.15\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:48:31+00:00",
+          "filename": "RandomThings-2.7.15.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Random-Things/releases/assets/872257739",
+          "browser_download_url": "https://github.com/GTNewHorizons/Random-Things/releases/download/2.7.15/RandomThings-2.7.15.jar",
           "extra_assets": []
         },
         {
@@ -175917,6 +176276,16 @@
           "filename": "rwg2-2.0.9.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Realistic-World-Gen-2/releases/assets/768853121",
           "browser_download_url": "https://github.com/GTNewHorizons/Realistic-World-Gen-2/releases/download/2.0.9/rwg2-2.0.9.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.0.10",
+          "changelog": "## What's Changed\n* Set map colors for the RWG2 base biomes (#37) by @boubou19 in https://github.com/GTNewHorizons/Realistic-World-Gen-2/pull/38\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Realistic-World-Gen-2/compare/2.0.9...2.0.10\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T21:48:00+00:00",
+          "filename": "rwg2-2.0.10.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Realistic-World-Gen-2/releases/assets/871913142",
+          "browser_download_url": "https://github.com/GTNewHorizons/Realistic-World-Gen-2/releases/download/2.0.10/rwg2-2.0.10.jar",
           "extra_assets": []
         },
         {
@@ -185612,6 +185981,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "0.14.5",
+          "changelog": "## What's Changed\n* Turn ItemTrackHandler into an instantiated class to fix World leaks (#69) by @boubou19 in https://github.com/GTNewHorizons/TaskNH/pull/72\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/TaskNH/compare/0.14.4...0.14.5\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T21:51:55+00:00",
+          "filename": "tasknh-0.14.5.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/TaskNH/releases/assets/871923908",
+          "browser_download_url": "https://github.com/GTNewHorizons/TaskNH/releases/download/0.14.5/tasknh-0.14.5.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "0.15.0",
           "changelog": "## What's Changed\n* Nest a task under another by dragging, unnest from right-click menu by @Eldrinn-Elantey in https://github.com/GTNewHorizons/TaskNH/pull/56\n* Delete tasks from the right-click menu with a confirmation click by @Eldrinn-Elantey in https://github.com/GTNewHorizons/TaskNH/pull/57\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/TaskNH/compare/0.14.1...0.15.0\n",
           "prerelease": false,
@@ -191064,7 +191443,16 @@
           "filename": "Thaumic-Based-1.8.13.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicBases/releases/assets/282070822",
           "browser_download_url": "https://github.com/GTNewHorizons/ThaumicBases/releases/download/1.8.13/Thaumic-Based-1.8.13.jar",
-          "maven_url": "https://nexus.gtnewhorizons.com/repository/releases/com/github/GTNewHorizons/ThaumicBases/1.8.13/ThaumicBases-1.8.13.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.8.14-pre",
+          "changelog": "## What's Changed\n* Change experience and flux scrubber focus textures to be more consistent by @koolkrafter5 in https://github.com/GTNewHorizons/ThaumicBases/pull/55\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/ThaumicBases/compare/1.8.12-pre...1.8.14-pre\n",
+          "prerelease": false,
+          "tagged_at": "2025-08-13T08:13:19+00:00",
+          "filename": "Thaumic-Based-1.8.14-pre.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicBases/releases/assets/282071140",
+          "browser_download_url": "https://github.com/GTNewHorizons/ThaumicBases/releases/download/1.8.14-pre/Thaumic-Based-1.8.14-pre.jar",
           "extra_assets": []
         },
         {
@@ -191198,6 +191586,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.9.14-pre",
+          "changelog": "**Full Changelog**: https://github.com/GTNewHorizons/ThaumicBases/compare/1.9.13-pre...1.9.14-pre\n",
+          "prerelease": false,
+          "tagged_at": "2026-04-27T11:55:20+00:00",
+          "filename": "Thaumic-Based-1.9.14-pre.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicBases/releases/assets/406554498",
+          "browser_download_url": "https://github.com/GTNewHorizons/ThaumicBases/releases/download/1.9.14-pre/Thaumic-Based-1.9.14-pre.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.9.15",
           "changelog": "## What's Changed\n* Fix non-positive enchantment level from overchanter + add Automagy xp jars/EIO xp obelisk support + add redstone automation/fix world accel by @felixfour in https://github.com/GTNewHorizons/ThaumicBases/pull/59\n\n## New Contributors\n* @felixfour made their first contribution in https://github.com/GTNewHorizons/ThaumicBases/pull/59\n\n**Full Changelog**: https://github.com/GTNewHorizons/ThaumicBases/compare/1.9.12...1.9.15\n",
           "prerelease": false,
@@ -191278,6 +191676,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.9.23",
+          "changelog": "## What's Changed\n* Fix localization of `_bloody` spikes by @Ranzuu in https://github.com/GTNewHorizons/ThaumicBases/pull/74\n* Void anvil block no longer checks for thaumic anvil (#75) by @boubou19 in https://github.com/GTNewHorizons/ThaumicBases/pull/79\n* Fix Node Linker replacing the blocks with instability event (#77) by @boubou19 in https://github.com/GTNewHorizons/ThaumicBases/pull/80\n* Fix Overchanter not syncing drained XP levels to client (#76) by @boubou19 in https://github.com/GTNewHorizons/ThaumicBases/pull/81\n\n## New Contributors\n* @boubou19 made their first contribution in https://github.com/GTNewHorizons/ThaumicBases/pull/79\n\n**Full Changelog**: https://github.com/GTNewHorizons/ThaumicBases/compare/1.9.22...1.9.23\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:31:52+00:00",
+          "filename": "Thaumic-Based-1.9.23.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicBases/releases/assets/872212594",
+          "browser_download_url": "https://github.com/GTNewHorizons/ThaumicBases/releases/download/1.9.23/Thaumic-Based-1.9.23.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.10.0",
           "changelog": "## What's Changed\n* Fix localization of `_bloody` spikes by @Ranzuu in https://github.com/GTNewHorizons/ThaumicBases/pull/73\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/ThaumicBases/compare/1.9.22...1.10.0\n",
           "prerelease": false,
@@ -191308,7 +191716,7 @@
           "extra_assets": []
         }
       ],
-      "license": "CC0-1.0",
+      "license": "Creative Commons Zero v1.0 Universal",
       "repo_url": "https://github.com/GTNewHorizons/ThaumicBases",
       "side": "BOTH"
     },
@@ -193944,6 +194352,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.8.6-pre",
+          "changelog": "**Full Changelog**: https://github.com/GTNewHorizons/ThaumicHorizons/compare/1.8.5-pre...1.8.6-pre\n",
+          "prerelease": false,
+          "tagged_at": "2025-10-25T13:17:34+00:00",
+          "filename": "ThaumicHorizons-1.8.6-pre.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicHorizons/releases/assets/308574498",
+          "browser_download_url": "https://github.com/GTNewHorizons/ThaumicHorizons/releases/download/1.8.6-pre/ThaumicHorizons-1.8.6-pre.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.8.7",
           "changelog": "## What's Changed\n* Fix nullpointer crash when exploding Alchemite by @DarkShadow44 in https://github.com/GTNewHorizons/ThaumicHorizons/pull/100\n\n## New Contributors\n* @DarkShadow44 made their first contribution in https://github.com/GTNewHorizons/ThaumicHorizons/pull/100\n\n**Full Changelog**: https://github.com/GTNewHorizons/ThaumicHorizons/compare/1.8.4...1.8.7\n",
           "prerelease": false,
@@ -194161,6 +194579,16 @@
           "filename": "ThaumicHorizons-1.8.28.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicHorizons/releases/assets/675800238",
           "browser_download_url": "https://github.com/GTNewHorizons/ThaumicHorizons/releases/download/1.8.28/ThaumicHorizons-1.8.28.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.8.29",
+          "changelog": "## What's Changed\n* Give the planar portal a display name (#156) by @boubou19 in https://github.com/GTNewHorizons/ThaumicHorizons/pull/163\n* Fix animated golem client max health resetting to 5 hearts on heal (#161) by @boubou19 in https://github.com/GTNewHorizons/ThaumicHorizons/pull/164\n\n## New Contributors\n* @boubou19 made their first contribution in https://github.com/GTNewHorizons/ThaumicHorizons/pull/163\n\n**Full Changelog**: https://github.com/GTNewHorizons/ThaumicHorizons/compare/1.8.28...1.8.29\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:23:56+00:00",
+          "filename": "ThaumicHorizons-1.8.29.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicHorizons/releases/assets/872191062",
+          "browser_download_url": "https://github.com/GTNewHorizons/ThaumicHorizons/releases/download/1.8.29/ThaumicHorizons-1.8.29.jar",
           "extra_assets": []
         },
         {
@@ -195632,6 +196060,16 @@
           "filename": "ThaumicTinkerer-2.12.35.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicTinkerer/releases/assets/769935300",
           "browser_download_url": "https://github.com/GTNewHorizons/ThaumicTinkerer/releases/download/2.12.35/ThaumicTinkerer-2.12.35.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.12.36",
+          "changelog": "## What's Changed\n* [2.9.x Backport] Fix NPE when stacking TT slabs by @Nikolay-Sitnikov in https://github.com/GTNewHorizons/ThaumicTinkerer/pull/121\n* Tint compound aspect infused seeds to match their aspect color (#118) by @boubou19 in https://github.com/GTNewHorizons/ThaumicTinkerer/pull/124\n* Blacklist doors from Dislocation Focus (#122) by @boubou19 in https://github.com/GTNewHorizons/ThaumicTinkerer/pull/125\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/ThaumicTinkerer/compare/2.12.35...2.12.36\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T22:03:31+00:00",
+          "filename": "ThaumicTinkerer-2.12.36.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicTinkerer/releases/assets/871957485",
+          "browser_download_url": "https://github.com/GTNewHorizons/ThaumicTinkerer/releases/download/2.12.36/ThaumicTinkerer-2.12.36.jar",
           "extra_assets": []
         },
         {
@@ -199033,6 +199471,16 @@
           "filename": "TConstruct-1.14.124-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/TinkersConstruct/releases/assets/769703243",
           "browser_download_url": "https://github.com/GTNewHorizons/TinkersConstruct/releases/download/1.14.124-GTNH/TConstruct-1.14.124-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.14.125-GTNH",
+          "changelog": "## What's Changed\n* Slime leaves decay when slime gel is mined (#365) by @boubou19 in https://github.com/GTNewHorizons/TinkersConstruct/pull/370\n* fix stack size of ghast drops (#367) by @boubou19 in https://github.com/GTNewHorizons/TinkersConstruct/pull/371\n* [Opt] Skip on-hit dmg calc of projectiles for dying entites (#359) by @boubou19 in https://github.com/GTNewHorizons/TinkersConstruct/pull/372\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/TinkersConstruct/compare/1.14.124-GTNH...1.14.125-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:28:40+00:00",
+          "filename": "TConstruct-1.14.125-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/TinkersConstruct/releases/assets/872204217",
+          "browser_download_url": "https://github.com/GTNewHorizons/TinkersConstruct/releases/download/1.14.125-GTNH/TConstruct-1.14.125-GTNH.jar",
           "extra_assets": []
         },
         {
@@ -202994,6 +203442,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "0.4.106",
+          "changelog": "## What's Changed\n* Un-hardcode the text shadow (#181) by @boubou19 in https://github.com/GTNewHorizons/VendingMachine/pull/186\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/VendingMachine/compare/0.4.105...0.4.106\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T22:07:54+00:00",
+          "filename": "vendingmachine-0.4.106.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/VendingMachine/releases/assets/871972502",
+          "browser_download_url": "https://github.com/GTNewHorizons/VendingMachine/releases/download/0.4.106/vendingmachine-0.4.106.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "0.5.0",
           "changelog": "## What's Changed\n* Fix update crafting icon by @Azusfin in https://github.com/GTNewHorizons/VendingMachine/pull/172\n\n## New Contributors\n* @Azusfin made their first contribution in https://github.com/GTNewHorizons/VendingMachine/pull/172\n\n**Full Changelog**: https://github.com/GTNewHorizons/VendingMachine/compare/0.4.102...0.5.0\n",
           "prerelease": false,
@@ -205336,6 +205794,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.19.37",
+          "changelog": "## What's Changed\n* Fix WAILA damage display for modded anvils (#85) by @boubou19 in https://github.com/GTNewHorizons/waila/pull/86\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/waila/compare/1.19.36...1.19.37\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:51:02+00:00",
+          "filename": "Waila-1.19.37.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/waila/releases/assets/872263966",
+          "browser_download_url": "https://github.com/GTNewHorizons/waila/releases/download/1.19.37/Waila-1.19.37.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.20.0",
           "changelog": "## What's Changed\n* Fix TTRenderStack by @evgengoldwar in https://github.com/GTNewHorizons/waila/pull/75\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/waila/compare/1.19.33...1.20.0\n",
           "prerelease": false,
@@ -206967,6 +207435,16 @@
           "filename": "WirelessCraftingTerminal-1.12.17.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/WirelessCraftingTerminal/releases/assets/657025180",
           "browser_download_url": "https://github.com/GTNewHorizons/WirelessCraftingTerminal/releases/download/1.12.17/WirelessCraftingTerminal-1.12.17.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.12.18",
+          "changelog": "## What's Changed\n* Handle MouseInputEvent in KeybindHandler for mouse-bound keybinds (#54) by @boubou19 in https://github.com/GTNewHorizons/WirelessCraftingTerminal/pull/55\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/WirelessCraftingTerminal/compare/1.12.17...1.12.18\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:12:58+00:00",
+          "filename": "WirelessCraftingTerminal-1.12.18.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/WirelessCraftingTerminal/releases/assets/872161538",
+          "browser_download_url": "https://github.com/GTNewHorizons/WirelessCraftingTerminal/releases/download/1.12.18/WirelessCraftingTerminal-1.12.18.jar",
           "extra_assets": []
         },
         {
@@ -209259,6 +209737,16 @@
           "filename": "WitchingGadgets-1.8.54-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/WitchingGadgets/releases/assets/769380241",
           "browser_download_url": "https://github.com/GTNewHorizons/WitchingGadgets/releases/download/1.8.54-GTNH/WitchingGadgets-1.8.54-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.8.55-GTNH",
+          "changelog": "## What's Changed\n* Fix Mantle of the Raven triggering flight boost during zero-G freefall (#156) by @boubou19 in https://github.com/GTNewHorizons/WitchingGadgets/pull/159\n* Make Primordial Armor enchantable again (#153) by @boubou19 in https://github.com/GTNewHorizons/WitchingGadgets/pull/158\n* Fix incorrect infernal blast furnace thaumonomicon entry (#150) by @boubou19 in https://github.com/GTNewHorizons/WitchingGadgets/pull/157\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/WitchingGadgets/compare/1.8.54-GTNH...1.8.55-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-12T23:34:16+00:00",
+          "filename": "WitchingGadgets-1.8.55-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/WitchingGadgets/releases/assets/872219329",
+          "browser_download_url": "https://github.com/GTNewHorizons/WitchingGadgets/releases/download/1.8.55-GTNH/WitchingGadgets-1.8.55-GTNH.jar",
           "extra_assets": []
         },
         {
