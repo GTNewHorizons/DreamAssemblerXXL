@@ -1,7 +1,7 @@
 {
   "version": "2.9.3",
   "last_version": "2.9.2",
-  "last_updated": "2026-12-13T12:13:47.905680+00:00",
+  "last_updated": "2026-12-13T15:01:11.410088+00:00",
   "config": "2.9.2",
   "github_mods": {
     "AdventureBackpack2": {
@@ -975,15 +975,15 @@
       "side": "BOTH"
     },
     "JourneyMap": {
-      "version": "5.2.23-fairplay",
+      "version": "5.2.24-fairplay",
       "side": "CLIENT"
     },
     "Mobs Info": {
-      "version": "0.6.2",
+      "version": "0.6.3",
       "side": "BOTH"
     },
     "Salis Arcana": {
-      "version": "2.7.0",
+      "version": "2.10.0",
       "side": "BOTH"
     }
   }

@@ -127648,7 +127648,7 @@
     },
     {
       "name": "JourneyMap",
-      "latest_version": "5.2.23-fairplay",
+      "latest_version": "5.2.24-fairplay",
       "needs_attention": false,
       "versions": [
         {
@@ -127933,6 +127933,19 @@
           "curse_file": {
             "project_no": "32274",
             "file_no": "8879298"
+          }
+        },
+        {
+          "version_tag": "5.2.24-fairplay",
+          "changelog": "",
+          "prerelease": false,
+          "tagged_at": "2026-12-13T15:59:07.701061",
+          "filename": "journeymap-1.7.10-5.2.24-fairplay.jar",
+          "download_url": "https://mediafilez.forgecdn.net/files/9939/504/journeymap-1.7.10-5.2.24-fairplay.jar",
+          "browser_download_url": "https://www.curseforge.com/minecraft/mc-mods/journeymap/download/9939504",
+          "curse_file": {
+            "project_no": "32274",
+            "file_no": "9939504"
           }
         }
       ],
@@ -140116,7 +140129,7 @@
     },
     {
       "name": "Mobs Info",
-      "latest_version": "0.6.2",
+      "latest_version": "0.6.3",
       "needs_attention": false,
       "versions": [
         {
@@ -140143,6 +140156,19 @@
           "curse_file": {
             "project_no": "879914",
             "file_no": "9376153"
+          }
+        },
+        {
+          "version_tag": "0.6.3",
+          "changelog": "",
+          "prerelease": false,
+          "tagged_at": "2026-12-13T16:00:16.856222",
+          "filename": "mobsinfo-0.6.3.jar",
+          "download_url": "https://mediafilez.forgecdn.net/files/9793/277/mobsinfo-0.6.3.jar",
+          "browser_download_url": "https://www.curseforge.com/minecraft/mc-mods/mobs-info/download/9793277",
+          "curse_file": {
+            "project_no": "879914",
+            "file_no": "9793277"
           }
         }
       ],
