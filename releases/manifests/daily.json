@@ -1,8 +1,8 @@
 {
   "version": "daily",
   "last_version": "previous_daily",
-  "last_updated": "2026-12-12T18:34:22.909401+00:00",
-  "config": "2.10.0-nightly-2026-12-11",
+  "last_updated": "2026-12-13T15:51:54.793665+00:00",
+  "config": "2.10.0-nightly-2026-12-13",
   "github_mods": {
     "AdventureBackpack2": {
       "version": "1.5.3-GTNH",
@@ -201,7 +201,7 @@
       "side": "BOTH"
     },
     "GT5-Unofficial": {
-      "version": "5.09.55.74",
+      "version": "5.09.55.77",
       "side": "BOTH"
     },
     "GTNH-TC-Wands": {
@@ -325,7 +325,7 @@
       "side": "BOTH"
     },
     "NewHorizonsCoreMod": {
-      "version": "2.10.24",
+      "version": "2.10.25",
       "side": "BOTH"
     },
     "Nodal-Mechanics": {
@@ -333,7 +333,7 @@
       "side": "BOTH"
     },
     "NotEnoughItems": {
-      "version": "2.9.29-GTNH",
+      "version": "2.9.31-GTNH",
       "side": "BOTH"
     },
     "Nuclear-Control": {
@@ -737,7 +737,7 @@
       "side": "BOTH"
     },
     "VendingMachine": {
-      "version": "0.5.5",
+      "version": "0.5.6",
       "side": "BOTH"
     },
     "Freecam": {

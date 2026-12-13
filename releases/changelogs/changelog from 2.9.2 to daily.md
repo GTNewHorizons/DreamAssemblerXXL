@@ -689,10 +689,24 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23 (1.1.0)
 >* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24 (1.1.0)
 
-# Updated - GT5-Unofficial - 5.09.54.277 --> 5.09.55.74
-**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.277...5.09.55.74
+# Updated - GT5-Unofficial - 5.09.54.277 --> 5.09.55.77
+**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.277...5.09.55.77
 
 ## What's Changed:
+>* Add slot priorities for mechanical armor augment icons by @onion-evan in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9049 (5.09.55.77)
+>* Add macerator recipes for cooked HarvestCraft fish to cooked minced meat by @suichanwa in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8992 (5.09.55.76)
+>* Fix longpPipe connecting to the wrong conduit by @RealSilverMoon in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8758 (5.09.55.76)
+>* Fix untranslated pipe and cable names in the Portable Scanner by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9053 (5.09.55.76)
+>* speed up CI builds by @Pxx500 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9094 (5.09.55.76)
+>* Restore superdense plate inputs in UEV and UIV quantum bus recipes by @Nydixia233 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8940 (5.09.55.76)
+>* Revert optical nerf by @chrombread in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9093 (5.09.55.76)
+>* add alternative recipes for dim shifted superfluid using grade 7 water by @chrombread in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9095 (5.09.55.76)
+>* Reduce the Chisel multi's minimum casings by @LooseEthics in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8769 (5.09.55.76)
+>* Fix duplicate scanner recipes by @GreatBrandon in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8972 (5.09.55.76)
+>* Allow XL turbines to idle without fuel by @shimotsuki113 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9057 (5.09.55.76)
+>* Make UnificationOreAdapter lookups thread-safe by @Ruling-0 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9055 (5.09.55.76)
+>* click to wear, add /cape remove, no more toggle by @onion-evan in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9048 (5.09.55.76)
+>* Move machine and fluid text out of GregTech.lang by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9041 (5.09.55.75)
 >* Rework GT++ Mining Explosive to spherical raycast with merged drops by @shimotsuki113 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9058 (5.09.55.74)
 >* fix funny circuit position by @MLGfruitshoot in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9064 (5.09.55.74)
 >* Reset all digital tank toggle states on shift-breaking an empty tank by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9059 (5.09.55.74)
@@ -1406,10 +1420,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Add image of BlayTheNinth giving permission to continue development by @koolkrafter5 in https://github.com/GTNewHorizons/NetherPortalFix/pull/2 (1.5.0)
 
-# Updated - NewHorizonsCoreMod - 2.9.106 --> 2.10.24
-**Full Changelog**: https://github.com/GTNewHorizons/NewHorizonsCoreMod/compare/2.9.106...2.10.24
+# Updated - NewHorizonsCoreMod - 2.9.106 --> 2.10.25
+**Full Changelog**: https://github.com/GTNewHorizons/NewHorizonsCoreMod/compare/2.9.106...2.10.25
 
 ## What's Changed:
+>* revert optical circuit nerf by @chrombread in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2083 (2.10.25)
 >* delete code reloading questbook now handled inside BQ mod by @Alexdoru in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2077 (2.10.24)
 >* Mark things as Deprecated for future mod removal by @Armisael5 in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2073 (2.10.23)
 >* Add Portable Cell Workbench recipe by @PopovNx in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2074 (2.10.22)
@@ -1459,10 +1474,14 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* Revert BM Dep by @UltraProdigy in https://github.com/GTNewHorizons/Nodal-Mechanics/pull/14 (1.4.0-GTNH)
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Nodal-Mechanics/pull/15 (1.4.0-GTNH)
 
-# Updated - NotEnoughItems - 2.8.176-GTNH --> 2.9.29-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.176-GTNH...2.9.29-GTNH
+# Updated - NotEnoughItems - 2.8.176-GTNH --> 2.9.31-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.176-GTNH...2.9.31-GTNH
 
 ## What's Changed:
+>* Fix ghost potions taken from potion favorites slots by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1222 (2.9.31-GTNH)
+>* Fix ConcurrentModificationException in subset search filter by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1223 (2.9.31-GTNH)
+>* Support recipe ids for recipes without ingredients by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1195 (2.9.30-GTNH)
+>* Add vertical section band to F9 chunk overlay by @Armisael5 in https://github.com/GTNewHorizons/NotEnoughItems/pull/1200 (2.9.30-GTNH)
 >* Restore INEIGuiAdapter overrides for mod compat by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1191 (2.9.29-GTNH)
 >* Mob overlay culling for blindness and low render distance + code cleanups by @OrderedSet86 in https://github.com/GTNewHorizons/NotEnoughItems/pull/1186 (2.9.29-GTNH)
 >* Fix autocraft sound crash and item damage sound pause race by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1190 (2.9.28-GTNH)
@@ -1989,10 +2008,11 @@ Mod is client-side only.
 ## What's Changed:
 >* Add inverted singularity by @FourIsTheNumber in https://github.com/GTNewHorizons/Universal-Singularities/pull/21 (8.16.0)
 
-# Updated - VendingMachine - 0.4.105 --> 0.5.5
-**Full Changelog**: https://github.com/GTNewHorizons/VendingMachine/compare/0.4.105...0.5.5
+# Updated - VendingMachine - 0.4.105 --> 0.5.6
+**Full Changelog**: https://github.com/GTNewHorizons/VendingMachine/compare/0.4.105...0.5.6
 
 ## What's Changed:
+>* Fix overlays not disappearing when machine unforms. by @cubefury in https://github.com/GTNewHorizons/VendingMachine/pull/185 (0.5.6)
 >* minor Readibility & Maintainability refactor by @Sanduhr32 in https://github.com/GTNewHorizons/VendingMachine/pull/182 (0.5.5)
 >* jvm downgrader for vending machine by @Sanduhr32 in https://github.com/GTNewHorizons/VendingMachine/pull/183 (0.5.4)
 >* Un-hardcode the text shadow by @Ranzuu in https://github.com/GTNewHorizons/VendingMachine/pull/181 (0.5.3)
@@ -2182,4 +2202,4 @@ Mod is client-side only.
 >* Fix TTRenderStack by @evgengoldwar in https://github.com/GTNewHorizons/waila/pull/75 (1.20.0)
 
 # Credits
-Special thanks to @0hwx, @2ndDerivative, @abdelhadi703, @abel1502, @ABKQPO, @Ableytner, @ah-OOG-ah, @Alexdoru, @Algent, @alppp, @Angry3vilbot, @AnsonYeung, @Antaresque, @ArkanLabsTeam, @Armisael5, @Aspy1, @Auynonymous, @Azusfin, @barsikus007, @BoringDolphin312, @boubou19, @C0bra5, @Caedis, @Caleb-T-Owens, @Cardinalstars, @Charsy89, @Chitak985, @chrombread, @Connor-Colenso, @CPFe1, @cubefury, @czqwq, @Dalphus, @danyadev, @DarkShadow44, @Discreater, @DreamYao520, @dvdmandt, @DylanTaylor1, @Eclipse-Sol, @Eldrinn-Elantey, @Elios5014, @evgengoldwar, @fehling135, @felixfour, @fluffle, @FourIsTheNumber, @freemanovec, @FYWinds, @GDCloudstrike, @Georggi, @github-actions[bot], @Glease, @glektarssza, @glowredman, @gorbit99, @Graymare, @GreatBrandon, @ham-corp, @HaraldKorneliussen, @HeaoYe, @hinyb, @hussain-najeb, @hxync, @Indemnity83, @iocmet, @JackOfNoneTrades, @JL2210, @jude123412, @JustRomanBZK, @K44tz, @KAMKEEL, @kevku, @Kikismine, @Kogepan229, @koolkrafter5, @kuba6000, @KyleAvalani, @Kynake, @label-sync-bot-gtnh[bot], @LazyFlesh, @leagris, @loenaaaa, @lolmat13, @LooseEthics, @lstringslunar, @luoyangyuli2001, @Lyfts, @lynxx131, @Majora320, @MalTeeez, @MarloGr, @Maselkov, @mattiasploesch-cpu, @mcmlevi, @mgomezch, @micvog, @MisterSzled, @mitchej123, @MLGfruitshoot, @Moraquui, @N0t-Brian, @NAMER3334, @nh-labelbot[bot], @Nikolay-Sitnikov, @nimuck, @nullorator, @OneEyeMaker, @onion-evan, @OrderedSet86, @pali6, @paulzzh, @Pilad, @Pilzinsel64, @PLASMAchicken, @PopovNx, @Pxx500, @querns, @RainVaporeon, @Ranzuu, @RealSilverMoon, @RecursivePineapple, @Ressed, @rieverholic, @Ruling-0, @Rwqzni, @Sanduhr32, @sbancuz, @serenibyss, @shimotsuki113, @shinyashen, @shironakoushi, @Simolater, @sivaDog, @slprime, @StellarLunarr, @suichanwa, @sunshinekitsune, @SuperSoupr, @Tahkeh, @Taskeren, @thehoblit, @thewisking, @TheYoingLad, @tiffit, @toenailsin, @tomasz-brak, @TotallyNotOndre, @UltraProdigy, @Vaneyk1973, @vcwdfca, @vermz99, @Viptunbeqwfwew, @VortexSo4, @vVvDAPPA, @wlhlm, @Worive, @Xela10001, @XSXLL22, @Yoshy2002, @Yucheng-0909, @YueLengM, @yuhan3958, @zaru-noodles, @ZnxTech, @zTotto, @zyf051520, for their code contributions listed above, and to everyone else who helped, including all of our beta testers! <3
+Special thanks to @0hwx, @2ndDerivative, @abdelhadi703, @abel1502, @ABKQPO, @Ableytner, @ah-OOG-ah, @Alexdoru, @Algent, @alppp, @Angry3vilbot, @AnsonYeung, @Antaresque, @ArkanLabsTeam, @Armisael5, @Aspy1, @Auynonymous, @Azusfin, @barsikus007, @BoringDolphin312, @boubou19, @C0bra5, @Caedis, @Caleb-T-Owens, @Cardinalstars, @Charsy89, @Chitak985, @chrombread, @Connor-Colenso, @CPFe1, @cubefury, @czqwq, @Dalphus, @danyadev, @DarkShadow44, @Discreater, @DreamYao520, @dvdmandt, @DylanTaylor1, @Eclipse-Sol, @Eldrinn-Elantey, @Elios5014, @evgengoldwar, @fehling135, @felixfour, @fluffle, @FourIsTheNumber, @freemanovec, @FYWinds, @GDCloudstrike, @Georggi, @github-actions[bot], @Glease, @glektarssza, @glowredman, @gorbit99, @Graymare, @GreatBrandon, @ham-corp, @HaraldKorneliussen, @HeaoYe, @hinyb, @hussain-najeb, @hxync, @Indemnity83, @iocmet, @JackOfNoneTrades, @JL2210, @jude123412, @JustRomanBZK, @K44tz, @KAMKEEL, @kevku, @Kikismine, @Kogepan229, @koolkrafter5, @kuba6000, @KyleAvalani, @Kynake, @label-sync-bot-gtnh[bot], @LazyFlesh, @leagris, @loenaaaa, @lolmat13, @LooseEthics, @lstringslunar, @luoyangyuli2001, @Lyfts, @lynxx131, @Majora320, @MalTeeez, @MarloGr, @Maselkov, @mattiasploesch-cpu, @mcmlevi, @mgomezch, @micvog, @MisterSzled, @mitchej123, @MLGfruitshoot, @Moraquui, @N0t-Brian, @NAMER3334, @nh-labelbot[bot], @Nikolay-Sitnikov, @nimuck, @nullorator, @Nydixia233, @OneEyeMaker, @onion-evan, @OrderedSet86, @pali6, @paulzzh, @Pilad, @Pilzinsel64, @PLASMAchicken, @PopovNx, @Pxx500, @querns, @RainVaporeon, @Ranzuu, @RealSilverMoon, @RecursivePineapple, @Ressed, @rieverholic, @Ruling-0, @Rwqzni, @Sanduhr32, @sbancuz, @serenibyss, @shimotsuki113, @shinyashen, @shironakoushi, @Simolater, @sivaDog, @slprime, @StellarLunarr, @suichanwa, @sunshinekitsune, @SuperSoupr, @Tahkeh, @Taskeren, @thehoblit, @thewisking, @TheYoingLad, @tiffit, @toenailsin, @tomasz-brak, @TotallyNotOndre, @UltraProdigy, @Vaneyk1973, @vcwdfca, @vermz99, @Viptunbeqwfwew, @VortexSo4, @vVvDAPPA, @wlhlm, @Worive, @Xela10001, @XSXLL22, @Yoshy2002, @Yucheng-0909, @YueLengM, @yuhan3958, @zaru-noodles, @ZnxTech, @zTotto, @zyf051520, for their code contributions listed above, and to everyone else who helped, including all of our beta testers! <3
