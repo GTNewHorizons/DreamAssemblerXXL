@@ -181187,6 +181187,116 @@
       "side": "BOTH"
     },
     {
+      "name": "sparkNH",
+      "latest_version": "1.0.5",
+      "private": false,
+      "versions": [
+        {
+          "version_tag": "v0.0.14-pre",
+          "changelog": "## What's Changed\n* Fix ci release action by @MalTeeez in https://github.com/GTNewHorizons/spark/pull/3\n\n## New Contributors\n* @MalTeeez made their first contribution in https://github.com/GTNewHorizons/spark/pull/3\n\n**Full Changelog**: https://github.com/GTNewHorizons/spark/commits/v0.0.14-pre\n",
+          "prerelease": false,
+          "tagged_at": "2025-11-06T05:06:28+00:00",
+          "filename": "spark-1.10.pre-forge-1.7.10.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/sparkNH/releases/assets/313157852",
+          "browser_download_url": "https://github.com/GTNewHorizons/sparkNH/releases/download/v0.0.14-pre/spark-1.10.pre-forge-1.7.10.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "v0.0.15-pre",
+          "changelog": "## What's Changed\n* Adapt release so we also include the dev jars by @MalTeeez in https://github.com/GTNewHorizons/spark/pull/4\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/spark/compare/v0.0.14-pre...v0.0.15-pre\n",
+          "prerelease": false,
+          "tagged_at": "2026-03-07T18:11:27+00:00",
+          "filename": "spark-forge1710-1.10-SNAPSHOT.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/sparkNH/releases/assets/369013126",
+          "browser_download_url": "https://github.com/GTNewHorizons/sparkNH/releases/download/v0.0.15-pre/spark-forge1710-1.10-SNAPSHOT.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "v0.0.16-pre",
+          "changelog": "## What's Changed\n* Fix spark warn by @czqwq in https://github.com/GTNewHorizons/spark/pull/5\n\n## New Contributors\n* @czqwq made their first contribution in https://github.com/GTNewHorizons/spark/pull/5\n\n**Full Changelog**: https://github.com/GTNewHorizons/spark/compare/v0.0.15-pre...v0.0.16-pre\n",
+          "prerelease": false,
+          "tagged_at": "2026-05-29T11:37:28+00:00",
+          "filename": "spark-forge1710-1.10-SNAPSHOT.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/sparkNH/releases/assets/432978992",
+          "browser_download_url": "https://github.com/GTNewHorizons/sparkNH/releases/download/v0.0.16-pre/spark-forge1710-1.10-SNAPSHOT.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "v0.0.16",
+          "changelog": "## What's Changed\n* Fix spark warn by @czqwq in https://github.com/GTNewHorizons/spark/pull/5\n\n## New Contributors\n* @czqwq made their first contribution in https://github.com/GTNewHorizons/spark/pull/5\n\n**Full Changelog**: https://github.com/GTNewHorizons/spark/compare/v0.0.15-pre...v0.0.16\n",
+          "prerelease": false,
+          "tagged_at": "2026-07-01T10:47:28+00:00",
+          "filename": "spark-forge1710-1.10-SNAPSHOT.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/sparkNH/releases/assets/463111511",
+          "browser_download_url": "https://github.com/GTNewHorizons/sparkNH/releases/download/v0.0.16/spark-forge1710-1.10-SNAPSHOT.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.0",
+          "changelog": "## What's Changed\n* Migrate to GTNH buildscript, drop non 1.7.10 platforms, upstream features by @Algent in https://github.com/GTNewHorizons/sparkNH/pull/6\n\n## New Contributors\n* @Algent made their first contribution in https://github.com/GTNewHorizons/sparkNH/pull/6\n\n**Full Changelog**: https://github.com/GTNewHorizons/sparkNH/compare/v0.0.16...1.0.0\n",
+          "prerelease": false,
+          "tagged_at": "2026-11-30T13:18:13+00:00",
+          "filename": "sparkNH-1.0.0.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/sparkNH/releases/assets/812766834",
+          "browser_download_url": "https://github.com/GTNewHorizons/sparkNH/releases/download/1.0.0/sparkNH-1.0.0.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.1",
+          "changelog": "## What's Changed\n* Fix method disambiguation on Java 17+ by @Algent in https://github.com/GTNewHorizons/sparkNH/pull/7\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/sparkNH/compare/1.0.0...1.0.1\n",
+          "prerelease": false,
+          "tagged_at": "2026-11-30T14:33:39+00:00",
+          "filename": "sparkNH-1.0.1.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/sparkNH/releases/assets/813046648",
+          "browser_download_url": "https://github.com/GTNewHorizons/sparkNH/releases/download/1.0.1/sparkNH-1.0.1.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.2",
+          "changelog": "**Full Changelog**: https://github.com/GTNewHorizons/sparkNH/compare/1.0.1...1.0.2\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-02T08:40:51+00:00",
+          "filename": "sparkNH-1.0.2.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/sparkNH/releases/assets/821366728",
+          "browser_download_url": "https://github.com/GTNewHorizons/sparkNH/releases/download/1.0.2/sparkNH-1.0.2.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.3",
+          "changelog": "## What's Changed\n* GTNH Specific features by @Algent in https://github.com/GTNewHorizons/sparkNH/pull/9\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/sparkNH/compare/1.0.2...1.0.3\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-03T22:22:47+00:00",
+          "filename": "sparkNH-1.0.3.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/sparkNH/releases/assets/829333132",
+          "browser_download_url": "https://github.com/GTNewHorizons/sparkNH/releases/download/1.0.3/sparkNH-1.0.3.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.4",
+          "changelog": "## What's Changed\n* Slow ticks: per-tick breakdown and call trees by @Algent in https://github.com/GTNewHorizons/sparkNH/pull/10\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/sparkNH/compare/1.0.3...1.0.4\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-04T22:37:06+00:00",
+          "filename": "sparkNH-1.0.4.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/sparkNH/releases/assets/834261424",
+          "browser_download_url": "https://github.com/GTNewHorizons/sparkNH/releases/download/1.0.4/sparkNH-1.0.4.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.5",
+          "changelog": "## What's Changed\n* Change dir for non-cfg files by @Armisael5 in https://github.com/GTNewHorizons/sparkNH/pull/11\n\n## New Contributors\n* @Armisael5 made their first contribution in https://github.com/GTNewHorizons/sparkNH/pull/11\n\n**Full Changelog**: https://github.com/GTNewHorizons/sparkNH/compare/1.0.4...1.0.5\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-07T21:31:21+00:00",
+          "filename": "sparkNH-1.0.5.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/sparkNH/releases/assets/847459740",
+          "browser_download_url": "https://github.com/GTNewHorizons/sparkNH/releases/download/1.0.5/sparkNH-1.0.5.jar",
+          "extra_assets": []
+        }
+      ],
+      "license": "GNU General Public License v3.0",
+      "repo_url": "https://github.com/GTNewHorizons/sparkNH",
+      "side": "BOTH"
+    },
+    {
       "name": "SpecialAI",
       "latest_version": "1.2.0",
       "private": false,
@@ -193196,7 +193306,6 @@
           "filename": "thaumicenergistics-1.7.11-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicEnergistics/releases/assets/273694883",
           "browser_download_url": "https://github.com/GTNewHorizons/ThaumicEnergistics/releases/download/1.7.11-GTNH/thaumicenergistics-1.7.11-GTNH.jar",
-          "maven_url": "https://nexus.gtnewhorizons.com/repository/releases/com/github/GTNewHorizons/ThaumicEnergistics/1.7.11-GTNH/ThaumicEnergistics-1.7.11-GTNH.jar",
           "extra_assets": []
         },
         {
@@ -193227,7 +193336,6 @@
           "filename": "thaumicenergistics-1.7.14-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicEnergistics/releases/assets/293543744",
           "browser_download_url": "https://github.com/GTNewHorizons/ThaumicEnergistics/releases/download/1.7.14-GTNH/thaumicenergistics-1.7.14-GTNH.jar",
-          "maven_url": "https://nexus.gtnewhorizons.com/repository/releases/com/github/GTNewHorizons/ThaumicEnergistics/1.7.14-GTNH/ThaumicEnergistics-1.7.14-GTNH.jar",
           "extra_assets": []
         },
         {
@@ -193341,6 +193449,16 @@
           "extra_assets": []
         },
         {
+          "version_tag": "1.7.26-GTNH-pre",
+          "changelog": "**Full Changelog**: https://github.com/GTNewHorizons/ThaumicEnergistics/compare/1.7.25-GTNH-pre...1.7.26-GTNH-pre\n",
+          "prerelease": false,
+          "tagged_at": "2026-02-07T17:53:24+00:00",
+          "filename": "thaumicenergistics-1.7.26-GTNH-pre.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicEnergistics/releases/assets/352259423",
+          "browser_download_url": "https://github.com/GTNewHorizons/ThaumicEnergistics/releases/download/1.7.26-GTNH-pre/thaumicenergistics-1.7.26-GTNH-pre.jar",
+          "extra_assets": []
+        },
+        {
           "version_tag": "1.7.27-GTNH",
           "changelog": "## What's Changed\n* Native Essentia by @Kogepan229 in https://github.com/GTNewHorizons/ThaumicEnergistics/pull/98\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/ThaumicEnergistics/compare/1.7.22-GTNH...1.7.27-GTNH\n",
           "prerelease": false,
@@ -193368,6 +193486,16 @@
           "filename": "thaumicenergistics-1.7.29-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicEnergistics/releases/assets/354983480",
           "browser_download_url": "https://github.com/GTNewHorizons/ThaumicEnergistics/releases/download/1.7.29-GTNH/thaumicenergistics-1.7.29-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.7.30-GTNH-pre",
+          "changelog": "## What's Changed\n* Replace Baubles dependency with Baubles-Expanded by @Nikolay-Sitnikov in https://github.com/GTNewHorizons/ThaumicEnergistics/pull/108\n\n## New Contributors\n* @Nikolay-Sitnikov made their first contribution in https://github.com/GTNewHorizons/ThaumicEnergistics/pull/108\n\n**Full Changelog**: https://github.com/GTNewHorizons/ThaumicEnergistics/compare/1.7.28-GTNH...1.7.30-GTNH-pre\n",
+          "prerelease": false,
+          "tagged_at": "2026-02-13T13:56:12+00:00",
+          "filename": "thaumicenergistics-1.7.30-GTNH-pre.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicEnergistics/releases/assets/355371756",
+          "browser_download_url": "https://github.com/GTNewHorizons/ThaumicEnergistics/releases/download/1.7.30-GTNH-pre/thaumicenergistics-1.7.30-GTNH-pre.jar",
           "extra_assets": []
         },
         {

@@ -1,7 +1,7 @@
 {
   "version": "2.9.3",
   "last_version": "2.9.2",
-  "last_updated": "2026-12-13T00:47:16.800862+00:00",
+  "last_updated": "2026-12-13T09:46:42.676450+00:00",
   "config": "2.9.2",
   "github_mods": {
     "AdventureBackpack2": {
@@ -9,7 +9,7 @@
       "side": "BOTH"
     },
     "AE2FluidCraft-Rework": {
-      "version": "1.6.0-gtnh",
+      "version": "1.6.3-gtnh",
       "side": "BOTH"
     },
     "AFSU": {
@@ -489,7 +489,7 @@
       "side": "BOTH"
     },
     "ThaumicEnergistics": {
-      "version": "1.8.0-GTNH",
+      "version": "1.8.2-GTNH",
       "side": "BOTH"
     },
     "ThaumicHorizons": {
@@ -701,7 +701,7 @@
       "side": "BOTH"
     },
     "Angelica": {
-      "version": "2.2.46",
+      "version": "2.2.53",
       "side": "CLIENT"
     },
     "AkashicTome": {
@@ -841,7 +841,7 @@
       "side": "BOTH"
     },
     "ServerUtilities": {
-      "version": "2.5.4",
+      "version": "2.5.12",
       "side": "BOTH"
     },
     "SpiceOfLife": {
@@ -854,6 +854,10 @@
     },
     "TaskNH": {
       "version": "0.14.5",
+      "side": "BOTH"
+    },
+    "sparkNH": {
+      "version": "1.0.5",
       "side": "BOTH"
     }
   },
