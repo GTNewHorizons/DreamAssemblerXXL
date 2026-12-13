@@ -1,11 +1,11 @@
 {
   "version": "2.9.3",
   "last_version": "2.9.2",
-  "last_updated": "2026-12-13T09:46:42.676450+00:00",
+  "last_updated": "2026-12-13T12:13:47.905680+00:00",
   "config": "2.9.2",
   "github_mods": {
     "AdventureBackpack2": {
-      "version": "1.4.29-GTNH",
+      "version": "1.4.30-GTNH",
       "side": "BOTH"
     },
     "AE2FluidCraft-Rework": {
@@ -65,11 +65,11 @@
       "side": "BOTH"
     },
     "BetterQuesting": {
-      "version": "3.8.95-GTNH",
+      "version": "3.8.96-GTNH",
       "side": "BOTH"
     },
     "Binnie": {
-      "version": "2.6.53",
+      "version": "2.6.54",
       "side": "BOTH"
     },
     "BlockLimiter": {
@@ -81,11 +81,11 @@
       "side": "BOTH"
     },
     "BloodMagic": {
-      "version": "1.9.20",
+      "version": "1.9.21",
       "side": "BOTH"
     },
     "Botania": {
-      "version": "1.13.45-GTNH",
+      "version": "1.13.46-GTNH",
       "side": "BOTH"
     },
     "Botanic-horizons": {
@@ -109,7 +109,7 @@
       "side": "BOTH"
     },
     "Chisel": {
-      "version": "2.17.38-GTNH",
+      "version": "2.17.39-GTNH",
       "side": "BOTH"
     },
     "ChiselTones": {
@@ -141,11 +141,11 @@
       "side": "CLIENT"
     },
     "Draconic-Evolution": {
-      "version": "1.5.37-GTNH",
+      "version": "1.5.38-GTNH",
       "side": "BOTH"
     },
     "Electro-Magic-Tools": {
-      "version": "1.7.26",
+      "version": "1.7.27",
       "side": "BOTH"
     },
     "EnderCore": {
@@ -197,7 +197,7 @@
       "side": "BOTH"
     },
     "Galacticraft": {
-      "version": "3.4.40-GTNH",
+      "version": "3.4.41-GTNH",
       "side": "BOTH"
     },
     "Galaxy-Space-GTNH": {
@@ -209,7 +209,7 @@
       "side": "BOTH"
     },
     "GT5-Unofficial": {
-      "version": "5.09.54.278",
+      "version": "5.09.54.279",
       "side": "BOTH"
     },
     "GTNH-TC-Wands": {
@@ -217,11 +217,11 @@
       "side": "BOTH"
     },
     "GTNHLib": {
-      "version": "0.11.59",
+      "version": "0.11.60",
       "side": "BOTH"
     },
     "Hardcore-Ender-Expansion": {
-      "version": "1.12.33-GTNH",
+      "version": "1.12.34-GTNH",
       "side": "BOTH"
     },
     "harvestcraft": {
@@ -229,7 +229,7 @@
       "side": "BOTH"
     },
     "Hodgepodge": {
-      "version": "2.7.228",
+      "version": "2.7.229",
       "side": "BOTH"
     },
     "HoloInventory": {
@@ -313,7 +313,7 @@
       "side": "BOTH"
     },
     "Natura": {
-      "version": "2.8.25",
+      "version": "2.8.26",
       "side": "BOTH"
     },
     "NaturesCompass": {
@@ -333,7 +333,7 @@
       "side": "BOTH"
     },
     "NewHorizonsCoreMod": {
-      "version": "2.9.107",
+      "version": "2.9.108",
       "side": "BOTH"
     },
     "Nodal-Mechanics": {
@@ -345,7 +345,7 @@
       "side": "BOTH"
     },
     "NotEnoughItems": {
-      "version": "2.8.177-GTNH",
+      "version": "2.8.178-GTNH",
       "side": "BOTH"
     },
     "Nuclear-Control": {
@@ -361,11 +361,11 @@
       "side": "BOTH"
     },
     "OpenBlocks": {
-      "version": "1.12.25-GTNH",
+      "version": "1.12.26-GTNH",
       "side": "BOTH"
     },
     "OpenComputers": {
-      "version": "1.12.71-GTNH",
+      "version": "1.12.72-GTNH",
       "side": "BOTH"
     },
     "OpenModsLib": {
@@ -397,11 +397,11 @@
       "side": "BOTH"
     },
     "ProjectRed": {
-      "version": "4.12.52-GTNH",
+      "version": "4.12.53-GTNH",
       "side": "BOTH"
     },
     "Railcraft": {
-      "version": "9.17.38",
+      "version": "9.17.39",
       "side": "BOTH"
     },
     "Realistic-World-Gen": {
@@ -421,11 +421,11 @@
       "side": "BOTH"
     },
     "Schematica": {
-      "version": "1.12.8-GTNH",
+      "version": "1.12.9-GTNH",
       "side": "CLIENT"
     },
     "SGCraft": {
-      "version": "1.4.15-GTNH",
+      "version": "1.4.16-GTNH",
       "side": "BOTH"
     },
     "Share-Where-I-am": {
@@ -485,7 +485,7 @@
       "side": "BOTH"
     },
     "ThaumicBases": {
-      "version": "1.9.23",
+      "version": "1.9.24",
       "side": "BOTH"
     },
     "ThaumicEnergistics": {
@@ -493,7 +493,7 @@
       "side": "BOTH"
     },
     "ThaumicHorizons": {
-      "version": "1.8.29",
+      "version": "1.8.30",
       "side": "BOTH"
     },
     "thaumicinsurgence": {
@@ -509,7 +509,7 @@
       "side": "CLIENT"
     },
     "TinkersConstruct": {
-      "version": "1.14.125-GTNH",
+      "version": "1.14.126-GTNH",
       "side": "BOTH"
     },
     "TinkersMechworks": {
@@ -549,7 +549,7 @@
       "side": "BOTH"
     },
     "WAILAPlugins": {
-      "version": "0.7.2",
+      "version": "0.7.3",
       "side": "BOTH"
     },
     "WanionLib": {
@@ -573,7 +573,7 @@
       "side": "BOTH"
     },
     "WitcheryExtras": {
-      "version": "1.4.20",
+      "version": "1.4.21",
       "side": "BOTH"
     },
     "WitchingGadgets": {
@@ -589,11 +589,11 @@
       "side": "BOTH"
     },
     "BlockRenderer6343": {
-      "version": "1.4.25",
+      "version": "1.4.26",
       "side": "BOTH"
     },
     "ModularUI": {
-      "version": "1.3.4",
+      "version": "1.3.5",
       "side": "BOTH"
     },
     "TX-Loader": {
@@ -629,7 +629,7 @@
       "side": "BOTH"
     },
     "Controlling": {
-      "version": "2.1.10",
+      "version": "2.1.11",
       "side": "CLIENT"
     },
     "BuildCraftOilTweak": {
@@ -641,7 +641,7 @@
       "side": "CLIENT"
     },
     "Gravitation-Suite-Neo": {
-      "version": "1.3.16",
+      "version": "1.3.17",
       "side": "BOTH"
     },
     "MrTJPCore": {
@@ -653,7 +653,7 @@
       "side": "BOTH"
     },
     "Tainted-Magic": {
-      "version": "7.7.8-GTNH",
+      "version": "7.7.9-GTNH",
       "side": "BOTH"
     },
     "lwjgl3ify": {
@@ -673,7 +673,7 @@
       "side": "CLIENT"
     },
     "AlchemyGrate": {
-      "version": "1.3.2-GTNH",
+      "version": "1.3.3-GTNH",
       "side": "BOTH"
     },
     "Nutrition": {
@@ -717,11 +717,11 @@
       "side": "BOTH"
     },
     "InventoryBogoSorter": {
-      "version": "1.3.55-GTNH",
+      "version": "1.3.57-GTNH",
       "side": "BOTH"
     },
     "MatterManipulator": {
-      "version": "0.1.78-GTNH",
+      "version": "0.1.79-GTNH",
       "side": "BOTH"
     },
     "Darkerer": {
@@ -729,7 +729,7 @@
       "side": "BOTH"
     },
     "Et-Futurum-Requiem": {
-      "version": "2.6.67-GTNH",
+      "version": "2.6.68-GTNH",
       "side": "BOTH"
     },
     "IronTankMinecarts": {
@@ -745,7 +745,7 @@
       "side": "BOTH"
     },
     "Battlegear2-for-Backhand": {
-      "version": "1.6.8-backhand",
+      "version": "1.6.9-backhand",
       "side": "BOTH"
     },
     "Backhand": {
@@ -757,7 +757,7 @@
       "side": "BOTH"
     },
     "VendingMachine": {
-      "version": "0.4.106",
+      "version": "0.4.107",
       "side": "BOTH"
     },
     "Freecam": {
@@ -773,7 +773,7 @@
       "side": "BOTH"
     },
     "CropsNH": {
-      "version": "2.0.142",
+      "version": "2.0.143",
       "side": "BOTH"
     },
     "Fether": {
@@ -805,11 +805,11 @@
       "side": "CLIENT"
     },
     "ChromaticTooltipsCompat": {
-      "version": "1.0.44-GTNH",
+      "version": "1.0.46-GTNH",
       "side": "CLIENT"
     },
     "ThaumicMachina": {
-      "version": "0.2.6-GTNH",
+      "version": "0.2.7-GTNH",
       "side": "BOTH"
     },
     "JarJar": {
@@ -833,7 +833,7 @@
       "side": "BOTH"
     },
     "ModularUI2": {
-      "version": "2.3.98-1.7.10",
+      "version": "2.3.99-1.7.10",
       "side": "BOTH"
     },
     "Navigator": {
@@ -853,7 +853,7 @@
       "side": "BOTH"
     },
     "TaskNH": {
-      "version": "0.14.5",
+      "version": "0.14.6",
       "side": "BOTH"
     },
     "sparkNH": {
