@@ -1,6 +1,6 @@
 # GT New Horizons Mod Pack
 
-Version 2.9.3 is out 2026-12-13
+Version 2.9.3 is out 2026-12-14
 
 ## What is GT New Horizons?
 
