@@ -44644,7 +44644,7 @@
         },
         {
           "version_tag": "1.13.46-GTNH",
-          "changelog": "## What's Changed\n* Use mixins for maximum compatibility (#169) by @boubou19 in https://github.com/GTNewHorizons/Botania/pull/176\n* Allow Entropinnyum to use iTNT (#167) by @boubou19 in https://github.com/GTNewHorizons/Botania/pull/177\n* Botanical Brewery NEI Handler Catalysts (#171) by @boubou19 in https://github.com/GTNewHorizons/Botania/pull/178\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Botania/compare/1.13.45-GTNH...1.13.46-GTNH\n",
+          "changelog": "## What's Changed\r\n* Use mixins for maximum compatibility (#169) by @boubou19 in https://github.com/GTNewHorizons/Botania/pull/176\r\n* Botanical Brewery NEI Handler Catalysts (#171) by @boubou19 in https://github.com/GTNewHorizons/Botania/pull/178\r\n\r\n\r\n**Full Changelog**: https://github.com/GTNewHorizons/Botania/compare/1.13.45-GTNH...1.13.46-GTNH\r\n",
           "prerelease": false,
           "tagged_at": "2026-12-14T08:46:11+00:00",
           "filename": "Botania-1.13.46-GTNH.jar",

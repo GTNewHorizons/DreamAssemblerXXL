@@ -115,7 +115,6 @@ Mod is client-side only.
 
 ## What's Changed:
 >* Use mixins for maximum compatibility (#169) by @boubou19 in https://github.com/GTNewHorizons/Botania/pull/176 (1.13.46-GTNH)
->* Allow Entropinnyum to use iTNT (#167) by @boubou19 in https://github.com/GTNewHorizons/Botania/pull/177 (1.13.46-GTNH)
 >* Botanical Brewery NEI Handler Catalysts (#171) by @boubou19 in https://github.com/GTNewHorizons/Botania/pull/178 (1.13.46-GTNH)
 >* Cap the Worldshaper's Sextant radius (#172) by @boubou19 in https://github.com/GTNewHorizons/Botania/pull/175 (1.13.45-GTNH)
 >* lazily create the tab complete cache (#170) by @boubou19 in https://github.com/GTNewHorizons/Botania/pull/174 (1.13.45-GTNH)
