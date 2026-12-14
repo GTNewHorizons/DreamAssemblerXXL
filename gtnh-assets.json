@@ -1,7 +1,7 @@
 {
   "config": {
     "name": "GT-New-Horizons-Modpack",
-    "latest_version": "2.10.0-nightly-2026-12-13",
+    "latest_version": "2.10.0-nightly-2026-12-14",
     "needs_attention": false,
     "versions": [
       {
@@ -8673,6 +8673,16 @@
         "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/875243290",
         "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-13/2.10.0-nightly-2026-12-13.zip",
         "extra_assets": []
+      },
+      {
+        "version_tag": "2.10.0-nightly-2026-12-14",
+        "changelog": "",
+        "prerelease": false,
+        "tagged_at": "2026-12-14T18:01:55+00:00",
+        "filename": "2.10.0-nightly-2026-12-14.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/881002890",
+        "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-14/2.10.0-nightly-2026-12-14.zip",
+        "extra_assets": []
       }
     ],
     "type": "config",
@@ -8687,20 +8697,20 @@
         "version_tag": "de_DE-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-13T15:45:50+00:00",
-        "filename": "GTNH-de_DE-Translation-Daily-2026-12-13+550.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/875229864",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/de_DE-latest/GTNH-de_DE-Translation-Daily-2026-12-13%2B550.zip",
+        "tagged_at": "2026-12-14T16:49:16+00:00",
+        "filename": "GTNH-de_DE-Translation-Daily-2026-12-14+551.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/880687351",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/de_DE-latest/GTNH-de_DE-Translation-Daily-2026-12-14%2B551.zip",
         "extra_assets": []
       },
       {
         "version_tag": "es_ES-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-13T15:26:19+00:00",
-        "filename": "GTNH-es_ES-Translation-Daily-2026-12-13+550.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/875157651",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/es_ES-latest/GTNH-es_ES-Translation-Daily-2026-12-13%2B550.zip",
+        "tagged_at": "2026-12-14T16:28:02+00:00",
+        "filename": "GTNH-es_ES-Translation-Daily-2026-12-14+551.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/880593734",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/es_ES-latest/GTNH-es_ES-Translation-Daily-2026-12-14%2B551.zip",
         "extra_assets": []
       },
       {
@@ -8717,10 +8727,10 @@
         "version_tag": "ja_JP-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-13T14:49:59+00:00",
-        "filename": "GTNH-ja_JP-Translation-Daily-2026-12-13+550.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/875026022",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ja_JP-latest/GTNH-ja_JP-Translation-Daily-2026-12-13%2B550.zip",
+        "tagged_at": "2026-12-14T16:00:23+00:00",
+        "filename": "GTNH-ja_JP-Translation-Daily-2026-12-14+551.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/880479349",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ja_JP-latest/GTNH-ja_JP-Translation-Daily-2026-12-14%2B551.zip",
         "extra_assets": []
       },
       {
@@ -8737,40 +8747,40 @@
         "version_tag": "pl_PL-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-13T15:56:31+00:00",
-        "filename": "GTNH-pl_PL-Translation-Daily-2026-12-13+550.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/875271610",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pl_PL-latest/GTNH-pl_PL-Translation-Daily-2026-12-13%2B550.zip",
+        "tagged_at": "2026-12-14T17:00:54+00:00",
+        "filename": "GTNH-pl_PL-Translation-Daily-2026-12-14+551.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/880740057",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pl_PL-latest/GTNH-pl_PL-Translation-Daily-2026-12-14%2B551.zip",
         "extra_assets": []
       },
       {
         "version_tag": "pt_BR-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-13T15:11:08+00:00",
-        "filename": "GTNH-pt_BR-Translation-Daily-2026-12-13+550.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/875102250",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pt_BR-latest/GTNH-pt_BR-Translation-Daily-2026-12-13%2B550.zip",
+        "tagged_at": "2026-12-14T16:12:46+00:00",
+        "filename": "GTNH-pt_BR-Translation-Daily-2026-12-14+551.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/880529939",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pt_BR-latest/GTNH-pt_BR-Translation-Daily-2026-12-14%2B551.zip",
         "extra_assets": []
       },
       {
         "version_tag": "ru_RU-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-13T16:04:09+00:00",
-        "filename": "GTNH-ru_RU-Translation-Daily-2026-12-13+550.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/875301632",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ru_RU-latest/GTNH-ru_RU-Translation-Daily-2026-12-13%2B550.zip",
+        "tagged_at": "2026-12-14T17:08:03+00:00",
+        "filename": "GTNH-ru_RU-Translation-Daily-2026-12-14+551.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/880773188",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ru_RU-latest/GTNH-ru_RU-Translation-Daily-2026-12-14%2B551.zip",
         "extra_assets": []
       },
       {
         "version_tag": "tr_TR-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-13T15:37:14+00:00",
-        "filename": "GTNH-tr_TR-Translation-Daily-2026-12-13+550.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/875197718",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/tr_TR-latest/GTNH-tr_TR-Translation-Daily-2026-12-13%2B550.zip",
+        "tagged_at": "2026-12-14T16:38:36+00:00",
+        "filename": "GTNH-tr_TR-Translation-Daily-2026-12-14+551.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/880638593",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/tr_TR-latest/GTNH-tr_TR-Translation-Daily-2026-12-14%2B551.zip",
         "extra_assets": []
       },
       {
@@ -16902,7 +16912,7 @@
     },
     {
       "name": "Angelica",
-      "latest_version": "2.2.53",
+      "latest_version": "2.2.54",
       "private": false,
       "versions": [
         {
@@ -19663,6 +19673,16 @@
           "filename": "angelica-2.2.53.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Angelica/releases/assets/866796236",
           "browser_download_url": "https://github.com/GTNewHorizons/Angelica/releases/download/2.2.53/angelica-2.2.53.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.2.54",
+          "changelog": "## What's Changed\n* Expose SDLGPURenderer for external APIs by @sbancuz in https://github.com/GTNewHorizons/Angelica/pull/2410\n* Skip hidden blocks and entities in the shadow pass by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2412\n* Backport Iris and IrisAdditions shader features by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2413\n\n## New Contributors\n* @sbancuz made their first contribution in https://github.com/GTNewHorizons/Angelica/pull/2410\n\n**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.53...2.2.54\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-13T19:01:31+00:00",
+          "filename": "angelica-2.2.54.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Angelica/releases/assets/875957097",
+          "browser_download_url": "https://github.com/GTNewHorizons/Angelica/releases/download/2.2.54/angelica-2.2.54.jar",
           "extra_assets": []
         }
       ],
@@ -43429,7 +43449,7 @@
     },
     {
       "name": "Botania",
-      "latest_version": "1.14.4-GTNH",
+      "latest_version": "1.14.5-GTNH",
       "private": false,
       "versions": [
         {
@@ -44700,6 +44720,16 @@
           "filename": "Botania-1.14.4-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Botania/releases/assets/838489936",
           "browser_download_url": "https://github.com/GTNewHorizons/Botania/releases/download/1.14.4-GTNH/Botania-1.14.4-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.14.5-GTNH",
+          "changelog": "## What's Changed\n* Revert \"Allow Entropinnyum to use iTNT\" by @combusterf in https://github.com/GTNewHorizons/Botania/pull/179\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Botania/compare/1.14.4-GTNH...1.14.5-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-14T18:05:32+00:00",
+          "filename": "Botania-1.14.5-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Botania/releases/assets/881018297",
+          "browser_download_url": "https://github.com/GTNewHorizons/Botania/releases/download/1.14.5-GTNH/Botania-1.14.5-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -49643,7 +49673,7 @@
     },
     {
       "name": "Controlling",
-      "latest_version": "2.2.2",
+      "latest_version": "2.2.3",
       "private": false,
       "versions": [
         {
@@ -49845,6 +49875,16 @@
           "filename": "controlling-2.2.2.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Controlling/releases/assets/800768967",
           "browser_download_url": "https://github.com/GTNewHorizons/Controlling/releases/download/2.2.2/controlling-2.2.2.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.2.3",
+          "changelog": "## What's Changed\n* Update Label Test Workflows by @nh-labelbot[bot] in https://github.com/GTNewHorizons/Controlling/pull/45\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Controlling/compare/2.2.2...2.2.3\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-14T18:02:30+00:00",
+          "filename": "controlling-2.2.3.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Controlling/releases/assets/881005789",
+          "browser_download_url": "https://github.com/GTNewHorizons/Controlling/releases/download/2.2.3/controlling-2.2.3.jar",
           "extra_assets": []
         }
       ],
@@ -73371,7 +73411,7 @@
     },
     {
       "name": "GT5-Unofficial",
-      "latest_version": "5.09.55.77",
+      "latest_version": "5.09.55.78",
       "private": false,
       "versions": [
         {
@@ -101993,6 +102033,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/875187603",
           "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.77/gregtech-5.09.55.77.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.78",
+          "changelog": "## What's Changed\n* Fix XL Plasma Turbine efficiency formula and XL steam constants by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8630\n* Fix cutting recipes int overflow by @fehling135 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9065\n* Make GT++ BlockBaseModular not have tile entities by @DarkShadow44 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8648\n* Show assembly line recipe outputs in data access hatches by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8984\n* add GitHub merge queue support to CI workflows by @Pxx500 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9143\n* Remove GT Arrow textures by @Nikolay-Sitnikov in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9147\n* Finish removing Industrial Credits by @Nikolay-Sitnikov in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9146\n* Fixes item extraction on Simple Stirling Water Pump by @grimly in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8892\n* Show vanilla glass in Steam Purifier and Steam Fuser NEI preview by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8711\n* Remove `RemovedMetaRegistry` by @Nikolay-Sitnikov in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9148\n* Make computer rack not tick by @Armisael5 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9044\n* Restore optimal flow in XL turbine scanner readouts by @DreamYao520 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9144\n* Fluid formatting part 999 by @Connor-Colenso in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9063\n* Allow other mods to get color of sheetmetal blocks and frames by @DarkShadow44 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9150\n* Allow Mega Industrial Apiary to input full bee stacks per slot by @suichanwa in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8993\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.77...5.09.55.78\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-14T18:04:13+00:00",
+          "filename": "gregtech-5.09.55.78.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/881012896",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.78/gregtech-5.09.55.78.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -113175,7 +113225,7 @@
     },
     {
       "name": "GuideNH",
-      "latest_version": "1.4.15",
+      "latest_version": "1.4.16",
       "private": false,
       "versions": [
         {
@@ -113927,6 +113977,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/GuideNH/releases/assets/861786591",
           "browser_download_url": "https://github.com/GTNewHorizons/GuideNH/releases/download/1.4.15/guidenh-1.4.15.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "1.4.16",
+          "changelog": "## What's Changed\n* Move ElkLayoutStrategy processing to a separate thread by @ABKQPO in https://github.com/GTNewHorizons/GuideNH/pull/172\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GuideNH/compare/1.4.15...1.4.16\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-14T18:04:01+00:00",
+          "filename": "guidenh-1.4.16.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GuideNH/releases/assets/881011916",
+          "browser_download_url": "https://github.com/GTNewHorizons/GuideNH/releases/download/1.4.16/guidenh-1.4.16.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -113935,7 +113995,7 @@
     },
     {
       "name": "Hardcore-Ender-Expansion",
-      "latest_version": "1.14.5-GTNH",
+      "latest_version": "1.14.6-GTNH",
       "private": false,
       "versions": [
         {
@@ -114496,6 +114556,16 @@
           "filename": "HardcoreEnderExpansion-1.14.5-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Hardcore-Ender-Expansion/releases/assets/870437814",
           "browser_download_url": "https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/releases/download/1.14.5-GTNH/HardcoreEnderExpansion-1.14.5-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.14.6-GTNH",
+          "changelog": "## What's Changed\n* Dashboard HUD support by @Ranzuu in https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/pull/52\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/compare/1.14.5-GTNH...1.14.6-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-14T18:03:05+00:00",
+          "filename": "HardcoreEnderExpansion-1.14.6-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Hardcore-Ender-Expansion/releases/assets/881008153",
+          "browser_download_url": "https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/releases/download/1.14.6-GTNH/HardcoreEnderExpansion-1.14.6-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -147322,7 +147392,7 @@
     },
     {
       "name": "Nei-Recipe-Panels",
-      "latest_version": "1.0.2",
+      "latest_version": "1.0.3",
       "private": false,
       "versions": [
         {
@@ -147363,6 +147433,16 @@
           "filename": "nei-recipe-panels-1.0.2.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Nei-Recipe-Panels/releases/assets/769973571",
           "browser_download_url": "https://github.com/GTNewHorizons/Nei-Recipe-Panels/releases/download/1.0.2/nei-recipe-panels-1.0.2.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.3",
+          "changelog": "## What's Changed\n* Fix imprint button position by @Ranzuu in https://github.com/GTNewHorizons/Nei-Recipe-Panels/pull/6\n\n## New Contributors\n* @Ranzuu made their first contribution in https://github.com/GTNewHorizons/Nei-Recipe-Panels/pull/6\n\n**Full Changelog**: https://github.com/GTNewHorizons/Nei-Recipe-Panels/compare/1.0.2...1.0.3\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-13T19:11:11+00:00",
+          "filename": "nei-recipe-panels-1.0.3.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Nei-Recipe-Panels/releases/assets/875991218",
+          "browser_download_url": "https://github.com/GTNewHorizons/Nei-Recipe-Panels/releases/download/1.0.3/nei-recipe-panels-1.0.3.jar",
           "extra_assets": []
         }
       ],
@@ -147736,7 +147816,7 @@
     },
     {
       "name": "NewHorizonsCoreMod",
-      "latest_version": "2.10.25",
+      "latest_version": "2.10.26",
       "private": false,
       "versions": [
         {
@@ -160637,6 +160717,16 @@
           "filename": "GTNewHorizonsCoreMod-2.10.25.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/NewHorizonsCoreMod/releases/assets/875090019",
           "browser_download_url": "https://github.com/GTNewHorizons/NewHorizonsCoreMod/releases/download/2.10.25/GTNewHorizonsCoreMod-2.10.25.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.10.26",
+          "changelog": "## What's Changed\n* Update Label Test Workflows by @nh-labelbot[bot] in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2092\n* Finish removing Industrial Credits by @Nikolay-Sitnikov in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2091\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/NewHorizonsCoreMod/compare/2.10.25...2.10.26\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-14T18:03:05+00:00",
+          "filename": "GTNewHorizonsCoreMod-2.10.26.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/NewHorizonsCoreMod/releases/assets/881008182",
+          "browser_download_url": "https://github.com/GTNewHorizons/NewHorizonsCoreMod/releases/download/2.10.26/GTNewHorizonsCoreMod-2.10.26.jar",
           "extra_assets": []
         }
       ],
@@ -195643,7 +195733,7 @@
     },
     {
       "name": "ThaumicTinkerer",
-      "latest_version": "2.13.7",
+      "latest_version": "2.13.8",
       "private": false,
       "versions": [
         {
@@ -196704,6 +196794,16 @@
           "filename": "ThaumicTinkerer-2.13.7.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicTinkerer/releases/assets/865607664",
           "browser_download_url": "https://github.com/GTNewHorizons/ThaumicTinkerer/releases/download/2.13.7/ThaumicTinkerer-2.13.7.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.13.8",
+          "changelog": "## What's Changed\n* Fix Infused Farmland height and side rendering by @shimotsuki113 in https://github.com/GTNewHorizons/ThaumicTinkerer/pull/123\n\n## New Contributors\n* @shimotsuki113 made their first contribution in https://github.com/GTNewHorizons/ThaumicTinkerer/pull/123\n\n**Full Changelog**: https://github.com/GTNewHorizons/ThaumicTinkerer/compare/2.13.7...2.13.8\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-14T18:03:00+00:00",
+          "filename": "ThaumicTinkerer-2.13.8.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ThaumicTinkerer/releases/assets/881007817",
+          "browser_download_url": "https://github.com/GTNewHorizons/ThaumicTinkerer/releases/download/2.13.8/ThaumicTinkerer-2.13.8.jar",
           "extra_assets": []
         }
       ],
@@ -208900,7 +209000,7 @@
     },
     {
       "name": "WitchingGadgets",
-      "latest_version": "1.9.6-GTNH",
+      "latest_version": "1.9.7-GTNH",
       "private": false,
       "versions": [
         {
@@ -210412,6 +210512,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/WitchingGadgets/releases/assets/861779968",
           "browser_download_url": "https://github.com/GTNewHorizons/WitchingGadgets/releases/download/1.9.6-GTNH/WitchingGadgets-1.9.6-GTNH.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "1.9.7-GTNH",
+          "changelog": "## What's Changed\n* Fix crash when a Voidlinked Bag voids an item with no aspects by @PLASMAchicken in https://github.com/GTNewHorizons/WitchingGadgets/pull/160\n* Track Primordial Armor Aer flight per player instead of on Item singleton by @suichanwa in https://github.com/GTNewHorizons/WitchingGadgets/pull/161\n\n## New Contributors\n* @suichanwa made their first contribution in https://github.com/GTNewHorizons/WitchingGadgets/pull/161\n\n**Full Changelog**: https://github.com/GTNewHorizons/WitchingGadgets/compare/1.9.6-GTNH...1.9.7-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-14T18:02:32+00:00",
+          "filename": "WitchingGadgets-1.9.7-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/WitchingGadgets/releases/assets/881005957",
+          "browser_download_url": "https://github.com/GTNewHorizons/WitchingGadgets/releases/download/1.9.7-GTNH/WitchingGadgets-1.9.7-GTNH.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -210550,6 +210660,6 @@
   ],
   "latest_experimental": 141,
   "latest_successful_experimental": 141,
-  "latest_daily": 888,
-  "latest_successful_daily": 888
+  "latest_daily": 891,
+  "latest_successful_daily": 891
 }
