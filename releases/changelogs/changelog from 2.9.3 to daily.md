@@ -183,10 +183,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Healing axe offhand fix by @Connor-Colenso in https://github.com/GTNewHorizons/Backhand/pull/204 (1.9.0)
 
-# Updated - Battlegear2-for-Backhand - 1.6.9-backhand --> 1.7.2-backhand
-**Full Changelog**: https://github.com/GTNewHorizons/Battlegear2-for-Backhand/compare/1.6.9-backhand...1.7.2-backhand
+# Updated - Battlegear2-for-Backhand - 1.6.9-backhand --> 1.7.3-backhand
+**Full Changelog**: https://github.com/GTNewHorizons/Battlegear2-for-Backhand/compare/1.6.9-backhand...1.7.3-backhand
 
 ## What's Changed:
+>* fix(api): default IArrowDisplay.isDisabled by @leagris in https://github.com/GTNewHorizons/Battlegear2-for-Backhand/pull/21 (1.7.3-backhand)
 >* Dashboard HUD support by @Ranzuu in https://github.com/GTNewHorizons/Battlegear2-for-Backhand/pull/17 (1.7.2-backhand)
 >* Fix arrow variants disappearing when unloaded by @nimuck in https://github.com/GTNewHorizons/Battlegear2-for-Backhand/pull/18 (1.7.1-backhand)
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Battlegear2-for-Backhand/pull/16 (1.7.0-backhand)
@@ -234,10 +235,11 @@ Mod is client-side only.
 ## What's Changed:
 >* fix occasional missingno background by @danyadev in https://github.com/GTNewHorizons/BetterLoadingScreen/pull/47 (1.8.0-GTNH)
 
-# Updated - BetterQuesting - 3.8.96-GTNH --> 3.9.9-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/BetterQuesting/compare/3.8.96-GTNH...3.9.9-GTNH
+# Updated - BetterQuesting - 3.8.96-GTNH --> 3.10.0-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/BetterQuesting/compare/3.8.96-GTNH...3.10.0-GTNH
 
 ## What's Changed:
+>* Expose quest progress in CraftPresence by @Eldrinn-Elantey in https://github.com/GTNewHorizons/BetterQuesting/pull/291 (3.10.0-GTNH)
 >* log message when reloading quest database by @Alexdoru in https://github.com/GTNewHorizons/BetterQuesting/pull/292 (3.9.9-GTNH)
 >* Sync quest completion from quest rewards by @kuba6000 in https://github.com/GTNewHorizons/BetterQuesting/pull/284 (3.9.8-GTNH)
 >* Reduced onLivingDeath priority to LOWEST by @Viptunbeqwfwew in https://github.com/GTNewHorizons/BetterQuesting/pull/276 (3.9.7-GTNH)
@@ -392,10 +394,11 @@ Mod is client-side only.
 >* Bound compressed packet decoding by @Worive in https://github.com/GTNewHorizons/CodeChickenCore/pull/58 (1.5.1)
 >* Deprecate index-based field selection by @Nikolay-Sitnikov in https://github.com/GTNewHorizons/CodeChickenCore/pull/52 (1.5.0)
 
-# Updated - Computronics - 1.9.13-GTNH --> 1.10.0-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/Computronics/compare/1.9.13-GTNH...1.10.0-GTNH
+# Updated - Computronics - 1.9.13-GTNH --> 1.10.1-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/Computronics/compare/1.9.13-GTNH...1.10.1-GTNH
 
 ## What's Changed:
+>* Read GT machine info as chat components by @Connor-Colenso in https://github.com/GTNewHorizons/Computronics/pull/49 (1.10.1-GTNH)
 >* Add direct scheduler for GT machines by @Armisael5 in https://github.com/GTNewHorizons/Computronics/pull/48 (1.10.0-GTNH)
 
 # Updated - Controlling - 2.1.11 --> 2.2.3
@@ -435,10 +438,11 @@ Mod is client-side only.
 ## What's Changed:
 >* update buildscript and bump zenscript to 1.0.2 by @boubou19 in https://github.com/GTNewHorizons/CraftTweaker/pull/30 (3.5.0)
 
-# Updated - CropsNH - 2.0.143 --> 2.1.2
-**Full Changelog**: https://github.com/GTNewHorizons/CropsNH/compare/2.0.143...2.1.2
+# Updated - CropsNH - 2.0.143 --> 2.1.3
+**Full Changelog**: https://github.com/GTNewHorizons/CropsNH/compare/2.0.143...2.1.3
 
 ## What's Changed:
+>* Build the Industrial Farm scanner lines as chat components by @Connor-Colenso in https://github.com/GTNewHorizons/CropsNH/pull/315 (2.1.3)
 >* Move crop machine names and tooltips out of GregTech.lang by @Eldrinn-Elantey in https://github.com/GTNewHorizons/CropsNH/pull/312 (2.1.2)
 >* Add Basic prefix to the lowest tier Crop Gene Extractor and Crop Synthesizer by @shironakoushi in https://github.com/GTNewHorizons/CropsNH/pull/304 (2.1.1)
 >* Fix out-of-pack BetterBuildersWand compat loading by @C0bra5 in https://github.com/GTNewHorizons/CropsNH/pull/297 (2.1.0)
@@ -456,11 +460,12 @@ Mod is client-side only.
 ## What's Changed:
 >* Make mod client side-only and allow disabling entirely by @JL2210 in https://github.com/GTNewHorizons/Darkerer/pull/2 (1.2.0)
 
-# New Mod - Dashboard:1.0.31
+# New Mod - Dashboard:1.0.32
 Mod is client-side only.
-**Full Changelog**: https://github.com/GTNewHorizons/Dashboard/compare/1.0.15...1.0.31
+**Full Changelog**: https://github.com/GTNewHorizons/Dashboard/compare/1.0.15...1.0.32
 
 ## What's Changed:
+>* Info Text phase 2: real tags by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/41 (1.0.32)
 >* Element snapping and armor display by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/39 (1.0.31)
 >* API: attach and lock elements by default by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/40 (1.0.31)
 >* Add Scoreboard section and collapsible Customize screen sections by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/34 (1.0.30)
@@ -678,10 +683,17 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23 (1.1.0)
 >* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24 (1.1.0)
 
-# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.78
-**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.78
+# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.81
+**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.81
 
 ## What's Changed:
+>* Make scanner info lines chat components by @Connor-Colenso in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9145 (5.09.55.81)
+>* Tesseract cleanup by @MLGfruitshoot in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9096 (5.09.55.80)
+>* Trigger structure updates for Iron and metal storage blocks in multiblocks by @suichanwa in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9062 (5.09.55.80)
+>* Persist Tesla Transceiver hysteresis and coil settings in NBT by @suichanwa in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9060 (5.09.55.80)
+>* Tesseract cleanup by @MLGfruitshoot in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9096 (5.09.55.79)
+>* Trigger structure updates for Iron and metal storage blocks in multiblocks by @suichanwa in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9062 (5.09.55.79)
+>* Persist Tesla Transceiver hysteresis and coil settings in NBT by @suichanwa in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9060 (5.09.55.79)
 >* Fix XL Plasma Turbine efficiency formula and XL steam constants by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8630 (5.09.55.78)
 >* Fix cutting recipes int overflow by @fehling135 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9065 (5.09.55.78)
 >* Make GT++ BlockBaseModular not have tile entities by @DarkShadow44 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8648 (5.09.55.78)
@@ -1211,10 +1223,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# New Mod - LiquidLogged:0.2.7
-**Full Changelog**: https://github.com/GTNewHorizons/LiquidLogged/compare/0.1.1...0.2.7
+# New Mod - LiquidLogged:0.3.0
+**Full Changelog**: https://github.com/GTNewHorizons/LiquidLogged/compare/0.1.1...0.3.0
 
 ## What's Changed:
+>* Keep water levels when placing blocks by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/8 (0.3.0)
 >* Fix water bypassing evaporation when filling blocks in the Nether by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/9 (0.2.7)
 >* Let water flow through supported blocks by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/6 (0.2.6)
 >* Fix water bucket filling the next cell with CoFH Core installed by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/5 (0.2.5)
@@ -1284,10 +1297,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# Updated - MagicBees - 2.10.15-GTNH --> 2.11.2-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/MagicBees/compare/2.10.15-GTNH...2.11.2-GTNH
+# Updated - MagicBees - 2.10.15-GTNH --> 2.11.3-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/MagicBees/compare/2.10.15-GTNH...2.11.3-GTNH
 
 ## What's Changed:
+>* Use the new GT scanner API for the Apimancer's Drainer by @Connor-Colenso in https://github.com/GTNewHorizons/MagicBees/pull/74 (2.11.3-GTNH)
 >* Fix empowering bee not seeing nodes correctly by @Armisael5 in https://github.com/GTNewHorizons/MagicBees/pull/71 (2.11.2-GTNH)
 >* Protect some calls that lead to loadChunk with blockExists by @Georggi in https://github.com/GTNewHorizons/MagicBees/pull/53 (2.11.1-GTNH)
 >* Fix apiary crash by @Armisael5 in https://github.com/GTNewHorizons/MagicBees/pull/70 (2.11.0-GTNH)
@@ -1304,10 +1318,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Add ability to override metadata for MultiItemBlock localization string by @tiffit in https://github.com/GTNewHorizons/Mantle/pull/13 (0.6.0)
 
-# Updated - MatterManipulator - 0.1.79-GTNH --> 0.2.11-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/MatterManipulator/compare/0.1.79-GTNH...0.2.11-GTNH
+# Updated - MatterManipulator - 0.1.79-GTNH --> 0.2.12-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/MatterManipulator/compare/0.1.79-GTNH...0.2.12-GTNH
 
 ## What's Changed:
+>* Build the uplink scanner line as a chat component by @Connor-Colenso in https://github.com/GTNewHorizons/MatterManipulator/pull/158 (0.2.12-GTNH)
 >* Fix AE2 dep by @Azusfin in https://github.com/GTNewHorizons/MatterManipulator/pull/149 (0.2.11-GTNH)
 >* Bump OC dep by @Azusfin in https://github.com/GTNewHorizons/MatterManipulator/pull/150 (0.2.11-GTNH)
 >* Actually deprecate old method and make scheduler as default by @Azusfin in https://github.com/GTNewHorizons/MatterManipulator/pull/135 (0.2.10-GTNH)
@@ -1481,10 +1496,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* Revert BM Dep by @UltraProdigy in https://github.com/GTNewHorizons/Nodal-Mechanics/pull/14 (1.4.0-GTNH)
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Nodal-Mechanics/pull/15 (1.4.0-GTNH)
 
-# Updated - NotEnoughItems - 2.8.178-GTNH --> 2.9.31-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.178-GTNH...2.9.31-GTNH
+# Updated - NotEnoughItems - 2.8.178-GTNH --> 2.9.32-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.178-GTNH...2.9.32-GTNH
 
 ## What's Changed:
+>* Make GTNHLib optional for theme colors by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1224 (2.9.32-GTNH)
 >* Fix ghost potions taken from potion favorites slots by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1222 (2.9.31-GTNH)
 >* Fix ConcurrentModificationException in subset search filter by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1223 (2.9.31-GTNH)
 >* Support recipe ids for recipes without ingredients by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1195 (2.9.30-GTNH)
@@ -1574,10 +1590,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix: keep Builder Guide and Cannon animations client-side by @Worive in https://github.com/GTNewHorizons/OpenBlocks/pull/70 (1.13.1-GTNH)
 >* Ignore grave interactions from a dead player by @Eldrinn-Elantey in https://github.com/GTNewHorizons/OpenBlocks/pull/66 (1.13.0-GTNH)
 
-# Updated - OpenComputers - 1.12.72-GTNH --> 1.13.4-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/OpenComputers/compare/1.12.72-GTNH...1.13.4-GTNH
+# Updated - OpenComputers - 1.12.72-GTNH --> 1.13.5-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/OpenComputers/compare/1.12.72-GTNH...1.13.5-GTNH
 
 ## What's Changed:
+>* Read GT machine info as chat components in the geolyzer by @Connor-Colenso in https://github.com/GTNewHorizons/OpenComputers/pull/251 (1.13.5-GTNH)
 >* Use AE2NH dep by @Azusfin in https://github.com/GTNewHorizons/OpenComputers/pull/248 (1.13.4-GTNH)
 >* Fix AE2 crafting requests from computers being cancelled on reload by @Maselkov in https://github.com/GTNewHorizons/OpenComputers/pull/239 (1.13.3-GTNH)
 >* Add ignoreMissing and lite options to Craftable.request by @Maselkov in https://github.com/GTNewHorizons/OpenComputers/pull/246 (1.13.3-GTNH)
@@ -1955,10 +1972,11 @@ Mod is client-side only.
 >* Fix fluid lang keys so molten metal names show up by @sivaDog in https://github.com/GTNewHorizons/Tinkers-Defense/pull/9 (1.4.1)
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Tinkers-Defense/pull/8 (1.4.0)
 
-# Updated - TinkersConstruct - 1.14.126-GTNH --> 1.15.8-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/TinkersConstruct/compare/1.14.126-GTNH...1.15.8-GTNH
+# Updated - TinkersConstruct - 1.14.126-GTNH --> 1.15.9-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/TinkersConstruct/compare/1.14.126-GTNH...1.15.9-GTNH
 
 ## What's Changed:
+>* put explicit checks on dim0 before whitelist for slime island generation by @LazyFlesh in https://github.com/GTNewHorizons/TinkersConstruct/pull/375 (1.15.9-GTNH)
 >* Fix projectiles forgetting their owner upon owner reloading by @nimuck in https://github.com/GTNewHorizons/TinkersConstruct/pull/362 (1.15.8-GTNH)
 >* [Opt] Skip on-hit dmg calc of projectiles for dying entites by @nimuck in https://github.com/GTNewHorizons/TinkersConstruct/pull/359 (1.15.7-GTNH)
 >* fix stack size of ghast drops by @Alexdoru in https://github.com/GTNewHorizons/TinkersConstruct/pull/367 (1.15.6-GTNH)
@@ -2176,10 +2194,13 @@ Mod is client-side only.
 ## What's Changed:
 >* prevent batch combine and derive from sending more packets than stockpile allows by @Glease in https://github.com/GTNewHorizons/thaumcraft-research-tweaks/pull/23 (1.5.0)
 
-# Updated - twilightforest - 2.7.47 --> 2.8.3
-**Full Changelog**: https://github.com/GTNewHorizons/twilightforest/compare/2.7.47...2.8.3
+# Updated - twilightforest - 2.7.47 --> 2.8.6
+**Full Changelog**: https://github.com/GTNewHorizons/twilightforest/compare/2.7.47...2.8.6
 
 ## What's Changed:
+>* rewards by @MLGfruitshoot in https://github.com/GTNewHorizons/twilightforest/pull/177 (2.8.6)
+>* structure gen utilities by @MLGfruitshoot in https://github.com/GTNewHorizons/twilightforest/pull/174 (2.8.5)
+>* shared world gen utilities again by @MLGfruitshoot in https://github.com/GTNewHorizons/twilightforest/pull/175 (2.8.5)
 >* Speed up progression weather and render it instanced with Angelica by @mitchej123 in https://github.com/GTNewHorizons/twilightforest/pull/169 (2.8.3)
 >* Add OreDict tags on TF wood slabs, stairs, doors, trapdoors (#26620) by @nullorator in https://github.com/GTNewHorizons/twilightforest/pull/161 (2.8.2)
 >* Fix allocation spam caused by ItemTFMagicMap#updateMapData by @Alexdoru in https://github.com/GTNewHorizons/twilightforest/pull/167 (2.8.1)
