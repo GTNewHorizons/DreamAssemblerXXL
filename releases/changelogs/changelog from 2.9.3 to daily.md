@@ -74,10 +74,12 @@ Mod is client-side only.
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# New Mod - Applied-Energistics-2-NH:1.0.25
-**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.0...1.0.25
+# New Mod - Applied-Energistics-2-NH:1.0.26
+**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.0...1.0.26
 
 ## What's Changed:
+>* Find pattern targets through subnet storage buses by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/94 (1.0.26)
+>* Fix scrollbar dragging and reuse it in BetterP2P by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/85 (1.0.26)
 >* Skip storage bus rescan when an insert adds nothing by @Algent in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/93 (1.0.25)
 >* Restore OpenComputers P2P support in BetterP2P by @Kogepan229 in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/100 (1.0.25)
 >* Expose a way to reset cached wireless location by @Azusfin in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/99 (1.0.24)
@@ -594,10 +596,11 @@ Mod is client-side only.
 ## What's Changed:
 >* Fixed gui texture beeing cut by @Ranzuu in https://github.com/GTNewHorizons/EnhancedLootBags/pull/22 (1.4.0)
 
-# Updated - Et-Futurum-Requiem - 2.6.68-GTNH --> 2.7.9-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/Et-Futurum-Requiem/compare/2.6.68-GTNH...2.7.9-GTNH
+# Updated - Et-Futurum-Requiem - 2.6.68-GTNH --> 2.7.10-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/Et-Futurum-Requiem/compare/2.6.68-GTNH...2.7.10-GTNH
 
 ## What's Changed:
+>* Vanilla signs feature backport by @mosesyu1028 in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/96 (2.7.10-GTNH)
 >* feat(ArmourStand): add quick swap by @vcwdfca in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/158 (2.7.9-GTNH)
 >* add tooltip on smoker and blast furnace by @Alexdoru in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/155 (2.7.8-GTNH)
 >* Render the held lantern as a 3D model by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/92 (2.7.7-GTNH)
@@ -694,10 +697,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23 (1.1.0)
 >* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24 (1.1.0)
 
-# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.83
-**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.83
+# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.84
+**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.84
 
 ## What's Changed:
+>* Add circuit 1 to Osmiridium/Neutronium Mining Casing by @fehling135 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9159 (5.09.55.84)
 >* Show underground fluid amounts per operation in GT5 and follow the fluid unit setting by @shironakoushi in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8986 (5.09.55.83)
 >* Fix Dangote top layer structure by @LooseEthics in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8770 (5.09.55.82)
 >* Allow SLAM wireless output to exceed long (only increase 1.19% EU output) by @shironakoushi in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9156 (5.09.55.82)
@@ -1113,10 +1117,11 @@ Mod is client-side only.
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# Updated - Hodgepodge - 2.7.229 --> 2.8.25
-**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.7.229...2.8.25
+# Updated - Hodgepodge - 2.7.229 --> 2.8.26
+**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.7.229...2.8.26
 
 ## What's Changed:
+>* On world save only check session.lock once per tick by @Armisael5 in https://github.com/GTNewHorizons/Hodgepodge/pull/1143 (2.8.26)
 >* Fix shift clicking items out of filing cabinet voiding excess items by @Tntmister in https://github.com/GTNewHorizons/Hodgepodge/pull/993 (2.8.25)
 >* Crash for packages that are too big sooner by @DarkShadow44 in https://github.com/GTNewHorizons/Hodgepodge/pull/1089 (2.8.25)
 >* Fix enchanted item rendering in Extra Utilities Filing Cabinets by @ticarex in https://github.com/GTNewHorizons/Hodgepodge/pull/1043 (2.8.25)
@@ -1828,10 +1833,11 @@ Mod is client-side only.
 >* Add lang key for the placed sleeping bag block by @sivaDog in https://github.com/GTNewHorizons/SleepingBags/pull/9 (0.4.1)
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/SleepingBags/pull/8 (0.4.0)
 
-# Updated - SpecialMobs - 3.7.10 --> 3.8.1
-**Full Changelog**: https://github.com/GTNewHorizons/SpecialMobs/compare/3.7.10...3.8.1
+# Updated - SpecialMobs - 3.7.10 --> 3.8.2
+**Full Changelog**: https://github.com/GTNewHorizons/SpecialMobs/compare/3.7.10...3.8.2
 
 ## What's Changed:
+>* Fix data migration of old immune potion array by @Alexdoru in https://github.com/GTNewHorizons/SpecialMobs/pull/42 (3.8.2)
 >* Update GTNH build scripts to latest version by @glektarssza in https://github.com/GTNewHorizons/SpecialMobs/pull/39 (3.8.1)
 >* Fix hungry mob crash when food containers hold non-food items by @Moraquui in https://github.com/GTNewHorizons/SpecialMobs/pull/38 (3.8.0)
 
@@ -1992,10 +1998,11 @@ Mod is client-side only.
 >* Fix fluid lang keys so molten metal names show up by @sivaDog in https://github.com/GTNewHorizons/Tinkers-Defense/pull/9 (1.4.1)
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Tinkers-Defense/pull/8 (1.4.0)
 
-# Updated - TinkersConstruct - 1.14.126-GTNH --> 1.15.9-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/TinkersConstruct/compare/1.14.126-GTNH...1.15.9-GTNH
+# Updated - TinkersConstruct - 1.14.126-GTNH --> 1.15.10-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/TinkersConstruct/compare/1.14.126-GTNH...1.15.10-GTNH
 
 ## What's Changed:
+>* Add casting cooling animation by @Eldrinn-Elantey in https://github.com/GTNewHorizons/TinkersConstruct/pull/299 (1.15.10-GTNH)
 >* put explicit checks on dim0 before whitelist for slime island generation by @LazyFlesh in https://github.com/GTNewHorizons/TinkersConstruct/pull/375 (1.15.9-GTNH)
 >* Fix projectiles forgetting their owner upon owner reloading by @nimuck in https://github.com/GTNewHorizons/TinkersConstruct/pull/362 (1.15.8-GTNH)
 >* [Opt] Skip on-hit dmg calc of projectiles for dying entites by @nimuck in https://github.com/GTNewHorizons/TinkersConstruct/pull/359 (1.15.7-GTNH)
@@ -2214,10 +2221,11 @@ Mod is client-side only.
 ## What's Changed:
 >* prevent batch combine and derive from sending more packets than stockpile allows by @Glease in https://github.com/GTNewHorizons/thaumcraft-research-tweaks/pull/23 (1.5.0)
 
-# Updated - twilightforest - 2.7.47 --> 2.8.7
-**Full Changelog**: https://github.com/GTNewHorizons/twilightforest/compare/2.7.47...2.8.7
+# Updated - twilightforest - 2.7.47 --> 2.8.8
+**Full Changelog**: https://github.com/GTNewHorizons/twilightforest/compare/2.7.47...2.8.8
 
 ## What's Changed:
+>* progression and initilisation by @MLGfruitshoot in https://github.com/GTNewHorizons/twilightforest/pull/192 (2.8.8)
 >* biome layers and chunk manager by @MLGfruitshoot in https://github.com/GTNewHorizons/twilightforest/pull/178 (2.8.7)
 >* refactor major feature gen by @MLGfruitshoot in https://github.com/GTNewHorizons/twilightforest/pull/179 (2.8.7)
 >* naga courtyard gen by @MLGfruitshoot in https://github.com/GTNewHorizons/twilightforest/pull/180 (2.8.7)
@@ -2251,4 +2259,4 @@ Mod is client-side only.
 >* Fix TTRenderStack by @evgengoldwar in https://github.com/GTNewHorizons/waila/pull/75 (1.20.0)
 
 # Credits
-Special thanks to @0hwx, @2ndDerivative, @abdelhadi703, @abel1502, @ABKQPO, @Ableytner, @ah-OOG-ah, @AlexDaichendt, @Alexdoru, @Algent, @alppp, @Angry3vilbot, @AnsonYeung, @Antaresque, @ArkanLabsTeam, @Armisael5, @Aspy1, @Auynonymous, @Azusfin, @barsikus007, @basdxz, @BoringDolphin312, @boubou19, @C0bra5, @Caedis, @Caleb-T-Owens, @Cardinalstars, @Charsy89, @Chitak985, @chrombread, @combusterf, @Connor-Colenso, @CPFe1, @cubefury, @czqwq, @Dalphus, @danyadev, @DarkShadow44, @Discreater, @DreamYao520, @dvdmandt, @DylanTaylor1, @Eclipse-Sol, @Eldrinn-Elantey, @Elios5014, @erialsan, @evgengoldwar, @fehling135, @felixfour, @fluffle, @FourIsTheNumber, @freemanovec, @GDCloudstrike, @Georggi, @github-actions[bot], @Glease, @glektarssza, @glowredman, @gorbit99, @Graymare, @GreatBrandon, @grimly, @ham-corp, @HaraldKorneliussen, @HeaoYe, @hinyb, @hussain-najeb, @hxync, @Indemnity83, @iocmet, @JackOfNoneTrades, @JL2210, @jude123412, @JustRomanBZK, @K44tz, @KAMKEEL, @kevku, @Kikismine, @Kogepan229, @koolkrafter5, @kuba6000, @KyleAvalani, @Kynake, @label-sync-bot-gtnh[bot], @LazyFlesh, @leagris, @loenaaaa, @lolmat13, @LooseEthics, @lstringslunar, @luoyangyuli2001, @lynxx131, @Majora320, @MalTeeez, @MarloGr, @Maselkov, @mattiasploesch-cpu, @mcmlevi, @merlish, @mgomezch, @micvog, @MisterSzled, @mitchej123, @MLGfruitshoot, @Moraquui, @N0t-Brian, @NAMER3334, @nh-labelbot[bot], @Nikolay-Sitnikov, @nimuck, @nullorator, @Nydixia233, @OneEyeMaker, @onion-evan, @OrderedSet86, @pali6, @paulzzh, @Pilad, @Pilzinsel64, @PLASMAchicken, @PopovNx, @Pxx500, @querns, @RainVaporeon, @Ranzuu, @RealSilverMoon, @RecursivePineapple, @Ressed, @rieverholic, @Ruling-0, @Rwqzni, @Sanduhr32, @sbancuz, @serenibyss, @shimotsuki113, @shinyashen, @shironakoushi, @Simolater, @sivaDog, @slprime, @StellarLunarr, @suichanwa, @sunshinekitsune, @SuperSoupr, @Tahkeh, @Taskeren, @thehoblit, @thewisking, @TheYoingLad, @ticarex, @tiffit, @Tntmister, @toenailsin, @tomasz-brak, @TotallyNotOndre, @UltraProdigy, @Vaneyk1973, @vcwdfca, @vermz99, @Viptunbeqwfwew, @VortexSo4, @vVvDAPPA, @wlhlm, @Worive, @Xela10001, @Yoshy2002, @Yucheng-0909, @YueLengM, @yuhan3958, @zaru-noodles, @ZnxTech, @zTotto, @zyf051520, for their code contributions listed above, and to everyone else who helped, including all of our beta testers! <3
+Special thanks to @0hwx, @2ndDerivative, @abdelhadi703, @abel1502, @ABKQPO, @Ableytner, @ah-OOG-ah, @AlexDaichendt, @Alexdoru, @Algent, @alppp, @Angry3vilbot, @AnsonYeung, @Antaresque, @ArkanLabsTeam, @Armisael5, @Aspy1, @Auynonymous, @Azusfin, @barsikus007, @basdxz, @BoringDolphin312, @boubou19, @C0bra5, @Caedis, @Caleb-T-Owens, @Cardinalstars, @Charsy89, @Chitak985, @chrombread, @combusterf, @Connor-Colenso, @CPFe1, @cubefury, @czqwq, @Dalphus, @danyadev, @DarkShadow44, @Discreater, @DreamYao520, @dvdmandt, @DylanTaylor1, @Eclipse-Sol, @Eldrinn-Elantey, @Elios5014, @erialsan, @evgengoldwar, @fehling135, @felixfour, @fluffle, @FourIsTheNumber, @freemanovec, @GDCloudstrike, @Georggi, @github-actions[bot], @Glease, @glektarssza, @glowredman, @gorbit99, @Graymare, @GreatBrandon, @grimly, @ham-corp, @HaraldKorneliussen, @HeaoYe, @hinyb, @hussain-najeb, @hxync, @Indemnity83, @iocmet, @JackOfNoneTrades, @JL2210, @jude123412, @JustRomanBZK, @K44tz, @KAMKEEL, @kevku, @Kikismine, @Kogepan229, @koolkrafter5, @kuba6000, @KyleAvalani, @Kynake, @label-sync-bot-gtnh[bot], @LazyFlesh, @leagris, @loenaaaa, @lolmat13, @LooseEthics, @lstringslunar, @luoyangyuli2001, @lynxx131, @Majora320, @MalTeeez, @MarloGr, @Maselkov, @mattiasploesch-cpu, @mcmlevi, @merlish, @mgomezch, @micvog, @MisterSzled, @mitchej123, @MLGfruitshoot, @Moraquui, @mosesyu1028, @N0t-Brian, @NAMER3334, @nh-labelbot[bot], @Nikolay-Sitnikov, @nimuck, @nullorator, @Nydixia233, @OneEyeMaker, @onion-evan, @OrderedSet86, @pali6, @paulzzh, @Pilad, @Pilzinsel64, @PLASMAchicken, @PopovNx, @Pxx500, @querns, @RainVaporeon, @Ranzuu, @RealSilverMoon, @RecursivePineapple, @Ressed, @rieverholic, @Ruling-0, @Rwqzni, @Sanduhr32, @sbancuz, @serenibyss, @shimotsuki113, @shinyashen, @shironakoushi, @Simolater, @sivaDog, @slprime, @StellarLunarr, @suichanwa, @sunshinekitsune, @SuperSoupr, @Tahkeh, @Taskeren, @thehoblit, @thewisking, @TheYoingLad, @ticarex, @tiffit, @Tntmister, @toenailsin, @tomasz-brak, @TotallyNotOndre, @UltraProdigy, @Vaneyk1973, @vcwdfca, @vermz99, @Viptunbeqwfwew, @VortexSo4, @vVvDAPPA, @wlhlm, @Worive, @Xela10001, @Yoshy2002, @Yucheng-0909, @YueLengM, @yuhan3958, @zaru-noodles, @ZnxTech, @zTotto, @zyf051520, for their code contributions listed above, and to everyone else who helped, including all of our beta testers! <3

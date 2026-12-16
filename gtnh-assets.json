@@ -20275,7 +20275,7 @@
     },
     {
       "name": "Applied-Energistics-2-NH",
-      "latest_version": "1.0.25",
+      "latest_version": "1.0.26",
       "private": false,
       "versions": [
         {
@@ -20536,6 +20536,16 @@
           "filename": "appliedenergistics2-1.0.25.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/889799099",
           "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.25/appliedenergistics2-1.0.25.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.26",
+          "changelog": "## What's Changed\n* Find pattern targets through subnet storage buses by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/94\n* Fix scrollbar dragging and reuse it in BetterP2P by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/85\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.25...1.0.26\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-16T17:44:33+00:00",
+          "filename": "appliedenergistics2-1.0.26.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/891674036",
+          "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.26/appliedenergistics2-1.0.26.jar",
           "extra_assets": []
         }
       ],
@@ -61422,7 +61432,7 @@
     },
     {
       "name": "Et-Futurum-Requiem",
-      "latest_version": "2.7.9-GTNH",
+      "latest_version": "2.7.10-GTNH",
       "private": false,
       "versions": [
         {
@@ -62463,6 +62473,16 @@
           "filename": "etfuturum-2.7.9-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Et-Futurum-Requiem/releases/assets/859142671",
           "browser_download_url": "https://github.com/GTNewHorizons/Et-Futurum-Requiem/releases/download/2.7.9-GTNH/etfuturum-2.7.9-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.7.10-GTNH",
+          "changelog": "## What's Changed\n* Vanilla signs feature backport by @mosesyu1028 in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/96\n\n## New Contributors\n* @mosesyu1028 made their first contribution in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/96\n\n**Full Changelog**: https://github.com/GTNewHorizons/Et-Futurum-Requiem/compare/2.7.9-GTNH...2.7.10-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-16T19:04:40+00:00",
+          "filename": "etfuturum-2.7.10-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Et-Futurum-Requiem/releases/assets/891986568",
+          "browser_download_url": "https://github.com/GTNewHorizons/Et-Futurum-Requiem/releases/download/2.7.10-GTNH/etfuturum-2.7.10-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -73541,7 +73561,7 @@
     },
     {
       "name": "GT5-Unofficial",
-      "latest_version": "5.09.55.83",
+      "latest_version": "5.09.55.84",
       "private": false,
       "versions": [
         {
@@ -102223,6 +102243,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/889910943",
           "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.83/gregtech-5.09.55.83.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.84",
+          "changelog": "## What's Changed\n* Add circuit 1 to Osmiridium/Neutronium Mining Casing by @fehling135 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9159\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.83...5.09.55.84\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-16T19:06:50+00:00",
+          "filename": "gregtech-5.09.55.84.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/891995352",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.84/gregtech-5.09.55.84.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -115265,7 +115295,7 @@
     },
     {
       "name": "Hodgepodge",
-      "latest_version": "2.8.25",
+      "latest_version": "2.8.26",
       "private": false,
       "versions": [
         {
@@ -122016,6 +122046,16 @@
           "filename": "hodgepodge-2.8.25.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Hodgepodge/releases/assets/889798262",
           "browser_download_url": "https://github.com/GTNewHorizons/Hodgepodge/releases/download/2.8.25/hodgepodge-2.8.25.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.8.26",
+          "changelog": "## What's Changed\n* On world save only check session.lock once per tick by @Armisael5 in https://github.com/GTNewHorizons/Hodgepodge/pull/1143\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.8.25...2.8.26\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-16T19:04:57+00:00",
+          "filename": "hodgepodge-2.8.26.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Hodgepodge/releases/assets/891987920",
+          "browser_download_url": "https://github.com/GTNewHorizons/Hodgepodge/releases/download/2.8.26/hodgepodge-2.8.26.jar",
           "extra_assets": []
         }
       ],
@@ -182054,7 +182094,7 @@
     },
     {
       "name": "SpecialMobs",
-      "latest_version": "3.8.1",
+      "latest_version": "3.8.2",
       "private": false,
       "versions": [
         {
@@ -182406,6 +182446,16 @@
           "filename": "SpecialMobs-3.8.1.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/SpecialMobs/releases/assets/720951502",
           "browser_download_url": "https://github.com/GTNewHorizons/SpecialMobs/releases/download/3.8.1/SpecialMobs-3.8.1.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "3.8.2",
+          "changelog": "## What's Changed\n* Fix data migration of old immune potion array by @Alexdoru in https://github.com/GTNewHorizons/SpecialMobs/pull/42\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/SpecialMobs/compare/3.8.1...3.8.2\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-16T19:04:25+00:00",
+          "filename": "SpecialMobs-3.8.2.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/SpecialMobs/releases/assets/891985750",
+          "browser_download_url": "https://github.com/GTNewHorizons/SpecialMobs/releases/download/3.8.2/SpecialMobs-3.8.2.jar",
           "extra_assets": []
         }
       ],
@@ -197404,7 +197454,7 @@
     },
     {
       "name": "TinkersConstruct",
-      "latest_version": "1.15.9-GTNH",
+      "latest_version": "1.15.10-GTNH",
       "private": false,
       "versions": [
         {
@@ -200506,6 +200556,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/TinkersConstruct/releases/assets/885402678",
           "browser_download_url": "https://github.com/GTNewHorizons/TinkersConstruct/releases/download/1.15.9-GTNH/TConstruct-1.15.9-GTNH.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "1.15.10-GTNH",
+          "changelog": "## What's Changed\n* Add casting cooling animation by @Eldrinn-Elantey in https://github.com/GTNewHorizons/TinkersConstruct/pull/299\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/TinkersConstruct/compare/1.15.9-GTNH...1.15.10-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-16T19:05:00+00:00",
+          "filename": "TConstruct-1.15.10-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/TinkersConstruct/releases/assets/891988119",
+          "browser_download_url": "https://github.com/GTNewHorizons/TinkersConstruct/releases/download/1.15.10-GTNH/TConstruct-1.15.10-GTNH.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -201247,7 +201307,7 @@
     },
     {
       "name": "twilightforest",
-      "latest_version": "2.8.7",
+      "latest_version": "2.8.8",
       "private": false,
       "versions": [
         {
@@ -202588,6 +202648,16 @@
           "filename": "TwilightForest-2.8.7.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/twilightforest/releases/assets/889798142",
           "browser_download_url": "https://github.com/GTNewHorizons/twilightforest/releases/download/2.8.7/TwilightForest-2.8.7.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.8.8",
+          "changelog": "## What's Changed\n* progression and initilisation by @MLGfruitshoot in https://github.com/GTNewHorizons/twilightforest/pull/192\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/twilightforest/compare/2.8.7...2.8.8\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-16T19:04:48+00:00",
+          "filename": "TwilightForest-2.8.8.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/twilightforest/releases/assets/891987201",
+          "browser_download_url": "https://github.com/GTNewHorizons/twilightforest/releases/download/2.8.8/TwilightForest-2.8.8.jar",
           "extra_assets": []
         }
       ],
@@ -210960,6 +211030,6 @@
   ],
   "latest_experimental": 141,
   "latest_successful_experimental": 141,
-  "latest_daily": 893,
-  "latest_successful_daily": 893
+  "latest_daily": 894,
+  "latest_successful_daily": 894
 }
