@@ -1,15 +1,15 @@
 {
   "version": "daily",
   "last_version": "previous_daily",
-  "last_updated": "2026-12-16T19:10:01.308440+00:00",
-  "config": "2.10.0-nightly-2026-12-16",
+  "last_updated": "2026-12-17T21:35:06.407261+00:00",
+  "config": "2.10.0-nightly-2026-12-17",
   "github_mods": {
     "AdventureBackpack2": {
-      "version": "1.5.3-GTNH",
+      "version": "1.5.4-GTNH",
       "side": "BOTH"
     },
     "AFSU": {
-      "version": "1.4.0-GTNH",
+      "version": "1.4.1-GTNH",
       "side": "BOTH"
     },
     "AngerMod": {
@@ -57,7 +57,7 @@
       "side": "BOTH"
     },
     "Binnie": {
-      "version": "2.7.3",
+      "version": "2.7.4",
       "side": "BOTH"
     },
     "BlockLimiter": {
@@ -145,7 +145,7 @@
       "side": "BOTH"
     },
     "EnderIO": {
-      "version": "2.11.4",
+      "version": "2.11.5",
       "side": "BOTH"
     },
     "EnderStorage": {
@@ -201,7 +201,7 @@
       "side": "BOTH"
     },
     "GT5-Unofficial": {
-      "version": "5.09.55.84",
+      "version": "5.09.55.87",
       "side": "BOTH"
     },
     "GTNH-TC-Wands": {
@@ -209,7 +209,7 @@
       "side": "BOTH"
     },
     "GTNHLib": {
-      "version": "0.12.19",
+      "version": "0.12.20",
       "side": "BOTH"
     },
     "Hardcore-Ender-Expansion": {
@@ -221,7 +221,7 @@
       "side": "BOTH"
     },
     "Hodgepodge": {
-      "version": "2.8.26",
+      "version": "2.8.28",
       "side": "BOTH"
     },
     "HoloInventory": {
@@ -513,7 +513,7 @@
       "side": "BOTH"
     },
     "twilightforest": {
-      "version": "2.8.8",
+      "version": "2.8.10",
       "side": "BOTH"
     },
     "Universal-Singularities": {
@@ -729,7 +729,7 @@
       "side": "BOTH"
     },
     "Backhand": {
-      "version": "1.9.0",
+      "version": "1.9.2",
       "side": "BOTH"
     },
     "RandomBoubles": {
@@ -737,7 +737,7 @@
       "side": "BOTH"
     },
     "VendingMachine": {
-      "version": "0.5.6",
+      "version": "1.0.0",
       "side": "BOTH"
     },
     "Freecam": {
@@ -761,7 +761,7 @@
       "side": "BOTH"
     },
     "AspectRecipeIndex": {
-      "version": "1.2.6",
+      "version": "1.2.8",
       "side": "BOTH"
     },
     "GTNH-Credits": {
@@ -785,7 +785,7 @@
       "side": "CLIENT"
     },
     "ChromaticTooltipsCompat": {
-      "version": "1.1.10-GTNH",
+      "version": "1.1.11-GTNH",
       "side": "CLIENT"
     },
     "ThaumicMachina": {
@@ -837,7 +837,7 @@
       "side": "BOTH"
     },
     "Dashboard": {
-      "version": "1.0.32",
+      "version": "1.0.33",
       "side": "CLIENT"
     },
     "TaskNH": {
@@ -845,7 +845,7 @@
       "side": "BOTH"
     },
     "PlanNH": {
-      "version": "0.4.0",
+      "version": "0.5.0",
       "side": "CLIENT"
     },
     "Tempora": {
