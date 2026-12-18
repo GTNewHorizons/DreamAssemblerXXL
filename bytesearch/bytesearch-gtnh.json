@@ -1,0 +1,25 @@
+{
+  "reflectionApis": [
+    { "owner": "cpw/mods/fml/relauncher/ReflectionHelper", "name": "findField",
+      "desc": "(Ljava/lang/Class;[Ljava/lang/String;)Ljava/lang/reflect/Field;",
+      "kind": "field", "declared": true, "classArg": 0, "nameArgs": [1] },
+    { "owner": "cpw/mods/fml/relauncher/ReflectionHelper", "name": "getPrivateValue",
+      "desc": "(Ljava/lang/Class;Ljava/lang/Object;[Ljava/lang/String;)Ljava/lang/Object;",
+      "kind": "field", "declared": true, "classArg": 0, "nameArgs": [2] },
+    { "owner": "cpw/mods/fml/relauncher/ReflectionHelper", "name": "setPrivateValue",
+      "desc": "(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/String;)V",
+      "kind": "field", "declared": true, "classArg": 0, "nameArgs": [3] },
+    { "owner": "cpw/mods/fml/relauncher/ReflectionHelper", "name": "findMethod",
+      "desc": "(Ljava/lang/Class;Ljava/lang/Object;[Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;",
+      "kind": "method", "declared": true, "classArg": 0, "nameArgs": [2], "paramTypesArg": 3 },
+    { "owner": "cpw/mods/fml/relauncher/ReflectionHelper", "name": "getClass",
+      "desc": "(Ljava/lang/ClassLoader;[Ljava/lang/String;)Ljava/lang/Class;",
+      "kind": "class", "nameArgs": [1] },
+    { "owner": "cpw/mods/fml/common/ObfuscationReflectionHelper", "name": "getPrivateValue",
+      "desc": "(Ljava/lang/Class;Ljava/lang/Object;[Ljava/lang/String;)Ljava/lang/Object;",
+      "kind": "field", "declared": true, "classArg": 0, "nameArgs": [2] },
+    { "owner": "cpw/mods/fml/common/ObfuscationReflectionHelper", "name": "setPrivateValue",
+      "desc": "(Ljava/lang/Class;Ljava/lang/Object;Ljava/lang/Object;[Ljava/lang/String;)V",
+      "kind": "field", "declared": true, "classArg": 0, "nameArgs": [3] }
+  ]
+}
