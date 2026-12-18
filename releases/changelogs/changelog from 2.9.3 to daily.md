@@ -52,11 +52,14 @@
 ## What's Changed:
 >* Patch trophies looking broken on texture packs by @Connor-Colenso in https://github.com/GTNewHorizons/Amazing-Trophies/pull/33 (1.5.1)
 
-# Updated - Angelica - 2.2.53 --> 2.2.55
+# Updated - Angelica - 2.2.53 --> 2.2.56
 Mod is client-side only.
-**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.53...2.2.55
+**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.53...2.2.56
 
 ## What's Changed:
+>* fix remaps in MixinRendererLivingEntity by @Alexdoru in https://github.com/GTNewHorizons/Angelica/pull/2420 (2.2.56)
+>* Add APIs for structure rendering by @Connor-Colenso in https://github.com/GTNewHorizons/Angelica/pull/2377 (2.2.56)
+>* Fix incorrect block face culling in third person by @Vaneyk1973 in https://github.com/GTNewHorizons/Angelica/pull/2421 (2.2.56)
 >* Update README.MD by @basdxz in https://github.com/GTNewHorizons/Angelica/pull/2416 (2.2.55)
 >* Update README Thoroughly tested on the GTNH mainline by @erialsan in https://github.com/GTNewHorizons/Angelica/pull/2417 (2.2.55)
 >* Disable occlusion culling for noclip cameras inside opaque blocks by @DreamYao520 in https://github.com/GTNewHorizons/Angelica/pull/2414 (2.2.55)
@@ -157,10 +160,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/AsieLib/pull/6 (0.8.0)
 
-# Updated - AspectRecipeIndex - 1.1.8 --> 1.2.8
-**Full Changelog**: https://github.com/GTNewHorizons/AspectRecipeIndex/compare/1.1.8...1.2.8
+# Updated - AspectRecipeIndex - 1.1.8 --> 1.2.9
+**Full Changelog**: https://github.com/GTNewHorizons/AspectRecipeIndex/compare/1.1.8...1.2.9
 
 ## What's Changed:
+>* Misc cleanups by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/27 (1.2.9)
 >* Add a handler that shows upgrades for foci by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/22 (1.2.8)
 >* Show Thaumcraft treasure drops in NEI by @DreamYao520 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/10 (1.2.7)
 >* Add showUnscannedItems by @RealSilverMoon in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/18 (1.2.6)

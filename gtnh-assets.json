@@ -8727,20 +8727,20 @@
         "version_tag": "de_DE-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-17T08:32:41+00:00",
-        "filename": "GTNH-de_DE-Translation-Daily-2026-12-17+554.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/894824072",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/de_DE-latest/GTNH-de_DE-Translation-Daily-2026-12-17%2B554.zip",
+        "tagged_at": "2026-12-18T07:54:29+00:00",
+        "filename": "GTNH-de_DE-Translation-Daily-2026-12-18+555.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/899998741",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/de_DE-latest/GTNH-de_DE-Translation-Daily-2026-12-18%2B555.zip",
         "extra_assets": []
       },
       {
         "version_tag": "es_ES-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-17T08:14:04+00:00",
-        "filename": "GTNH-es_ES-Translation-Daily-2026-12-17+554.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/894754259",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/es_ES-latest/GTNH-es_ES-Translation-Daily-2026-12-17%2B554.zip",
+        "tagged_at": "2026-12-18T07:35:23+00:00",
+        "filename": "GTNH-es_ES-Translation-Daily-2026-12-18+555.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/899936656",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/es_ES-latest/GTNH-es_ES-Translation-Daily-2026-12-18%2B555.zip",
         "extra_assets": []
       },
       {
@@ -8757,70 +8757,70 @@
         "version_tag": "ja_JP-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-17T07:38:48+00:00",
-        "filename": "GTNH-ja_JP-Translation-Daily-2026-12-17+554.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/894628631",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ja_JP-latest/GTNH-ja_JP-Translation-Daily-2026-12-17%2B554.zip",
+        "tagged_at": "2026-12-18T07:03:05+00:00",
+        "filename": "GTNH-ja_JP-Translation-Daily-2026-12-18+555.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/899825438",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ja_JP-latest/GTNH-ja_JP-Translation-Daily-2026-12-18%2B555.zip",
         "extra_assets": []
       },
       {
         "version_tag": "ko_KR-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-17T07:49:27+00:00",
-        "filename": "GTNH-ko_KR-Translation-Daily-2026-12-17+554.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/894664801",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ko_KR-latest/GTNH-ko_KR-Translation-Daily-2026-12-17%2B554.zip",
+        "tagged_at": "2026-12-18T07:12:44+00:00",
+        "filename": "GTNH-ko_KR-Translation-Daily-2026-12-18+555.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/899856674",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ko_KR-latest/GTNH-ko_KR-Translation-Daily-2026-12-18%2B555.zip",
         "extra_assets": []
       },
       {
         "version_tag": "pl_PL-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-17T08:42:04+00:00",
-        "filename": "GTNH-pl_PL-Translation-Daily-2026-12-17+554.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/894863651",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pl_PL-latest/GTNH-pl_PL-Translation-Daily-2026-12-17%2B554.zip",
+        "tagged_at": "2026-12-18T08:04:20+00:00",
+        "filename": "GTNH-pl_PL-Translation-Daily-2026-12-18+555.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/900032869",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pl_PL-latest/GTNH-pl_PL-Translation-Daily-2026-12-18%2B555.zip",
         "extra_assets": []
       },
       {
         "version_tag": "pt_BR-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-17T08:00:20+00:00",
-        "filename": "GTNH-pt_BR-Translation-Daily-2026-12-17+554.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/894703782",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pt_BR-latest/GTNH-pt_BR-Translation-Daily-2026-12-17%2B554.zip",
+        "tagged_at": "2026-12-18T07:23:28+00:00",
+        "filename": "GTNH-pt_BR-Translation-Daily-2026-12-18+555.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/899894196",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pt_BR-latest/GTNH-pt_BR-Translation-Daily-2026-12-18%2B555.zip",
         "extra_assets": []
       },
       {
         "version_tag": "ru_RU-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-17T08:50:30+00:00",
-        "filename": "GTNH-ru_RU-Translation-Daily-2026-12-17+554.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/894896397",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ru_RU-latest/GTNH-ru_RU-Translation-Daily-2026-12-17%2B554.zip",
+        "tagged_at": "2026-12-18T08:11:25+00:00",
+        "filename": "GTNH-ru_RU-Translation-Daily-2026-12-18+555.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/900058527",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ru_RU-latest/GTNH-ru_RU-Translation-Daily-2026-12-18%2B555.zip",
         "extra_assets": []
       },
       {
         "version_tag": "tr_TR-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-17T08:23:00+00:00",
-        "filename": "GTNH-tr_TR-Translation-Daily-2026-12-17+554.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/894786771",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/tr_TR-latest/GTNH-tr_TR-Translation-Daily-2026-12-17%2B554.zip",
+        "tagged_at": "2026-12-18T07:45:04+00:00",
+        "filename": "GTNH-tr_TR-Translation-Daily-2026-12-18+555.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/899967513",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/tr_TR-latest/GTNH-tr_TR-Translation-Daily-2026-12-18%2B555.zip",
         "extra_assets": []
       },
       {
         "version_tag": "zh_CN-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-17T07:31:35+00:00",
-        "filename": "GTNH-zh_CN-Translation-Daily-2026-12-17+554.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/894602263",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/zh_CN-latest/GTNH-zh_CN-Translation-Daily-2026-12-17%2B554.zip",
+        "tagged_at": "2026-12-18T06:53:31+00:00",
+        "filename": "GTNH-zh_CN-Translation-Daily-2026-12-18+555.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/899792354",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/zh_CN-latest/GTNH-zh_CN-Translation-Daily-2026-12-18%2B555.zip",
         "extra_assets": []
       }
     ],
@@ -16972,7 +16972,7 @@
     },
     {
       "name": "Angelica",
-      "latest_version": "2.2.55",
+      "latest_version": "2.2.56",
       "private": false,
       "versions": [
         {
@@ -19753,6 +19753,16 @@
           "filename": "angelica-2.2.55.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Angelica/releases/assets/888205437",
           "browser_download_url": "https://github.com/GTNewHorizons/Angelica/releases/download/2.2.55/angelica-2.2.55.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.2.56",
+          "changelog": "## What's Changed\n* fix remaps in MixinRendererLivingEntity by @Alexdoru in https://github.com/GTNewHorizons/Angelica/pull/2420\n* Add APIs for structure rendering by @Connor-Colenso in https://github.com/GTNewHorizons/Angelica/pull/2377\n* Fix incorrect block face culling in third person by @Vaneyk1973 in https://github.com/GTNewHorizons/Angelica/pull/2421\n\n## New Contributors\n* @Connor-Colenso made their first contribution in https://github.com/GTNewHorizons/Angelica/pull/2377\n* @Vaneyk1973 made their first contribution in https://github.com/GTNewHorizons/Angelica/pull/2421\n\n**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.55...2.2.56\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-18T06:17:34+00:00",
+          "filename": "angelica-2.2.56.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Angelica/releases/assets/899677976",
+          "browser_download_url": "https://github.com/GTNewHorizons/Angelica/releases/download/2.2.56/angelica-2.2.56.jar",
           "extra_assets": []
         }
       ],
@@ -31146,7 +31156,7 @@
     },
     {
       "name": "AspectRecipeIndex",
-      "latest_version": "1.2.8",
+      "latest_version": "1.2.9",
       "private": false,
       "versions": [
         {
@@ -31497,6 +31507,16 @@
           "filename": "aspectrecipeindex-1.2.8.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/AspectRecipeIndex/releases/assets/897762708",
           "browser_download_url": "https://github.com/GTNewHorizons/AspectRecipeIndex/releases/download/1.2.8/aspectrecipeindex-1.2.8.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.2.9",
+          "changelog": "## What's Changed\n* Misc cleanups by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/27\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/AspectRecipeIndex/compare/1.2.8...1.2.9\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-18T04:24:53+00:00",
+          "filename": "aspectrecipeindex-1.2.9.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/AspectRecipeIndex/releases/assets/899322887",
+          "browser_download_url": "https://github.com/GTNewHorizons/AspectRecipeIndex/releases/download/1.2.9/aspectrecipeindex-1.2.9.jar",
           "extra_assets": []
         }
       ],
@@ -211240,6 +211260,6 @@
   ],
   "latest_experimental": 141,
   "latest_successful_experimental": 141,
-  "latest_daily": 896,
-  "latest_successful_daily": 896
+  "latest_daily": 897,
+  "latest_successful_daily": 897
 }
