@@ -49,7 +49,8 @@ def build_metadata(manifest: dict[str, Any], assets: dict[str, Any], run_number:
                 "attributes": {"side": side, "source": mod.get("source") or "github"},
             }
             repo_url = mod.get("repo_url")
-            if repo_url and not mod.get("private", False):
+            # External mod versions are CurseForge/other versions, not git tags of repo_url.
+            if section == "github_mods" and repo_url and not mod.get("private", False):
                 artifact["sourceUrlTemplate"] = f"{repo_url.rstrip('/')}/blob/{version_tag}/src/main/java/{{path}}#L{{line}}"
             artifacts.append(artifact)
 
