@@ -19,6 +19,7 @@ env:
   RELEASE_REPOSITORY: GTNewHorizons/GTNH-Daily-Builds
   RELEASE_RETENTION_DAYS: 14
   MAX_DAILY_RELEASES: 30
+  BYTESEARCH_VERSION: "0.1"
 
 jobs:
   build:
@@ -178,6 +179,118 @@ jobs:
           mv releases/multi_poly/GT_New_Horizons_daily_Java_8.zip "GTNH-daily-${{ steps.date.outputs.today }}-mmcprism-java8.zip"
           mv releases/multi_poly/GT_New_Horizons_daily_Java_17-26.zip "GTNH-daily-${{ steps.date.outputs.today }}-mmcprism-java17-26.zip"
           mv releases/mobile/GT_New_Horizons_daily.mrpack "GTNH-daily-${{ steps.date.outputs.today }}-android-java17-26.mrpack"
+
+      # ByteSearch index of the Java 17-26 client pack, used by the mods' PR checks (see bytesearch/README.md).
+      # Every ByteSearch step continues on error: a ByteSearch problem must never fail the daily build.
+      - name: "ByteSearch: extract mods"
+        id: bytesearch-mods
+        if: steps.release-changes.outputs.unchanged != 'true'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/bytesearch"
+          rm -rf "$work"
+          mkdir -p "$work/pack" "$work/out"
+          unzip -q "GTNH-daily-${{ steps.date.outputs.today }}-mmcprism-java17-26.zip" '*/.minecraft/mods/*' -d "$work/pack"
+          mods_dir=$(find "$work/pack" -type d -path '*/.minecraft/mods' -print -quit)
+          if [[ -z "$mods_dir" ]]; then
+            echo "No .minecraft/mods folder in the Prism zip" >&2
+            exit 1
+          fi
+          echo "BYTESEARCH_WORK=$work" >> "$GITHUB_ENV"
+          echo "BYTESEARCH_MODS=$mods_dir" >> "$GITHUB_ENV"
+
+      # Java 25: RetroFuturaGradle 2.0.4 needs it to run, and ByteSearch reads JDK classes from the running JVM.
+      - name: "ByteSearch: set up Java"
+        id: bytesearch-java
+        if: steps.bytesearch-mods.outcome == 'success'
+        continue-on-error: true
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+
+      # Minecraft + Forge never change, so the platform jars are built once and kept in the cache, never published.
+      - name: "ByteSearch: restore platform classes"
+        id: bytesearch-platform-cache
+        if: steps.bytesearch-java.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/restore@v5
+        with:
+          path: ${{ runner.temp }}/bytesearch-platform
+          key: bytesearch-platform-${{ hashFiles('bytesearch/platform/**') }}
+
+      - name: "ByteSearch: set up Gradle"
+        id: bytesearch-gradle
+        if: steps.bytesearch-java.outcome == 'success' && steps.bytesearch-platform-cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: 9.4.0
+          cache-disabled: true
+
+      - name: "ByteSearch: build platform classes"
+        id: bytesearch-platform-build
+        if: steps.bytesearch-gradle.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          gradle --no-daemon -p bytesearch/platform platformJars
+          mkdir -p "$RUNNER_TEMP/bytesearch-platform"
+          cp bytesearch/platform/build/platform/*.jar "$RUNNER_TEMP/bytesearch-platform/"
+          rm -rf bytesearch/platform/build bytesearch/platform/.gradle
+
+      - name: "ByteSearch: save platform classes"
+        if: steps.bytesearch-platform-build.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v5
+        with:
+          path: ${{ runner.temp }}/bytesearch-platform
+          key: bytesearch-platform-${{ hashFiles('bytesearch/platform/**') }}
+
+      - name: "ByteSearch: build index"
+        id: bytesearch-index
+        if: steps.bytesearch-platform-cache.outputs.cache-hit == 'true' || steps.bytesearch-platform-build.outcome == 'success'
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          jar="$BYTESEARCH_WORK/bytesearch.jar"
+          curl -fsSL --retry 3 -o "$jar" \
+            "https://github.com/Alexdoru/ByteSearch/releases/download/$BYTESEARCH_VERSION/bytesearch-$BYTESEARCH_VERSION-all.jar"
+          python3 bytesearch/make-metadata.py \
+            --manifest releases/manifests/daily.json \
+            --assets gtnh-assets.json \
+            --side CLIENT_JAVA9 \
+            --run-number "$GITHUB_RUN_NUMBER" \
+            --out "$BYTESEARCH_WORK/gtnh-daily.metadata.json"
+          java -jar "$jar" index \
+            --classpath "$BYTESEARCH_MODS/**" \
+            --platform "$RUNNER_TEMP/bytesearch-platform" \
+            --metadata "$BYTESEARCH_WORK/gtnh-daily.metadata.json" \
+            --config bytesearch/bytesearch-gtnh.json \
+            --out "$BYTESEARCH_WORK/out/gtnh-daily.bsindex" \
+            --info-out "$BYTESEARCH_WORK/out/gtnh-daily-index.json"
+
+      - name: "ByteSearch: upload index"
+        if: steps.bytesearch-index.outcome == 'success'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: bytesearch-index
+          path: |
+            ${{ runner.temp }}/bytesearch/out/gtnh-daily.bsindex
+            ${{ runner.temp }}/bytesearch/out/gtnh-daily-index.json
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: "ByteSearch: clean up"
+        if: always() && steps.release-changes.outputs.unchanged != 'true'
+        continue-on-error: true
+        shell: bash
+        run: rm -rf "$RUNNER_TEMP/bytesearch" "$RUNNER_TEMP/bytesearch-platform"
 
       # Bundle everything the test/upload jobs need into a single internal artifact
       - name: Upload build bundle for downstream jobs
