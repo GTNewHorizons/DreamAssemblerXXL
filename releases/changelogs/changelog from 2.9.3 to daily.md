@@ -79,10 +79,12 @@ Mod is client-side only.
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# New Mod - Applied-Energistics-2-NH:1.0.26
-**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.0...1.0.26
+# New Mod - Applied-Energistics-2-NH:1.0.27
+**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.0...1.0.27
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/105 (1.0.27)
+>* Resolve shared pattern targets through subnet storage buses by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/103 (1.0.27)
 >* Find pattern targets through subnet storage buses by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/94 (1.0.26)
 >* Fix scrollbar dragging and reuse it in BetterP2P by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/85 (1.0.26)
 >* Skip storage bus rescan when an insert adds nothing by @Algent in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/93 (1.0.25)
@@ -160,10 +162,14 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/AsieLib/pull/6 (0.8.0)
 
-# Updated - AspectRecipeIndex - 1.1.8 --> 1.2.9
-**Full Changelog**: https://github.com/GTNewHorizons/AspectRecipeIndex/compare/1.1.8...1.2.9
+# Updated - AspectRecipeIndex - 1.1.8 --> 1.2.11
+**Full Changelog**: https://github.com/GTNewHorizons/AspectRecipeIndex/compare/1.1.8...1.2.11
 
 ## What's Changed:
+>* Add handler to see native clusters obtained from ores by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/31 (1.2.11)
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/28 (1.2.10)
+>* Fix https://github.com/GTNewHorizons/AspectRecipeIndex/issues/25 by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/29 (1.2.10)
+>* Add infernal furnace bonus item handler by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/30 (1.2.10)
 >* Misc cleanups by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/27 (1.2.9)
 >* Add a handler that shows upgrades for foci by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/22 (1.2.8)
 >* Show Thaumcraft treasure drops in NEI by @DreamYao520 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/10 (1.2.7)
@@ -246,11 +252,14 @@ Mod is client-side only.
 ## What's Changed:
 >* Fix crash report opening on macOS by @danyadev in https://github.com/GTNewHorizons/BetterCrashes/pull/23 (1.5.0-GTNH)
 
-# Updated - BetterLoadingScreen - 1.7.19-GTNH --> 1.8.0-GTNH
+# Updated - BetterLoadingScreen - 1.7.19-GTNH --> 1.8.1-GTNH
 Mod is client-side only.
-**Full Changelog**: https://github.com/GTNewHorizons/BetterLoadingScreen/compare/1.7.19-GTNH...1.8.0-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/BetterLoadingScreen/compare/1.7.19-GTNH...1.8.1-GTNH
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/BetterLoadingScreen/pull/49 (1.8.1-GTNH)
+>* Remove LiteLoader dep by @Connor-Colenso in https://github.com/GTNewHorizons/BetterLoadingScreen/pull/50 (1.8.1-GTNH)
+>* Format loading screen numbers with GTNHLib by @Connor-Colenso in https://github.com/GTNewHorizons/BetterLoadingScreen/pull/48 (1.8.1-GTNH)
 >* fix occasional missingno background by @danyadev in https://github.com/GTNewHorizons/BetterLoadingScreen/pull/47 (1.8.0-GTNH)
 
 # Updated - BetterQuesting - 3.8.96-GTNH --> 3.10.1-GTNH
@@ -409,10 +418,12 @@ Mod is client-side only.
 >* Fix gt6 compat by @felixfour in https://github.com/GTNewHorizons/ChromaticTooltipsCompat/pull/18 (1.1.0-GTNH)
 >* Fix MUI2 fluid slot tooltip by @slprime in https://github.com/GTNewHorizons/ChromaticTooltipsCompat/pull/19 (1.1.0-GTNH)
 
-# Updated - CodeChickenCore - 1.4.24 --> 1.5.2
-**Full Changelog**: https://github.com/GTNewHorizons/CodeChickenCore/compare/1.4.24...1.5.2
+# Updated - CodeChickenCore - 1.4.24 --> 1.5.3
+**Full Changelog**: https://github.com/GTNewHorizons/CodeChickenCore/compare/1.4.24...1.5.3
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/CodeChickenCore/pull/61 (1.5.3)
+>* Mark IClientPacketHandler.handlePacket client-only by @Algent in https://github.com/GTNewHorizons/CodeChickenCore/pull/62 (1.5.3)
 >* Fix line issue by @Armisael5 in https://github.com/GTNewHorizons/CodeChickenCore/pull/60 (1.5.2)
 >* Bound compressed packet decoding by @Worive in https://github.com/GTNewHorizons/CodeChickenCore/pull/58 (1.5.1)
 >* Deprecate index-based field selection by @Nikolay-Sitnikov in https://github.com/GTNewHorizons/CodeChickenCore/pull/52 (1.5.0)
@@ -710,10 +721,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23 (1.1.0)
 >* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24 (1.1.0)
 
-# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.87
-**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.87
+# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.88
+**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.88
 
 ## What's Changed:
+>* Validate multiblock inputs for subnet patterns by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9021 (5.09.55.88)
 >* Fix Cleanroom survival construction by @ABKQPO in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8852 (5.09.55.87)
 >* Support middle-click renaming on Stocking Input Bus filter slots by @suichanwa in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8999 (5.09.55.87)
 >* Let clicks pass between pipe parts when the pipe has covers by @AsgerJon in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8457 (5.09.55.87)
@@ -1020,10 +1032,12 @@ Mod is client-side only.
 >* add DFU by @0hwx in https://github.com/GTNewHorizons/GTNHExtLib/pull/7 (1.1.1)
 >* Delegate JVM to the child class loader by @mitchej123 in https://github.com/GTNewHorizons/GTNHExtLib/pull/9 (1.1.0)
 
-# Updated - GTNHLib - 0.11.60 --> 0.12.20
-**Full Changelog**: https://github.com/GTNewHorizons/GTNHLib/compare/0.11.60...0.12.20
+# Updated - GTNHLib - 0.11.60 --> 0.12.21
+**Full Changelog**: https://github.com/GTNewHorizons/GTNHLib/compare/0.11.60...0.12.21
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/GTNHLib/pull/563 (0.12.21)
+>* Register NumberFormatConfig in coremod by @Connor-Colenso in https://github.com/GTNewHorizons/GTNHLib/pull/550 (0.12.21)
 >* fix(BlockClimbing): add checkChunksExist check by @leagris in https://github.com/GTNewHorizons/GTNHLib/pull/562 (0.12.20)
 >* Add zstd by @Armisael5 in https://github.com/GTNewHorizons/GTNHLib/pull/560 (0.12.19)
 >* Remove brackets from ChatComponentItemName by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GTNHLib/pull/549 (0.12.18)
@@ -1544,10 +1558,12 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* Revert BM Dep by @UltraProdigy in https://github.com/GTNewHorizons/Nodal-Mechanics/pull/14 (1.4.0-GTNH)
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Nodal-Mechanics/pull/15 (1.4.0-GTNH)
 
-# Updated - NotEnoughItems - 2.8.178-GTNH --> 2.9.32-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.178-GTNH...2.9.32-GTNH
+# Updated - NotEnoughItems - 2.8.178-GTNH --> 2.9.33-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.178-GTNH...2.9.33-GTNH
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/NotEnoughItems/pull/1227 (2.9.33-GTNH)
+>* Support Controlling key modifiers for NEI hotkeys by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1228 (2.9.33-GTNH)
 >* Make GTNHLib optional for theme colors by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1224 (2.9.32-GTNH)
 >* Fix ghost potions taken from potion favorites slots by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1222 (2.9.31-GTNH)
 >* Fix ConcurrentModificationException in subset search filter by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1223 (2.9.31-GTNH)
