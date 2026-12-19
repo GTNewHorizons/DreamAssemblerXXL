@@ -19,6 +19,7 @@ env:
   RELEASE_REPOSITORY: GTNewHorizons/GTNH-Daily-Builds
   RELEASE_RETENTION_DAYS: 14
   MAX_DAILY_RELEASES: 30
+  BYTESEARCH_REPOSITORY: GTNewHorizons/ByteSearch
   BYTESEARCH_VERSION: "0.1"
 
 jobs:
@@ -259,7 +260,7 @@ jobs:
           set -euo pipefail
           jar="$BYTESEARCH_WORK/bytesearch.jar"
           curl -fsSL --retry 3 -o "$jar" \
-            "https://github.com/Alexdoru/ByteSearch/releases/download/$BYTESEARCH_VERSION/bytesearch-$BYTESEARCH_VERSION-all.jar"
+            "https://github.com/$BYTESEARCH_REPOSITORY/releases/download/$BYTESEARCH_VERSION/bytesearch-$BYTESEARCH_VERSION-all.jar"
           python3 bytesearch/make-metadata.py \
             --manifest releases/manifests/daily.json \
             --assets gtnh-assets.json \

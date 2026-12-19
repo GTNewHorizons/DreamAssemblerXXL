@@ -1,6 +1,6 @@
 # ByteSearch index
 
-The daily build (`.github/workflows/daily-modpack-build.yml`) builds a [ByteSearch](https://github.com/Alexdoru/ByteSearch) index of the
+The daily build (`.github/workflows/daily-modpack-build.yml`) builds a [ByteSearch](https://github.com/GTNewHorizons/ByteSearch) index of the
 Java 17-26 client pack and uploads it as the `bytesearch-index` artifact of the run (`gtnh-daily.bsindex` + the info JSON
 `gtnh-daily-index.json`). Mod repositories download it from the latest successful daily run to check their PRs for linkage errors
 against the rest of the pack.
@@ -15,7 +15,7 @@ All steps continue on error, so a ByteSearch problem never fails the daily build
 | `bytesearch-gtnh.json` | ByteSearch config: Forge's reflection helpers (`ReflectionHelper`, `ObfuscationReflectionHelper`). Also used by the PR checks. |
 | `platform/` | Gradle project that builds the platform classes (Minecraft + Forge, see below). |
 
-The ByteSearch release used is set by `BYTESEARCH_VERSION` at the top of the workflow.
+The ByteSearch release used is set by `BYTESEARCH_REPOSITORY` and `BYTESEARCH_VERSION` at the top of the workflow.
 
 ## Steps
 
@@ -64,8 +64,3 @@ with Gradle 9.4.
   private Minecraft member shows up as `ILLEGAL_ACCESS` in a whole-pack check (`--all`). PR checks compare the PR jar against the
   base version, so such findings are only reported when the PR adds new ones.
 - The platform has lwjgl 2 (what mods are compiled against), although the Java 17-26 pack runs lwjgl3ify.
-
-## Measurements
-
-Locally, with the GTNH 2.9.2 mods folder (238 jars): building the platform takes about 5 s once RFG's downloads are cached, and
-`index` about 4 s (294 artifacts, 146k classes, 60 MB). Run time on GitHub Actions: not measured yet.
