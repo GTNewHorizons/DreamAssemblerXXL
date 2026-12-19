@@ -1,7 +1,7 @@
 {
   "version": "previous_experimental",
-  "last_version": "previous_experimental",
-  "last_updated": "2026-12-19T14:00:50.581412+00:00",
+  "last_version": "2.9.3",
+  "last_updated": "2026-12-19T18:47:06.130285+00:00",
   "config": "2.10.0-nightly-2026-12-19",
   "github_mods": {
     "AdventureBackpack2": {
@@ -863,6 +863,10 @@
     "Salis-Arcana": {
       "version": "1.1.72-GTNH",
       "side": "BOTH"
+    },
+    "UtilitiesInExcess": {
+      "version": "1.0.1",
+      "side": "BOTH"
     }
   },
   "external_mods": {
@@ -904,10 +908,6 @@
     },
     "Advanced Solar Panel For 1.7.10 (Unofficial)": {
       "version": "1.7.10 Edition",
-      "side": "BOTH"
-    },
-    "Extra Utilities": {
-      "version": "1.2.12",
       "side": "BOTH"
     },
     "Industrial Craft 2": {
