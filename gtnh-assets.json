@@ -8757,10 +8757,10 @@
         "version_tag": "ja_JP-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-18T07:03:05+00:00",
-        "filename": "GTNH-ja_JP-Translation-Daily-2026-12-18+555.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/899825438",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ja_JP-latest/GTNH-ja_JP-Translation-Daily-2026-12-18%2B555.zip",
+        "tagged_at": "2026-12-19T06:36:43+00:00",
+        "filename": "GTNH-ja_JP-Translation-Daily-2026-12-19+556.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/904756714",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ja_JP-latest/GTNH-ja_JP-Translation-Daily-2026-12-19%2B556.zip",
         "extra_assets": []
       },
       {
@@ -8787,20 +8787,20 @@
         "version_tag": "pt_BR-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-18T07:23:28+00:00",
-        "filename": "GTNH-pt_BR-Translation-Daily-2026-12-18+555.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/899894196",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pt_BR-latest/GTNH-pt_BR-Translation-Daily-2026-12-18%2B555.zip",
+        "tagged_at": "2026-12-19T06:53:00+00:00",
+        "filename": "GTNH-pt_BR-Translation-Daily-2026-12-19+556.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/904802306",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pt_BR-latest/GTNH-pt_BR-Translation-Daily-2026-12-19%2B556.zip",
         "extra_assets": []
       },
       {
         "version_tag": "ru_RU-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-18T08:11:25+00:00",
-        "filename": "GTNH-ru_RU-Translation-Daily-2026-12-18+555.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/900058527",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ru_RU-latest/GTNH-ru_RU-Translation-Daily-2026-12-18%2B555.zip",
+        "tagged_at": "2026-12-19T07:39:13+00:00",
+        "filename": "GTNH-ru_RU-Translation-Daily-2026-12-19+556.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/904941800",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ru_RU-latest/GTNH-ru_RU-Translation-Daily-2026-12-19%2B556.zip",
         "extra_assets": []
       },
       {
@@ -8817,10 +8817,10 @@
         "version_tag": "zh_CN-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-18T06:53:31+00:00",
-        "filename": "GTNH-zh_CN-Translation-Daily-2026-12-18+555.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/899792354",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/zh_CN-latest/GTNH-zh_CN-Translation-Daily-2026-12-18%2B555.zip",
+        "tagged_at": "2026-12-19T06:28:27+00:00",
+        "filename": "GTNH-zh_CN-Translation-Daily-2026-12-19+556.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/904733288",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/zh_CN-latest/GTNH-zh_CN-Translation-Daily-2026-12-19%2B556.zip",
         "extra_assets": []
       }
     ],
@@ -20325,7 +20325,7 @@
     },
     {
       "name": "Applied-Energistics-2-NH",
-      "latest_version": "1.0.26",
+      "latest_version": "1.0.27",
       "private": false,
       "versions": [
         {
@@ -20596,6 +20596,16 @@
           "filename": "appliedenergistics2-1.0.26.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/891674036",
           "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.26/appliedenergistics2-1.0.26.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.27",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/105\n* Resolve shared pattern targets through subnet storage buses by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/103\n\n## New Contributors\n* @UltraProdigy made their first contribution in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/105\n\n**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.26...1.0.27\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-18T16:05:33+00:00",
+          "filename": "appliedenergistics2-1.0.27.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/901872791",
+          "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.27/appliedenergistics2-1.0.27.jar",
           "extra_assets": []
         }
       ],
@@ -31156,7 +31166,7 @@
     },
     {
       "name": "AspectRecipeIndex",
-      "latest_version": "1.2.9",
+      "latest_version": "1.2.10",
       "private": false,
       "versions": [
         {
@@ -31517,6 +31527,16 @@
           "filename": "aspectrecipeindex-1.2.9.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/AspectRecipeIndex/releases/assets/899322887",
           "browser_download_url": "https://github.com/GTNewHorizons/AspectRecipeIndex/releases/download/1.2.9/aspectrecipeindex-1.2.9.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.2.10",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/28\n* Fix https://github.com/GTNewHorizons/AspectRecipeIndex/issues/25 by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/29\n* Add infernal furnace bonus item handler by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/30\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/AspectRecipeIndex/compare/1.2.9...1.2.10\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-18T21:06:09+00:00",
+          "filename": "aspectrecipeindex-1.2.10.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/AspectRecipeIndex/releases/assets/903013929",
+          "browser_download_url": "https://github.com/GTNewHorizons/AspectRecipeIndex/releases/download/1.2.10/aspectrecipeindex-1.2.10.jar",
           "extra_assets": []
         }
       ],
@@ -35994,7 +36014,7 @@
     },
     {
       "name": "BetterLoadingScreen",
-      "latest_version": "1.8.0-GTNH",
+      "latest_version": "1.8.1-GTNH",
       "private": false,
       "versions": [
         {
@@ -36427,6 +36447,16 @@
           "filename": "betterloadingscreen-1.8.0-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/BetterLoadingScreen/releases/assets/710292967",
           "browser_download_url": "https://github.com/GTNewHorizons/BetterLoadingScreen/releases/download/1.8.0-GTNH/betterloadingscreen-1.8.0-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.8.1-GTNH",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/BetterLoadingScreen/pull/49\n* Remove LiteLoader dep by @Connor-Colenso in https://github.com/GTNewHorizons/BetterLoadingScreen/pull/50\n* Format loading screen numbers with GTNHLib by @Connor-Colenso in https://github.com/GTNewHorizons/BetterLoadingScreen/pull/48\n\n## New Contributors\n* @Connor-Colenso made their first contribution in https://github.com/GTNewHorizons/BetterLoadingScreen/pull/50\n\n**Full Changelog**: https://github.com/GTNewHorizons/BetterLoadingScreen/compare/1.7.19-GTNH...1.8.1-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-18T23:24:21+00:00",
+          "filename": "betterloadingscreen-1.8.1-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/BetterLoadingScreen/releases/assets/903505947",
+          "browser_download_url": "https://github.com/GTNewHorizons/BetterLoadingScreen/releases/download/1.8.1-GTNH/betterloadingscreen-1.8.1-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -48691,7 +48721,7 @@
     },
     {
       "name": "CodeChickenCore",
-      "latest_version": "1.5.2",
+      "latest_version": "1.5.3",
       "private": false,
       "versions": [
         {
@@ -49242,6 +49272,16 @@
           "filename": "CodeChickenCore-1.5.2.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/CodeChickenCore/releases/assets/796106588",
           "browser_download_url": "https://github.com/GTNewHorizons/CodeChickenCore/releases/download/1.5.2/CodeChickenCore-1.5.2.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.5.3",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/CodeChickenCore/pull/61\n* Mark IClientPacketHandler.handlePacket client-only by @Algent in https://github.com/GTNewHorizons/CodeChickenCore/pull/62\n\n## New Contributors\n* @UltraProdigy made their first contribution in https://github.com/GTNewHorizons/CodeChickenCore/pull/61\n\n**Full Changelog**: https://github.com/GTNewHorizons/CodeChickenCore/compare/1.5.2...1.5.3\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-18T10:36:10+00:00",
+          "filename": "CodeChickenCore-1.5.3.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/CodeChickenCore/releases/assets/900589809",
+          "browser_download_url": "https://github.com/GTNewHorizons/CodeChickenCore/releases/download/1.5.3/CodeChickenCore-1.5.3.jar",
           "extra_assets": []
         }
       ],
@@ -105405,7 +105445,7 @@
     },
     {
       "name": "GTNHLib",
-      "latest_version": "0.12.20",
+      "latest_version": "0.12.21",
       "private": false,
       "versions": [
         {
@@ -108686,6 +108726,16 @@
           "filename": "gtnhlib-0.12.20.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/GTNHLib/releases/assets/897765086",
           "browser_download_url": "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.12.20/gtnhlib-0.12.20.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.12.21",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/GTNHLib/pull/563\n* Register NumberFormatConfig in coremod by @Connor-Colenso in https://github.com/GTNewHorizons/GTNHLib/pull/550\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GTNHLib/compare/0.12.20...0.12.21\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-18T23:24:30+00:00",
+          "filename": "gtnhlib-0.12.21.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GTNHLib/releases/assets/903506478",
+          "browser_download_url": "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.12.21/gtnhlib-0.12.21.jar",
           "extra_assets": []
         }
       ],
@@ -211260,6 +211310,6 @@
   ],
   "latest_experimental": 141,
   "latest_successful_experimental": 141,
-  "latest_daily": 897,
-  "latest_successful_daily": 897
+  "latest_daily": 898,
+  "latest_successful_daily": 898
 }
