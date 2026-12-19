@@ -244,13 +244,14 @@ jobs:
           cp bytesearch/platform/build/platform/*.jar "$RUNNER_TEMP/bytesearch-platform/"
           rm -rf bytesearch/platform/build bytesearch/platform/.gradle
 
+      # Reuse the restore key: hashing bytesearch/platform again after Gradle ran in it could include files the build left there.
       - name: "ByteSearch: save platform classes"
         if: steps.bytesearch-platform-build.outcome == 'success'
         continue-on-error: true
         uses: actions/cache/save@v5
         with:
           path: ${{ runner.temp }}/bytesearch-platform
-          key: bytesearch-platform-${{ hashFiles('bytesearch/platform/**') }}
+          key: ${{ steps.bytesearch-platform-cache.outputs.cache-primary-key }}
 
       - name: "ByteSearch: build index"
         id: bytesearch-index
