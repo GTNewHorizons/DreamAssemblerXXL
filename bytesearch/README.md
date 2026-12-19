@@ -15,7 +15,8 @@ All steps continue on error, so a ByteSearch problem never fails the daily build
 | `bytesearch-gtnh.json` | ByteSearch config: Forge's reflection helpers (`ReflectionHelper`, `ObfuscationReflectionHelper`). Also used by the PR checks. |
 | `platform/` | Gradle project that builds the platform classes (Minecraft + Forge, see below). |
 
-The ByteSearch release used is set by `BYTESEARCH_REPOSITORY` and `BYTESEARCH_VERSION` at the top of the workflow.
+The ByteSearch release used is set by `BYTESEARCH_REPOSITORY` and `BYTESEARCH_VERSION` at the top of the workflow, and the
+downloaded jar must match `BYTESEARCH_SHA256`. Update all three together.
 
 ## Steps
 
@@ -25,7 +26,7 @@ After "Relocate built zips", the `build` job:
 2. Sets up Java 25.
 3. Restores the platform jars from the Actions cache, or builds them with `gradle -p bytesearch/platform platformJars` and saves them.
    The cache key is the hash of `bytesearch/platform/**`, so the jars are only rebuilt when that project changes.
-4. Downloads the ByteSearch release jar, runs `make-metadata.py --side CLIENT_JAVA9` (only the mods of that pack variant) and
+4. Downloads the ByteSearch release jar and verifies its SHA-256, runs `make-metadata.py --side CLIENT_JAVA9` (only the mods of that pack variant) and
    `bytesearch index` with the mods folder as classpath, the platform jars, the metadata and `bytesearch-gtnh.json`.
 5. Uploads `bytesearch-index` (default artifact retention), then deletes its temporary folders.
 

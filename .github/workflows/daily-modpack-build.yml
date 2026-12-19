@@ -21,6 +21,7 @@ env:
   MAX_DAILY_RELEASES: 30
   BYTESEARCH_REPOSITORY: GTNewHorizons/ByteSearch
   BYTESEARCH_VERSION: "0.1"
+  BYTESEARCH_SHA256: 9e28d9e3956b037c5fca4ad855938f1fba64f7a4cc176745373e3b3b56c507fa
 
 jobs:
   build:
@@ -261,6 +262,7 @@ jobs:
           jar="$BYTESEARCH_WORK/bytesearch.jar"
           curl -fsSL --retry 3 -o "$jar" \
             "https://github.com/$BYTESEARCH_REPOSITORY/releases/download/$BYTESEARCH_VERSION/bytesearch-$BYTESEARCH_VERSION-all.jar"
+          echo "$BYTESEARCH_SHA256  $jar" | sha256sum --check --strict
           python3 bytesearch/make-metadata.py \
             --manifest releases/manifests/daily.json \
             --assets gtnh-assets.json \
