@@ -1,7 +1,7 @@
 {
   "config": {
     "name": "GT-New-Horizons-Modpack",
-    "latest_version": "2.10.0-nightly-2026-12-17",
+    "latest_version": "2.10.0-nightly-2026-12-19",
     "needs_attention": false,
     "versions": [
       {
@@ -8712,6 +8712,16 @@
         "filename": "2.10.0-nightly-2026-12-17.zip",
         "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/897761855",
         "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-17/2.10.0-nightly-2026-12-17.zip",
+        "extra_assets": []
+      },
+      {
+        "version_tag": "2.10.0-nightly-2026-12-19",
+        "changelog": "",
+        "prerelease": false,
+        "tagged_at": "2026-12-19T12:38:05+00:00",
+        "filename": "2.10.0-nightly-2026-12-19.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/905923763",
+        "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-19/2.10.0-nightly-2026-12-19.zip",
         "extra_assets": []
       }
     ],
@@ -20615,7 +20625,7 @@
     },
     {
       "name": "Applied-Energistics-2-Unofficial",
-      "latest_version": "rv3-beta-1108-GTNH",
+      "latest_version": "rv3-beta-1109-GTNH",
       "private": false,
       "versions": [
         {
@@ -30397,6 +30407,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-Unofficial/releases/assets/856567253",
           "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-Unofficial/releases/download/rv3-beta-1108-GTNH/appliedenergistics2-rv3-beta-1108-GTNH.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "rv3-beta-1109-GTNH",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Applied-Energistics-2-Unofficial/pull/1759\n* Sync Wireless Kit tooltips with configured keybinds by @suichanwa in https://github.com/GTNewHorizons/Applied-Energistics-2-Unofficial/pull/1758\n\n## New Contributors\n* @suichanwa made their first contribution in https://github.com/GTNewHorizons/Applied-Energistics-2-Unofficial/pull/1758\n\n**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-Unofficial/compare/rv3-beta-1108-GTNH...rv3-beta-1109-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-19T12:55:15+00:00",
+          "filename": "appliedenergistics2-rv3-beta-1109-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-Unofficial/releases/assets/905982230",
+          "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-Unofficial/releases/download/rv3-beta-1109-GTNH/appliedenergistics2-rv3-beta-1109-GTNH.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -31166,7 +31186,7 @@
     },
     {
       "name": "AspectRecipeIndex",
-      "latest_version": "1.2.10",
+      "latest_version": "1.2.11",
       "private": false,
       "versions": [
         {
@@ -31537,6 +31557,16 @@
           "filename": "aspectrecipeindex-1.2.10.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/AspectRecipeIndex/releases/assets/903013929",
           "browser_download_url": "https://github.com/GTNewHorizons/AspectRecipeIndex/releases/download/1.2.10/aspectrecipeindex-1.2.10.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.2.11",
+          "changelog": "## What's Changed\n* Add handler to see native clusters obtained from ores by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/31\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/AspectRecipeIndex/compare/1.2.10...1.2.11\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-19T12:38:41+00:00",
+          "filename": "aspectrecipeindex-1.2.11.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/AspectRecipeIndex/releases/assets/905925711",
+          "browser_download_url": "https://github.com/GTNewHorizons/AspectRecipeIndex/releases/download/1.2.11/aspectrecipeindex-1.2.11.jar",
           "extra_assets": []
         }
       ],
@@ -73731,7 +73761,7 @@
     },
     {
       "name": "GT5-Unofficial",
-      "latest_version": "5.09.55.87",
+      "latest_version": "5.09.55.88",
       "private": false,
       "versions": [
         {
@@ -102452,6 +102482,16 @@
           "filename": "gregtech-5.09.55.87.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/897769226",
           "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.87/gregtech-5.09.55.87.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.88",
+          "changelog": "## What's Changed\n* Validate multiblock inputs for subnet patterns by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9021\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.87...5.09.55.88\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-19T12:40:17+00:00",
+          "filename": "gregtech-5.09.55.88.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/905931143",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.88/gregtech-5.09.55.88.jar",
           "extra_assets": []
         }
       ],
@@ -162660,7 +162700,7 @@
     },
     {
       "name": "NotEnoughItems",
-      "latest_version": "2.9.32-GTNH",
+      "latest_version": "2.9.33-GTNH",
       "private": false,
       "versions": [
         {
@@ -168161,6 +168201,16 @@
           "filename": "NotEnoughItems-2.9.32-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/NotEnoughItems/releases/assets/881942431",
           "browser_download_url": "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/2.9.32-GTNH/NotEnoughItems-2.9.32-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.9.33-GTNH",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/NotEnoughItems/pull/1227\n* Support Controlling key modifiers for NEI hotkeys by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1228\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.9.32-GTNH...2.9.33-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-19T12:38:46+00:00",
+          "filename": "NotEnoughItems-2.9.33-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/NotEnoughItems/releases/assets/905925968",
+          "browser_download_url": "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/2.9.33-GTNH/NotEnoughItems-2.9.33-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -211310,6 +211360,6 @@
   ],
   "latest_experimental": 141,
   "latest_successful_experimental": 141,
-  "latest_daily": 898,
-  "latest_successful_daily": 898
+  "latest_daily": 899,
+  "latest_successful_daily": 899
 }

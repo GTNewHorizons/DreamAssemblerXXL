@@ -162,10 +162,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/AsieLib/pull/6 (0.8.0)
 
-# Updated - AspectRecipeIndex - 1.1.8 --> 1.2.10
-**Full Changelog**: https://github.com/GTNewHorizons/AspectRecipeIndex/compare/1.1.8...1.2.10
+# Updated - AspectRecipeIndex - 1.1.8 --> 1.2.11
+**Full Changelog**: https://github.com/GTNewHorizons/AspectRecipeIndex/compare/1.1.8...1.2.11
 
 ## What's Changed:
+>* Add handler to see native clusters obtained from ores by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/31 (1.2.11)
 >* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/28 (1.2.10)
 >* Fix https://github.com/GTNewHorizons/AspectRecipeIndex/issues/25 by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/29 (1.2.10)
 >* Add infernal furnace bonus item handler by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/30 (1.2.10)
@@ -720,10 +721,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23 (1.1.0)
 >* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24 (1.1.0)
 
-# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.87
-**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.87
+# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.88
+**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.88
 
 ## What's Changed:
+>* Validate multiblock inputs for subnet patterns by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9021 (5.09.55.88)
 >* Fix Cleanroom survival construction by @ABKQPO in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8852 (5.09.55.87)
 >* Support middle-click renaming on Stocking Input Bus filter slots by @suichanwa in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8999 (5.09.55.87)
 >* Let clicks pass between pipe parts when the pipe has covers by @AsgerJon in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8457 (5.09.55.87)
@@ -1556,10 +1558,12 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* Revert BM Dep by @UltraProdigy in https://github.com/GTNewHorizons/Nodal-Mechanics/pull/14 (1.4.0-GTNH)
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Nodal-Mechanics/pull/15 (1.4.0-GTNH)
 
-# Updated - NotEnoughItems - 2.8.178-GTNH --> 2.9.32-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.178-GTNH...2.9.32-GTNH
+# Updated - NotEnoughItems - 2.8.178-GTNH --> 2.9.33-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.178-GTNH...2.9.33-GTNH
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/NotEnoughItems/pull/1227 (2.9.33-GTNH)
+>* Support Controlling key modifiers for NEI hotkeys by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1228 (2.9.33-GTNH)
 >* Make GTNHLib optional for theme colors by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1224 (2.9.32-GTNH)
 >* Fix ghost potions taken from potion favorites slots by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1222 (2.9.31-GTNH)
 >* Fix ConcurrentModificationException in subset search filter by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1223 (2.9.31-GTNH)
