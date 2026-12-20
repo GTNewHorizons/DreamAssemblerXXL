@@ -1,7 +1,7 @@
 {
   "config": {
     "name": "GT-New-Horizons-Modpack",
-    "latest_version": "2.10.0-nightly-2026-12-19-04-pre",
+    "latest_version": "2.10.0-nightly-2026-12-20-pre",
     "needs_attention": false,
     "versions": [
       {
@@ -8752,6 +8752,16 @@
         "filename": "2.10.0-nightly-2026-12-19-04-pre.zip",
         "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/907773872",
         "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-19-04-pre/2.10.0-nightly-2026-12-19-04-pre.zip",
+        "extra_assets": []
+      },
+      {
+        "version_tag": "2.10.0-nightly-2026-12-20-pre",
+        "changelog": "",
+        "prerelease": false,
+        "tagged_at": "2026-12-20T00:20:54+00:00",
+        "filename": "2.10.0-nightly-2026-12-20-pre.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/908319757",
+        "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-20-pre/2.10.0-nightly-2026-12-20-pre.zip",
         "extra_assets": []
       }
     ],
@@ -73802,7 +73812,7 @@
     },
     {
       "name": "GT5-Unofficial",
-      "latest_version": "5.09.55.92-pre",
+      "latest_version": "5.09.55.95-pre",
       "needs_attention": false,
       "private": false,
       "versions": [
@@ -102575,6 +102585,36 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/907774029",
           "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.92-pre/gregtech-5.09.55.92-pre.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.93",
+          "changelog": "## What's Changed\n* Strip formatting codes without client-only method by @PopovNx in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9177\n\n## New Contributors\n* @PopovNx made their first contribution in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9177\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.91...5.09.55.93\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-19T23:50:58+00:00",
+          "filename": "gregtech-5.09.55.93.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/908227540",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.93/gregtech-5.09.55.93.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.94-pre",
+          "changelog": "## What's Changed\n* Strip formatting codes without client-only method by @PopovNx in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9177\n\n## New Contributors\n* @PopovNx made their first contribution in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9177\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.92-pre...5.09.55.94-pre\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-20T00:21:53+00:00",
+          "filename": "gregtech-5.09.55.94-pre.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/908322264",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.94-pre/gregtech-5.09.55.94-pre.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.95-pre",
+          "changelog": "**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.94-pre...5.09.55.95-pre\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-20T01:32:01+00:00",
+          "filename": "gregtech-5.09.55.95-pre.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/908534111",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.95-pre/gregtech-5.09.55.95-pre.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -130543,7 +130583,8 @@
     },
     {
       "name": "LiquidLogged",
-      "latest_version": "0.3.0",
+      "latest_version": "0.3.1",
+      "needs_attention": false,
       "private": false,
       "versions": [
         {
@@ -130644,6 +130685,16 @@
           "filename": "liquidlogged-0.3.0.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/LiquidLogged/releases/assets/885320255",
           "browser_download_url": "https://github.com/GTNewHorizons/LiquidLogged/releases/download/0.3.0/liquidlogged-0.3.0.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.3.1",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/LiquidLogged/pull/10\n* Fix server startup crash on Thermos by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/11\n\n## New Contributors\n* @UltraProdigy made their first contribution in https://github.com/GTNewHorizons/LiquidLogged/pull/10\n\n**Full Changelog**: https://github.com/GTNewHorizons/LiquidLogged/compare/0.3.0...0.3.1\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-19T23:49:03+00:00",
+          "filename": "liquidlogged-0.3.1.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/LiquidLogged/releases/assets/908222291",
+          "browser_download_url": "https://github.com/GTNewHorizons/LiquidLogged/releases/download/0.3.1/liquidlogged-0.3.1.jar",
           "extra_assets": []
         }
       ],
@@ -162856,7 +162907,7 @@
     },
     {
       "name": "NotEnoughItems",
-      "latest_version": "2.9.34-GTNH",
+      "latest_version": "2.9.35-GTNH",
       "needs_attention": false,
       "private": false,
       "versions": [
@@ -168378,6 +168429,16 @@
           "filename": "NotEnoughItems-2.9.34-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/NotEnoughItems/releases/assets/907188408",
           "browser_download_url": "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/2.9.34-GTNH/NotEnoughItems-2.9.34-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.9.35-GTNH",
+          "changelog": "## What's Changed\n* Fix recipe stacks hidden in recipe tooltips by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1233\n* Speed up recipe id ingredient matching by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1232\n* Avoid building the full recipe on every tooltip hover by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1234\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.9.34-GTNH...2.9.35-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-19T23:49:17+00:00",
+          "filename": "NotEnoughItems-2.9.35-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/NotEnoughItems/releases/assets/908222911",
+          "browser_download_url": "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/2.9.35-GTNH/NotEnoughItems-2.9.35-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -191360,7 +191421,7 @@
     },
     {
       "name": "Tempora",
-      "latest_version": "1.1.1",
+      "latest_version": "1.1.2",
       "needs_attention": false,
       "private": false,
       "versions": [
@@ -191422,6 +191483,16 @@
           "filename": "tempora-1.1.1.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Tempora/releases/assets/907710471",
           "browser_download_url": "https://github.com/GTNewHorizons/Tempora/releases/download/1.1.1/tempora-1.1.1.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.1.2",
+          "changelog": "**Full Changelog**: https://github.com/GTNewHorizons/Tempora/compare/1.1.1...1.1.2\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-19T23:55:56+00:00",
+          "filename": "tempora-1.1.2.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Tempora/releases/assets/908241616",
+          "browser_download_url": "https://github.com/GTNewHorizons/Tempora/releases/download/1.1.2/tempora-1.1.2.jar",
           "extra_assets": []
         }
       ],
