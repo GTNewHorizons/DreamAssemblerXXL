@@ -52,11 +52,17 @@
 ## What's Changed:
 >* Patch trophies looking broken on texture packs by @Connor-Colenso in https://github.com/GTNewHorizons/Amazing-Trophies/pull/33 (1.5.1)
 
-# Updated - Angelica - 2.2.53 --> 2.2.56
+# Updated - Angelica - 2.2.53 --> 2.2.57
 Mod is client-side only.
-**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.53...2.2.56
+**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.53...2.2.57
 
 ## What's Changed:
+>* fix(lightmap): no world lightmap on HUD items by @leagris in https://github.com/GTNewHorizons/Angelica/pull/2423 (2.2.57)
+>* Bring shader pack uniforms in line with modern Iris by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2424 (2.2.57)
+>* Add KosmicKrisp for Vulkan on macOS by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2425 (2.2.57)
+>* Honor shader pack culling and shadow blend settings by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2426 (2.2.57)
+>* Support particle.properties in shader packs by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2427 (2.2.57)
+>* Replace SDL GPU checks with per-feature backend capabilities by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2428 (2.2.57)
 >* fix remaps in MixinRendererLivingEntity by @Alexdoru in https://github.com/GTNewHorizons/Angelica/pull/2420 (2.2.56)
 >* Add APIs for structure rendering by @Connor-Colenso in https://github.com/GTNewHorizons/Angelica/pull/2377 (2.2.56)
 >* Fix incorrect block face culling in third person by @Vaneyk1973 in https://github.com/GTNewHorizons/Angelica/pull/2421 (2.2.56)
@@ -79,10 +85,11 @@ Mod is client-side only.
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# New Mod - Applied-Energistics-2-NH:1.0.27
-**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.0...1.0.27
+# New Mod - Applied-Energistics-2-NH:1.0.28
+**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.0...1.0.28
 
 ## What's Changed:
+>* Sync Wireless Kit tooltips with configured keybinds by @suichanwa in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/107 (1.0.28)
 >* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/105 (1.0.27)
 >* Resolve shared pattern targets through subnet storage buses by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/103 (1.0.27)
 >* Find pattern targets through subnet storage buses by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/94 (1.0.26)
@@ -721,10 +728,14 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23 (1.1.0)
 >* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24 (1.1.0)
 
-# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.88
-**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.88
+# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.96
+**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.96
 
 ## What's Changed:
+>* Wireless EU LSC misc fixes by @Connor-Colenso in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9179 (5.09.55.96)
+>* Strip formatting codes without client-only method by @PopovNx in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9177 (5.09.55.93)
+>* bug fix of #8951 by @Sanduhr32 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9176 (5.09.55.91)
+>* allow LSC wireless mode to be copied and warning suppressed per config by @Sanduhr32 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8951 (5.09.55.89)
 >* Validate multiblock inputs for subnet patterns by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9021 (5.09.55.88)
 >* Fix Cleanroom survival construction by @ABKQPO in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8852 (5.09.55.87)
 >* Support middle-click renaming on Stocking Input Bus filter slots by @suichanwa in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8999 (5.09.55.87)
@@ -1285,10 +1296,12 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# New Mod - LiquidLogged:0.3.0
-**Full Changelog**: https://github.com/GTNewHorizons/LiquidLogged/compare/0.1.1...0.3.0
+# New Mod - LiquidLogged:0.3.1
+**Full Changelog**: https://github.com/GTNewHorizons/LiquidLogged/compare/0.1.1...0.3.1
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/LiquidLogged/pull/10 (0.3.1)
+>* Fix server startup crash on Thermos by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/11 (0.3.1)
 >* Keep water levels when placing blocks by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/8 (0.3.0)
 >* Fix water bypassing evaporation when filling blocks in the Nether by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/9 (0.2.7)
 >* Let water flow through supported blocks by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/6 (0.2.6)
@@ -1298,10 +1311,13 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* Remove piston fluid carrying to match vanilla and fix EFR crash by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/2 (0.2.2)
 >* Don't crash when another mod overwrites BlockPistonBase methods by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/1 (0.2.1)
 
-# Updated - LittleTiles - 1.6.67 --> 1.7.15
-**Full Changelog**: https://github.com/GTNewHorizons/LittleTiles/compare/1.6.67...1.7.15
+# Updated - LittleTiles - 1.6.67 --> 1.7.16
+**Full Changelog**: https://github.com/GTNewHorizons/LittleTiles/compare/1.6.67...1.7.16
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/LittleTiles/pull/296 (1.7.16)
+>* Don't trust mods on canRenderInPass, check return value of rendering by @DarkShadow44 in https://github.com/GTNewHorizons/LittleTiles/pull/292 (1.7.16)
+>* Set recipe stacksize to 1 by @DarkShadow44 in https://github.com/GTNewHorizons/LittleTiles/pull/294 (1.7.16)
 >* Refactor: Remove loadedTile and try/catch blocks by @DarkShadow44 in https://github.com/GTNewHorizons/LittleTiles/pull/245 (1.7.15)
 >* Add modes/alignment to tiles/recipe as well by @DarkShadow44 in https://github.com/GTNewHorizons/LittleTiles/pull/243 (1.7.14)
 >* Performance optimizations for antimeshes by @DarkShadow44 in https://github.com/GTNewHorizons/LittleTiles/pull/244 (1.7.14)
@@ -1502,10 +1518,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Add image of BlayTheNinth giving permission to continue development by @koolkrafter5 in https://github.com/GTNewHorizons/NetherPortalFix/pull/2 (1.5.0)
 
-# Updated - NewHorizonsCoreMod - 2.9.108 --> 2.10.26
-**Full Changelog**: https://github.com/GTNewHorizons/NewHorizonsCoreMod/compare/2.9.108...2.10.26
+# Updated - NewHorizonsCoreMod - 2.9.108 --> 2.10.28
+**Full Changelog**: https://github.com/GTNewHorizons/NewHorizonsCoreMod/compare/2.9.108...2.10.28
 
 ## What's Changed:
+>* Add programmed circuit 2 to the chest assembler recipe to fix recipe conflict by @shironakoushi in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2076 (2.10.28)
 >* Update Label Test Workflows by @nh-labelbot[bot] in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2092 (2.10.26)
 >* Finish removing Industrial Credits by @Nikolay-Sitnikov in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2091 (2.10.26)
 >* revert optical circuit nerf by @chrombread in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2083 (2.10.25)
@@ -1558,10 +1575,15 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* Revert BM Dep by @UltraProdigy in https://github.com/GTNewHorizons/Nodal-Mechanics/pull/14 (1.4.0-GTNH)
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Nodal-Mechanics/pull/15 (1.4.0-GTNH)
 
-# Updated - NotEnoughItems - 2.8.178-GTNH --> 2.9.33-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.178-GTNH...2.9.33-GTNH
+# Updated - NotEnoughItems - 2.8.178-GTNH --> 2.9.35-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.178-GTNH...2.9.35-GTNH
 
 ## What's Changed:
+>* Fix recipe stacks hidden in recipe tooltips by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1233 (2.9.35-GTNH)
+>* Speed up recipe id ingredient matching by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1232 (2.9.35-GTNH)
+>* Avoid building the full recipe on every tooltip hover by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1234 (2.9.35-GTNH)
+>* Skip drawing recipe stacks outside the scroll area by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1230 (2.9.34-GTNH)
+>* Add tokens to InformationHandler by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1231 (2.9.34-GTNH)
 >* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/NotEnoughItems/pull/1227 (2.9.33-GTNH)
 >* Support Controlling key modifiers for NEI hotkeys by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1228 (2.9.33-GTNH)
 >* Make GTNHLib optional for theme colors by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1224 (2.9.32-GTNH)
@@ -1875,10 +1897,12 @@ Mod is client-side only.
 >* Add lang key for the placed sleeping bag block by @sivaDog in https://github.com/GTNewHorizons/SleepingBags/pull/9 (0.4.1)
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/SleepingBags/pull/8 (0.4.0)
 
-# Updated - SpecialMobs - 3.7.10 --> 3.8.2
-**Full Changelog**: https://github.com/GTNewHorizons/SpecialMobs/compare/3.7.10...3.8.2
+# Updated - SpecialMobs - 3.7.10 --> 3.8.3
+**Full Changelog**: https://github.com/GTNewHorizons/SpecialMobs/compare/3.7.10...3.8.3
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/SpecialMobs/pull/44 (3.8.3)
+>* Fix CME crash when attacking the zombie/skeleton by @czqwq in https://github.com/GTNewHorizons/SpecialMobs/pull/43 (3.8.3)
 >* Fix data migration of old immune potion array by @Alexdoru in https://github.com/GTNewHorizons/SpecialMobs/pull/42 (3.8.2)
 >* Update GTNH build scripts to latest version by @glektarssza in https://github.com/GTNewHorizons/SpecialMobs/pull/39 (3.8.1)
 >* Fix hungry mob crash when food containers hold non-food items by @Moraquui in https://github.com/GTNewHorizons/SpecialMobs/pull/38 (3.8.0)
@@ -1964,8 +1988,8 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* Nest a task under another by dragging, unnest from right-click menu by @Eldrinn-Elantey in https://github.com/GTNewHorizons/TaskNH/pull/56 (0.15.0)
 >* Delete tasks from the right-click menu with a confirmation click by @Eldrinn-Elantey in https://github.com/GTNewHorizons/TaskNH/pull/57 (0.15.0)
 
-# New Mod - Tempora:1.1.0
-**Full Changelog**: https://github.com/GTNewHorizons/Tempora/compare/1.0.0...1.1.0
+# New Mod - Tempora:1.1.2
+**Full Changelog**: https://github.com/GTNewHorizons/Tempora/compare/1.0.0...1.1.2
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
@@ -2223,10 +2247,11 @@ Mod is client-side only.
 ## What's Changed:
 >* Fix Russian localization for Iron Chest items by @Eldrinn-Elantey in https://github.com/GTNewHorizons/ironchest/pull/41 (6.2.0)
 
-# Updated - lwjgl3ify - 3.1.0 --> 3.1.1
-**Full Changelog**: https://github.com/GTNewHorizons/lwjgl3ify/compare/3.1.0...3.1.1
+# Updated - lwjgl3ify - 3.1.0 --> 3.1.2
+**Full Changelog**: https://github.com/GTNewHorizons/lwjgl3ify/compare/3.1.0...3.1.2
 
 ## What's Changed:
+>* Fix numpad digit input with Num Lock enabled by @Eldrinn-Elantey in https://github.com/GTNewHorizons/lwjgl3ify/pull/409 (3.1.2)
 >* Fix IME candidate window position for text fields by @sivaDog in https://github.com/GTNewHorizons/lwjgl3ify/pull/399 (3.1.1)
 
 # Updated - nei-custom-diagram - 1.8.38 --> 1.9.3
