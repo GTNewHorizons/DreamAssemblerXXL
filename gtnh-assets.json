@@ -73822,7 +73822,7 @@
     },
     {
       "name": "GT5-Unofficial",
-      "latest_version": "5.09.55.96",
+      "latest_version": "5.09.55.97",
       "needs_attention": false,
       "private": false,
       "versions": [
@@ -102634,6 +102634,16 @@
           "filename": "gregtech-5.09.55.96.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/908769710",
           "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.96/gregtech-5.09.55.96.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.97",
+          "changelog": "## What's Changed\n* Remove `PacketTeleportPlayer` & Teleportation Cleanup by @Nikolay-Sitnikov in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9182\n* Fix a NullPointerException when rendering flasks with missing fluid icons by @Vaneyk1973 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9173\n* Fix tooltip and remove glass channel by @GreatBrandon in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9160\n* Variable horizons recipe compat by @GDCloudstrike in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9181\n* Show vis buffers in Vis-Regulated Maintenance Hatch info by @PopovNx in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9178\n\n## New Contributors\n* @Vaneyk1973 made their first contribution in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9173\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.96...5.09.55.97\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-20T12:02:48+00:00",
+          "filename": "gregtech-5.09.55.97.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/910473870",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.97/gregtech-5.09.55.97.jar",
           "extra_assets": []
         }
       ],
@@ -138733,7 +138743,7 @@
     },
     {
       "name": "MatterManipulator",
-      "latest_version": "0.2.12-GTNH",
+      "latest_version": "0.2.13-GTNH",
       "private": false,
       "versions": [
         {
@@ -140064,6 +140074,16 @@
           "filename": "matter-manipulator-0.2.12-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/MatterManipulator/releases/assets/887165869",
           "browser_download_url": "https://github.com/GTNewHorizons/MatterManipulator/releases/download/0.2.12-GTNH/matter-manipulator-0.2.12-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.2.13-GTNH",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/MatterManipulator/pull/161\n* Allow undoing last bend in cable mode with Reset Coords hotkey by @suichanwa in https://github.com/GTNewHorizons/MatterManipulator/pull/162\n\n## New Contributors\n* @suichanwa made their first contribution in https://github.com/GTNewHorizons/MatterManipulator/pull/162\n\n**Full Changelog**: https://github.com/GTNewHorizons/MatterManipulator/compare/0.2.12-GTNH...0.2.13-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-20T12:01:08+00:00",
+          "filename": "matter-manipulator-0.2.13-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/MatterManipulator/releases/assets/910467737",
+          "browser_download_url": "https://github.com/GTNewHorizons/MatterManipulator/releases/download/0.2.13-GTNH/matter-manipulator-0.2.13-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -204032,7 +204052,7 @@
     },
     {
       "name": "UtilitiesInExcess",
-      "latest_version": "1.0.1",
+      "latest_version": "1.0.2",
       "private": false,
       "versions": [
         {
@@ -204073,6 +204093,16 @@
           "filename": "utilitiesinexcess-1.0.1.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/UtilitiesInExcess/releases/assets/906190211",
           "browser_download_url": "https://github.com/GTNewHorizons/UtilitiesInExcess/releases/download/1.0.1/utilitiesinexcess-1.0.1.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.2",
+          "changelog": "## What's Changed\n* Fix spike incompatibility with battlegear by @FourIsTheNumber in https://github.com/GTNewHorizons/UtilitiesInExcess/pull/339\n* add ja_JP by @erialsan in https://github.com/GTNewHorizons/UtilitiesInExcess/pull/342\n* Write to a new image rather than the original when building greyscaled colored blocks by @FourIsTheNumber in https://github.com/GTNewHorizons/UtilitiesInExcess/pull/341\n* Numeric/fluid formatting + some translation issues and minor cleaning by @Connor-Colenso in https://github.com/GTNewHorizons/UtilitiesInExcess/pull/340\n\n## New Contributors\n* @erialsan made their first contribution in https://github.com/GTNewHorizons/UtilitiesInExcess/pull/342\n* @Connor-Colenso made their first contribution in https://github.com/GTNewHorizons/UtilitiesInExcess/pull/340\n\n**Full Changelog**: https://github.com/GTNewHorizons/UtilitiesInExcess/compare/1.0.1...1.0.2\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-20T12:08:51+00:00",
+          "filename": "utilitiesinexcess-1.0.2.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/UtilitiesInExcess/releases/assets/910496977",
+          "browser_download_url": "https://github.com/GTNewHorizons/UtilitiesInExcess/releases/download/1.0.2/utilitiesinexcess-1.0.2.jar",
           "extra_assets": []
         }
       ],
@@ -211710,6 +211740,6 @@
   ],
   "latest_experimental": 144,
   "latest_successful_experimental": 144,
-  "latest_daily": 902,
-  "latest_successful_daily": 902
+  "latest_daily": 905,
+  "latest_successful_daily": 905
 }

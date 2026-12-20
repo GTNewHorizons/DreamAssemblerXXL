@@ -728,10 +728,15 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23 (1.1.0)
 >* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24 (1.1.0)
 
-# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.96
-**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.96
+# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.97
+**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.97
 
 ## What's Changed:
+>* Remove `PacketTeleportPlayer` & Teleportation Cleanup by @Nikolay-Sitnikov in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9182 (5.09.55.97)
+>* Fix a NullPointerException when rendering flasks with missing fluid icons by @Vaneyk1973 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9173 (5.09.55.97)
+>* Fix tooltip and remove glass channel by @GreatBrandon in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9160 (5.09.55.97)
+>* Variable horizons recipe compat by @GDCloudstrike in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9181 (5.09.55.97)
+>* Show vis buffers in Vis-Regulated Maintenance Hatch info by @PopovNx in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9178 (5.09.55.97)
 >* Wireless EU LSC misc fixes by @Connor-Colenso in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9179 (5.09.55.96)
 >* Strip formatting codes without client-only method by @PopovNx in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9177 (5.09.55.93)
 >* bug fix of #8951 by @Sanduhr32 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9176 (5.09.55.91)
@@ -1396,10 +1401,12 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Add ability to override metadata for MultiItemBlock localization string by @tiffit in https://github.com/GTNewHorizons/Mantle/pull/13 (0.6.0)
 
-# Updated - MatterManipulator - 0.1.79-GTNH --> 0.2.12-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/MatterManipulator/compare/0.1.79-GTNH...0.2.12-GTNH
+# Updated - MatterManipulator - 0.1.79-GTNH --> 0.2.13-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/MatterManipulator/compare/0.1.79-GTNH...0.2.13-GTNH
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/MatterManipulator/pull/161 (0.2.13-GTNH)
+>* Allow undoing last bend in cable mode with Reset Coords hotkey by @suichanwa in https://github.com/GTNewHorizons/MatterManipulator/pull/162 (0.2.13-GTNH)
 >* Build the uplink scanner line as a chat component by @Connor-Colenso in https://github.com/GTNewHorizons/MatterManipulator/pull/158 (0.2.12-GTNH)
 >* Fix AE2 dep by @Azusfin in https://github.com/GTNewHorizons/MatterManipulator/pull/149 (0.2.11-GTNH)
 >* Bump OC dep by @Azusfin in https://github.com/GTNewHorizons/MatterManipulator/pull/150 (0.2.11-GTNH)
