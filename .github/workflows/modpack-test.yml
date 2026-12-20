@@ -228,10 +228,10 @@ jobs:
         working-directory: ${{ env.WORK_DIR }}
         run: |
           set -euo pipefail
-          curl -sSL -o horizonqa-0.14.1.jar https://github.com/GTNewHorizons/Horizon-QA/releases/download/0.14.1/horizonqa-0.14.1.jar
-          echo "9544eb68e35cbd93b77174faab02673f9c46d2eec5c96a2f4a5cf173861b3f65  horizonqa-0.14.1.jar" | sha256sum -c -
-          cp -v horizonqa-0.14.1.jar ${{ env.WORK_DIR }}/client/.minecraft/mods/
-          cp -v horizonqa-0.14.1.jar ${{ env.WORK_DIR }}/server/mods/
+          curl -sSL -o horizonqa-0.15.1.jar https://github.com/GTNewHorizons/Horizon-QA/releases/download/0.15.1/horizonqa-0.15.1.jar
+          echo "8e3e4f8930928a0c6a88f12c8102c07f1807b4f0c1f2b48d54227b6f8d232fda  horizonqa-0.15.1.jar" | sha256sum -c -
+          cp -v horizonqa-0.15.1.jar ${{ env.WORK_DIR }}/client/.minecraft/mods/
+          cp -v horizonqa-0.15.1.jar ${{ env.WORK_DIR }}/server/mods/
 
       - name: Start server
         id: start-server
