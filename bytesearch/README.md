@@ -2,7 +2,7 @@
 
 The daily build (`.github/workflows/daily-modpack-build.yml`) builds a [ByteSearch](https://github.com/GTNewHorizons/ByteSearch) index of the
 Java 17-26 client pack and uploads it as the `bytesearch-index` artifact of the run (`gtnh-daily.bsindex` + the info JSON
-`gtnh-daily-index.json`). Mod repositories download it from the latest successful daily run to check their PRs for linkage errors
+`gtnh-daily-index.json`). Mod repositories download it from the latest successful daily run with an index to check their PRs for linkage errors
 against the rest of the pack.
 
 All steps continue on error, so a ByteSearch problem never fails the daily build.
