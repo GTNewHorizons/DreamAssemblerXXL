@@ -291,7 +291,7 @@ jobs:
           if-no-files-found: error
 
       - name: "ByteSearch: clean up"
-        if: !cancelled() && steps.release-changes.outputs.unchanged != 'true'
+        if: ${{ !cancelled() && steps.release-changes.outputs.unchanged != 'true' }}
         continue-on-error: true
         shell: bash
         run: rm -rf "$RUNNER_TEMP/bytesearch" "$RUNNER_TEMP/bytesearch-platform"
