@@ -1,8 +1,8 @@
 {
   "version": "previous_experimental",
-  "last_version": "2.9.3",
-  "last_updated": "2026-12-19T18:47:06.130285+00:00",
-  "config": "2.10.0-nightly-2026-12-19",
+  "last_version": "previous_experimental",
+  "last_updated": "2026-12-19T21:30:30.243747+00:00",
+  "config": "2.10.0-nightly-2026-12-19-04-pre",
   "github_mods": {
     "AdventureBackpack2": {
       "version": "1.5.4-GTNH",
@@ -201,7 +201,7 @@
       "side": "BOTH"
     },
     "GT5-Unofficial": {
-      "version": "5.09.55.88",
+      "version": "5.09.55.92-pre",
       "side": "BOTH"
     },
     "GTNH-TC-Wands": {
@@ -265,7 +265,7 @@
       "side": "BOTH"
     },
     "LittleTiles": {
-      "version": "1.7.15",
+      "version": "1.7.16",
       "side": "BOTH"
     },
     "LogisticsPipes": {
@@ -325,7 +325,7 @@
       "side": "BOTH"
     },
     "NewHorizonsCoreMod": {
-      "version": "2.10.26",
+      "version": "2.10.29-pre",
       "side": "BOTH"
     },
     "Nodal-Mechanics": {
@@ -333,7 +333,7 @@
       "side": "BOTH"
     },
     "NotEnoughItems": {
-      "version": "2.9.33-GTNH",
+      "version": "2.9.34-GTNH",
       "side": "BOTH"
     },
     "Nuclear-Control": {
@@ -425,7 +425,7 @@
       "side": "BOTH"
     },
     "SpecialMobs": {
-      "version": "3.8.2",
+      "version": "3.8.3",
       "side": "BOTH"
     },
     "Steve-s-Factory-Manager": {
@@ -637,7 +637,7 @@
       "side": "BOTH"
     },
     "lwjgl3ify": {
-      "version": "3.1.1",
+      "version": "3.1.2",
       "side": "BOTH_JAVA9"
     },
     "amunra": {
@@ -833,7 +833,7 @@
       "side": "BOTH"
     },
     "Applied-Energistics-2-NH": {
-      "version": "1.0.27",
+      "version": "1.0.28",
       "side": "BOTH"
     },
     "Dashboard": {
@@ -849,7 +849,7 @@
       "side": "CLIENT"
     },
     "Tempora": {
-      "version": "1.1.0",
+      "version": "1.1.1",
       "side": "BOTH"
     },
     "Nei-Recipe-Panels": {
@@ -861,7 +861,7 @@
       "side": "BOTH"
     },
     "Salis-Arcana": {
-      "version": "1.1.72-GTNH",
+      "version": "1.1.74-GTNH",
       "side": "BOTH"
     },
     "UtilitiesInExcess": {
