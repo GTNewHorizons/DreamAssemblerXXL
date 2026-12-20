@@ -724,10 +724,12 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23 (1.1.0)
 >* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24 (1.1.0)
 
-# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.92-pre
-**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.92-pre
+# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.95-pre
+**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.95-pre
 
 ## What's Changed:
+>* Strip formatting codes without client-only method by @PopovNx in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9177 (5.09.55.94-pre)
+>* Strip formatting codes without client-only method by @PopovNx in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9177 (5.09.55.93)
 >* bug fix of #8951 by @Sanduhr32 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9176 (5.09.55.92-pre)
 >* bug fix of #8951 by @Sanduhr32 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9176 (5.09.55.91)
 >* allow LSC wireless mode to be copied and warning suppressed per config by @Sanduhr32 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8951 (5.09.55.89)
@@ -1291,10 +1293,12 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# New Mod - LiquidLogged:0.3.0
-**Full Changelog**: https://github.com/GTNewHorizons/LiquidLogged/compare/0.1.1...0.3.0
+# New Mod - LiquidLogged:0.3.1
+**Full Changelog**: https://github.com/GTNewHorizons/LiquidLogged/compare/0.1.1...0.3.1
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/LiquidLogged/pull/10 (0.3.1)
+>* Fix server startup crash on Thermos by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/11 (0.3.1)
 >* Keep water levels when placing blocks by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/8 (0.3.0)
 >* Fix water bypassing evaporation when filling blocks in the Nether by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/9 (0.2.7)
 >* Let water flow through supported blocks by @Eldrinn-Elantey in https://github.com/GTNewHorizons/LiquidLogged/pull/6 (0.2.6)
@@ -1569,10 +1573,13 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* Revert BM Dep by @UltraProdigy in https://github.com/GTNewHorizons/Nodal-Mechanics/pull/14 (1.4.0-GTNH)
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Nodal-Mechanics/pull/15 (1.4.0-GTNH)
 
-# Updated - NotEnoughItems - 2.8.178-GTNH --> 2.9.34-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.178-GTNH...2.9.34-GTNH
+# Updated - NotEnoughItems - 2.8.178-GTNH --> 2.9.35-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.178-GTNH...2.9.35-GTNH
 
 ## What's Changed:
+>* Fix recipe stacks hidden in recipe tooltips by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1233 (2.9.35-GTNH)
+>* Speed up recipe id ingredient matching by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1232 (2.9.35-GTNH)
+>* Avoid building the full recipe on every tooltip hover by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1234 (2.9.35-GTNH)
 >* Skip drawing recipe stacks outside the scroll area by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1230 (2.9.34-GTNH)
 >* Add tokens to InformationHandler by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1231 (2.9.34-GTNH)
 >* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/NotEnoughItems/pull/1227 (2.9.33-GTNH)
@@ -1979,8 +1986,8 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* Nest a task under another by dragging, unnest from right-click menu by @Eldrinn-Elantey in https://github.com/GTNewHorizons/TaskNH/pull/56 (0.15.0)
 >* Delete tasks from the right-click menu with a confirmation click by @Eldrinn-Elantey in https://github.com/GTNewHorizons/TaskNH/pull/57 (0.15.0)
 
-# New Mod - Tempora:1.1.1
-**Full Changelog**: https://github.com/GTNewHorizons/Tempora/commits/1.1.1/compare/1.0.0...1.1.1
+# New Mod - Tempora:1.1.2
+**Full Changelog**: https://github.com/GTNewHorizons/Tempora/compare/1.0.0...1.1.2
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
