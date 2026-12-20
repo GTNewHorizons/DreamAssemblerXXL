@@ -203,7 +203,7 @@ jobs:
           echo "BYTESEARCH_WORK=$work" >> "$GITHUB_ENV"
           echo "BYTESEARCH_MODS=$mods_dir" >> "$GITHUB_ENV"
 
-      # Java 25: RetroFuturaGradle 2.0.4 needs it to run, and ByteSearch reads JDK classes from the running JVM.
+      # Java 26: RetroFuturaGradle 2.0.4 needs 25 to run, and ByteSearch reads JDK classes from the running JVM.
       - name: "ByteSearch: set up Java"
         id: bytesearch-java
         if: steps.bytesearch-mods.outcome == 'success'
@@ -211,7 +211,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 25
+          java-version: 26
 
       # Minecraft + Forge never change, so the platform jars are built once and kept in the cache, never published.
       - name: "ByteSearch: restore platform classes"
@@ -291,7 +291,7 @@ jobs:
           if-no-files-found: error
 
       - name: "ByteSearch: clean up"
-        if: always() && steps.release-changes.outputs.unchanged != 'true'
+        if: !cancelled() && steps.release-changes.outputs.unchanged != 'true'
         continue-on-error: true
         shell: bash
         run: rm -rf "$RUNNER_TEMP/bytesearch" "$RUNNER_TEMP/bytesearch-platform"
