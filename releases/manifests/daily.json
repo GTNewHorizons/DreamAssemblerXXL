@@ -1,7 +1,7 @@
 {
   "version": "daily",
   "last_version": "previous_daily",
-  "last_updated": "2026-12-20T12:30:49.145483+00:00",
+  "last_updated": "2026-12-20T15:47:53.037283+00:00",
   "config": "2.10.0-nightly-2026-12-19-03",
   "github_mods": {
     "AdventureBackpack2": {
@@ -862,6 +862,10 @@
     },
     "Salis-Arcana": {
       "version": "1.1.74-GTNH",
+      "side": "BOTH"
+    },
+    "sparkNH": {
+      "version": "1.0.5",
       "side": "BOTH"
     }
   },
