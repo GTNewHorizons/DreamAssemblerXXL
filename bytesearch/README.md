@@ -41,23 +41,22 @@ names**. No published jar has that:
 - RetroFuturaGradle's `srg_merged_minecraft.jar` is SRG-named but unpatched, and `recompiled_minecraft-1.7.10.jar` is patched but
   MCP-named and recompiled from decompiled source.
 
-`platform/build.gradle.kts` rebuilds what Forge does at runtime, using RetroFuturaGradle (RFG) for the downloads and remapping:
+`platform/build.gradle.kts` rebuilds what Forge does at runtime with RetroFuturaGradle (RFG) tasks:
 
-1. `binpatchClient` / `binpatchServer`: apply the universal jar's `binpatch/client` and `binpatch/server` patches to Mojang's
-   `client.jar` / `server.jar` (checksums are verified), and add every class of the universal jar.
-2. `mergePatchedSidedJars`: merge both sides with RFG's `MergeSidedJarsTask` (MCP's merge config).
-3. `srgifyBinpatchedJar` (RFG's task, reconfigured to stop at SRG names instead of going on to MCP names): remap notch to SRG and
-   apply Forge's own access transformers (`fml_at.cfg`, `forge_at.cfg`), as Forge does at runtime.
-4. `platformJars`: copies the result (`minecraft-1.7.10-forge-10.13.4.1614-srg.jar`) and Minecraft's and Forge's libraries
-   (guava, netty, lwjgl 2, launchwrapper, …) into `build/platform/`.
+1. `binaryPatchClientJar` / `binaryPatchServerJar`: apply the universal jar's `binpatch/client` and `binpatch/server` patches to
+   Mojang's `client.jar` / `server.jar` (checksums are verified), and add every class of the universal jar.
+2. `installBinaryPatchedVersion`: merge both sides (MCP's merge config).
+3. `srgifyBinpatchedJar`: remap notch to SRG names and apply Forge's own access transformers (`fml_at.cfg`, `forge_at.cfg`), as Forge
+   does at runtime.
+4. `platformJars` (defined in `build.gradle.kts`): copies the result (`minecraft-1.7.10-forge-10.13.4.1614-srg.jar`) and Minecraft's
+   and Forge's libraries (guava, netty, lwjgl 2, launchwrapper, …) into `build/platform/`.
 
-RFG's own `installBinaryPatchedVersion` isn't used: in RFG 2.0.4 it fails (the unpacked patch jar is read back before it's finished),
-discards the patched bytes, and uses userdev's devbinpatches, whose checksums don't match RFG's merged jar.
+Steps 1-3 need RFG `2.0.10` or later; earlier versions have broken versions of these tasks.
 
 Minecraft classes are only cached, never published.
 
-To build the platform locally (Java 25 needed, RFG 2.0.4 runs on Java 25 only): `gradle -p bytesearch/platform platformJars`
-with Gradle 9.4.
+To build the platform locally (Java 25 needed, RFG runs on Java 25 only): `gradle -p bytesearch/platform platformJars` with
+Gradle 9.4.
 
 ## Limitations
 
