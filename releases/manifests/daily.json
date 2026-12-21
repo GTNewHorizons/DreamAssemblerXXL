@@ -1,7 +1,7 @@
 {
   "version": "daily",
   "last_version": "previous_daily",
-  "last_updated": "2026-12-20T15:47:53.037283+00:00",
+  "last_updated": "2026-12-21T10:55:12.840720+00:00",
   "config": "2.10.0-nightly-2026-12-19-03",
   "github_mods": {
     "AdventureBackpack2": {
@@ -181,7 +181,7 @@
       "side": "BOTH"
     },
     "ForgeMultipart": {
-      "version": "2.0.1",
+      "version": "2.0.3",
       "side": "BOTH"
     },
     "Gadomancy": {
@@ -325,7 +325,7 @@
       "side": "BOTH"
     },
     "NewHorizonsCoreMod": {
-      "version": "2.10.28",
+      "version": "2.10.30",
       "side": "BOTH"
     },
     "Nodal-Mechanics": {
@@ -353,7 +353,7 @@
       "side": "BOTH"
     },
     "OpenComputers": {
-      "version": "1.13.5-GTNH",
+      "version": "1.13.6-GTNH",
       "side": "BOTH"
     },
     "OpenModsLib": {
@@ -681,7 +681,7 @@
       "side": "BOTH"
     },
     "Angelica": {
-      "version": "2.2.57",
+      "version": "2.2.59",
       "side": "CLIENT"
     },
     "AkashicTome": {
