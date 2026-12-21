@@ -12,7 +12,6 @@
 > * NotEnoughEnergistics
 > * ThaumicEnergistics
 > * WirelessCraftingTerminal
-> * sparkNH
 # Updated - AFSU - 1.3.2-GTNH --> 1.4.1-GTNH
 **Full Changelog**: https://github.com/GTNewHorizons/AFSU/compare/1.3.2-GTNH...1.4.1-GTNH
 
@@ -52,11 +51,17 @@
 ## What's Changed:
 >* Patch trophies looking broken on texture packs by @Connor-Colenso in https://github.com/GTNewHorizons/Amazing-Trophies/pull/33 (1.5.1)
 
-# Updated - Angelica - 2.2.53 --> 2.2.57
+# Updated - Angelica - 2.2.53 --> 2.2.59
 Mod is client-side only.
-**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.53...2.2.57
+**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.53...2.2.59
 
 ## What's Changed:
+>* Let shader packs texture Distant Horizons terrain by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2435 (2.2.59)
+>* Fix shader pack compile failures, LabPBR mipmaps and turning shaders off with a missing pack by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2436 (2.2.59)
+>* Extract the SPIR-V shader pipeline into a shared module by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2430 (2.2.58)
+>* Report Iris version 1.10.5 and implement related required features by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2431 (2.2.58)
+>* Add chunk fade-in, shader pack error screens and Eclipse fixes by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2432 (2.2.58)
+>* Fix clouds covering rain and snow in shader packs by drawing weather after the pack's cloud passes, as Iris does by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2434 (2.2.58)
 >* fix(lightmap): no world lightmap on HUD items by @leagris in https://github.com/GTNewHorizons/Angelica/pull/2423 (2.2.57)
 >* Bring shader pack uniforms in line with modern Iris by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2424 (2.2.57)
 >* Add KosmicKrisp for Vulkan on macOS by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2425 (2.2.57)
@@ -687,10 +692,13 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix(render): glinting bee item by @leagris in https://github.com/GTNewHorizons/ForestryMC/pull/141 (4.12.1)
 >* Fix other-language block names showing as unlocalized .name keys by @sivaDog in https://github.com/GTNewHorizons/ForestryMC/pull/132 (4.12.0)
 
-# Updated - ForgeMultipart - 1.7.18 --> 2.0.1
-**Full Changelog**: https://github.com/GTNewHorizons/ForgeMultipart/compare/1.7.18...2.0.1
+# Updated - ForgeMultipart - 1.7.18 --> 2.0.3
+**Full Changelog**: https://github.com/GTNewHorizons/ForgeMultipart/compare/1.7.18...2.0.3
 
 ## What's Changed:
+>* Make color rendering meta-sensitive by @FourIsTheNumber in https://github.com/GTNewHorizons/ForgeMultipart/pull/71 (2.0.3)
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/ForgeMultipart/pull/66 (2.0.2)
+>* Mark client-typed members with SideOnly(CLIENT) by @Algent in https://github.com/GTNewHorizons/ForgeMultipart/pull/67 (2.0.2)
 >* Follow up to java port #59 by @Algent in https://github.com/GTNewHorizons/ForgeMultipart/pull/64 (2.0.1)
 >* [Target 2.10+] Port ForgeMultipart to Java. Checkpoint with binary compatibility preserved for safe consumers port. by @Algent in https://github.com/GTNewHorizons/ForgeMultipart/pull/59 (2.0.0)
 >* Set load icon's handler priority lower to wait for other mod's block texture initialized by @Ressed in https://github.com/GTNewHorizons/ForgeMultipart/pull/63 (1.8.0)
@@ -1525,10 +1533,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Add image of BlayTheNinth giving permission to continue development by @koolkrafter5 in https://github.com/GTNewHorizons/NetherPortalFix/pull/2 (1.5.0)
 
-# Updated - NewHorizonsCoreMod - 2.9.108 --> 2.10.28
-**Full Changelog**: https://github.com/GTNewHorizons/NewHorizonsCoreMod/compare/2.9.108...2.10.28
+# Updated - NewHorizonsCoreMod - 2.9.108 --> 2.10.30
+**Full Changelog**: https://github.com/GTNewHorizons/NewHorizonsCoreMod/compare/2.9.108...2.10.30
 
 ## What's Changed:
+>* Variable horizons recipes by @GDCloudstrike in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2093 (2.10.30)
 >* Add programmed circuit 2 to the chest assembler recipe to fix recipe conflict by @shironakoushi in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2076 (2.10.28)
 >* Update Label Test Workflows by @nh-labelbot[bot] in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2092 (2.10.26)
 >* Finish removing Industrial Credits by @Nikolay-Sitnikov in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2091 (2.10.26)
@@ -1683,10 +1692,12 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix: keep Builder Guide and Cannon animations client-side by @Worive in https://github.com/GTNewHorizons/OpenBlocks/pull/70 (1.13.1-GTNH)
 >* Ignore grave interactions from a dead player by @Eldrinn-Elantey in https://github.com/GTNewHorizons/OpenBlocks/pull/66 (1.13.0-GTNH)
 
-# Updated - OpenComputers - 1.12.72-GTNH --> 1.13.5-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/OpenComputers/compare/1.12.72-GTNH...1.13.5-GTNH
+# Updated - OpenComputers - 1.12.72-GTNH --> 1.13.6-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/OpenComputers/compare/1.12.72-GTNH...1.13.6-GTNH
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/OpenComputers/pull/252 (1.13.6-GTNH)
+>* Use GT's toPlainText for geolyzer sensor info by @Connor-Colenso in https://github.com/GTNewHorizons/OpenComputers/pull/253 (1.13.6-GTNH)
 >* Read GT machine info as chat components in the geolyzer by @Connor-Colenso in https://github.com/GTNewHorizons/OpenComputers/pull/251 (1.13.5-GTNH)
 >* Use AE2NH dep by @Azusfin in https://github.com/GTNewHorizons/OpenComputers/pull/248 (1.13.4-GTNH)
 >* Fix AE2 crafting requests from computers being cancelled on reload by @Maselkov in https://github.com/GTNewHorizons/OpenComputers/pull/239 (1.13.3-GTNH)
