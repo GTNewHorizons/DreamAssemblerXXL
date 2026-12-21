@@ -20405,7 +20405,7 @@
     },
     {
       "name": "Applied-Energistics-2-NH",
-      "latest_version": "1.0.28",
+      "latest_version": "1.0.29",
       "needs_attention": false,
       "private": false,
       "versions": [
@@ -20697,6 +20697,16 @@
           "filename": "appliedenergistics2-1.0.28.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/907189874",
           "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.28/appliedenergistics2-1.0.28.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.29",
+          "changelog": "## What's Changed\n* Fix client/server desync when activating ME Wireless Access Point by @suichanwa in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/109\n* Set Sky Stone Chest harvest level to match Sky Stone by @suichanwa in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/110\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.28...1.0.29\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-21T13:05:15+00:00",
+          "filename": "appliedenergistics2-1.0.29.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/915905158",
+          "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.29/appliedenergistics2-1.0.29.jar",
           "extra_assets": []
         }
       ],
@@ -31267,7 +31277,7 @@
     },
     {
       "name": "AspectRecipeIndex",
-      "latest_version": "1.2.11",
+      "latest_version": "1.2.12",
       "private": false,
       "versions": [
         {
@@ -31648,6 +31658,16 @@
           "filename": "aspectrecipeindex-1.2.11.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/AspectRecipeIndex/releases/assets/905925711",
           "browser_download_url": "https://github.com/GTNewHorizons/AspectRecipeIndex/releases/download/1.2.11/aspectrecipeindex-1.2.11.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.2.12",
+          "changelog": "## What's Changed\n* Remove pagination from items containing aspect handler by @koolkrafter5 in https://github.com/GTNewHorizons/AspectRecipeIndex/pull/32\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/AspectRecipeIndex/compare/1.2.11...1.2.12\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-21T13:04:53+00:00",
+          "filename": "aspectrecipeindex-1.2.12.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/AspectRecipeIndex/releases/assets/915903340",
+          "browser_download_url": "https://github.com/GTNewHorizons/AspectRecipeIndex/releases/download/1.2.12/aspectrecipeindex-1.2.12.jar",
           "extra_assets": []
         }
       ],
@@ -50044,7 +50064,7 @@
     },
     {
       "name": "Controlling",
-      "latest_version": "2.2.4",
+      "latest_version": "2.2.5",
       "private": false,
       "versions": [
         {
@@ -50266,6 +50286,16 @@
           "filename": "controlling-2.2.4.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Controlling/releases/assets/889797308",
           "browser_download_url": "https://github.com/GTNewHorizons/Controlling/releases/download/2.2.4/controlling-2.2.4.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.2.5",
+          "changelog": "## What's Changed\n* Rework numpad page by @sawyergt in https://github.com/GTNewHorizons/Controlling/pull/40\n\n## New Contributors\n* @sawyergt made their first contribution in https://github.com/GTNewHorizons/Controlling/pull/40\n\n**Full Changelog**: https://github.com/GTNewHorizons/Controlling/compare/2.2.4...2.2.5\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-21T13:04:53+00:00",
+          "filename": "controlling-2.2.5.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Controlling/releases/assets/915903372",
+          "browser_download_url": "https://github.com/GTNewHorizons/Controlling/releases/download/2.2.5/controlling-2.2.5.jar",
           "extra_assets": []
         }
       ],
@@ -73862,7 +73892,7 @@
     },
     {
       "name": "GT5-Unofficial",
-      "latest_version": "5.09.55.97",
+      "latest_version": "5.09.55.98",
       "needs_attention": false,
       "private": false,
       "versions": [
@@ -102684,6 +102714,16 @@
           "filename": "gregtech-5.09.55.97.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/910473870",
           "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.97/gregtech-5.09.55.97.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.98",
+          "changelog": "## What's Changed\n* Exo-Foundry: don't rewalk module structures in getMaxParallelRecipes by @Algent in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9185\n* replace IC2 radiation with a GregTech-owned effect by @Pxx500 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9175\n* Fix Russian names for high-pressure fluid pipes by @Eldrinn-Elantey in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9187\n* Replace old numeric formatting by @Connor-Colenso in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9172\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.97...5.09.55.98\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-21T13:06:36+00:00",
+          "filename": "gregtech-5.09.55.98.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/915910836",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.98/gregtech-5.09.55.98.jar",
           "extra_assets": []
         }
       ],
@@ -179161,7 +179201,7 @@
     },
     {
       "name": "Schematica",
-      "latest_version": "1.13.4-GTNH",
+      "latest_version": "1.13.5-GTNH",
       "private": false,
       "versions": [
         {
@@ -179522,6 +179562,16 @@
           "filename": "Schematica-1.13.4-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Schematica/releases/assets/799726799",
           "browser_download_url": "https://github.com/GTNewHorizons/Schematica/releases/download/1.13.4-GTNH/Schematica-1.13.4-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.13.5-GTNH",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Schematica/pull/37\n* Use ForgeMultipart 2.0.x Java API by @Algent in https://github.com/GTNewHorizons/Schematica/pull/38\n\n## New Contributors\n* @UltraProdigy made their first contribution in https://github.com/GTNewHorizons/Schematica/pull/37\n* @Algent made their first contribution in https://github.com/GTNewHorizons/Schematica/pull/38\n\n**Full Changelog**: https://github.com/GTNewHorizons/Schematica/compare/1.13.4-GTNH...1.13.5-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-21T13:04:53+00:00",
+          "filename": "Schematica-1.13.5-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Schematica/releases/assets/915903386",
+          "browser_download_url": "https://github.com/GTNewHorizons/Schematica/releases/download/1.13.5-GTNH/Schematica-1.13.5-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -204112,7 +204162,7 @@
     },
     {
       "name": "UtilitiesInExcess",
-      "latest_version": "1.0.2",
+      "latest_version": "1.0.3",
       "private": false,
       "versions": [
         {
@@ -204163,6 +204213,16 @@
           "filename": "utilitiesinexcess-1.0.2.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/UtilitiesInExcess/releases/assets/910496977",
           "browser_download_url": "https://github.com/GTNewHorizons/UtilitiesInExcess/releases/download/1.0.2/utilitiesinexcess-1.0.2.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.3",
+          "changelog": "## What's Changed\n* Some gui fixes by @Ranzuu in https://github.com/GTNewHorizons/UtilitiesInExcess/pull/344\n* Fix pulses of Redstone blocks not being 2 ticks + small bugfix by @Yoshy2002 in https://github.com/GTNewHorizons/UtilitiesInExcess/pull/343\n* Fix Inversion Ritual incompat with EFR by @FourIsTheNumber in https://github.com/GTNewHorizons/UtilitiesInExcess/pull/346\n* Make sigil glow during midnight window by @FourIsTheNumber in https://github.com/GTNewHorizons/UtilitiesInExcess/pull/347\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/UtilitiesInExcess/compare/1.0.2...1.0.3\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-21T13:05:14+00:00",
+          "filename": "utilitiesinexcess-1.0.3.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/UtilitiesInExcess/releases/assets/915905116",
+          "browser_download_url": "https://github.com/GTNewHorizons/UtilitiesInExcess/releases/download/1.0.3/utilitiesinexcess-1.0.3.jar",
           "extra_assets": []
         }
       ],
@@ -211800,6 +211860,6 @@
   ],
   "latest_experimental": 144,
   "latest_successful_experimental": 144,
-  "latest_daily": 909,
-  "latest_successful_daily": 909
+  "latest_daily": 910,
+  "latest_successful_daily": 910
 }
