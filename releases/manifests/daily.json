@@ -1,8 +1,8 @@
 {
   "version": "daily",
   "last_version": "previous_daily",
-  "last_updated": "2026-12-21T15:43:33.602047+00:00",
-  "config": "2.10.0-nightly-2026-12-19-03",
+  "last_updated": "2026-12-22T10:31:08.235409+00:00",
+  "config": "2.10.0-nightly-2026-12-21",
   "github_mods": {
     "AdventureBackpack2": {
       "version": "1.5.4-GTNH",
@@ -201,7 +201,7 @@
       "side": "BOTH"
     },
     "GT5-Unofficial": {
-      "version": "5.09.55.98",
+      "version": "5.09.55.99",
       "side": "BOTH"
     },
     "GTNH-TC-Wands": {
@@ -221,7 +221,7 @@
       "side": "BOTH"
     },
     "Hodgepodge": {
-      "version": "2.8.28",
+      "version": "2.8.31",
       "side": "BOTH"
     },
     "HoloInventory": {
@@ -521,7 +521,7 @@
       "side": "BOTH"
     },
     "VisualProspecting": {
-      "version": "1.6.0",
+      "version": "1.6.1",
       "side": "BOTH"
     },
     "waila": {
@@ -681,11 +681,11 @@
       "side": "BOTH"
     },
     "Angelica": {
-      "version": "2.2.59",
+      "version": "2.2.60",
       "side": "CLIENT"
     },
     "AkashicTome": {
-      "version": "1.3.1",
+      "version": "1.3.2",
       "side": "BOTH"
     },
     "Baubles-Expanded": {
@@ -701,7 +701,7 @@
       "side": "BOTH"
     },
     "MatterManipulator": {
-      "version": "0.2.13-GTNH",
+      "version": "0.2.14-GTNH",
       "side": "BOTH"
     },
     "Darkerer": {
@@ -717,7 +717,7 @@
       "side": "BOTH"
     },
     "CoreTweaks": {
-      "version": "0.3.6.1-GTNH",
+      "version": "0.3.7-GTNH",
       "side": "BOTH"
     },
     "ModernMarkings": {
@@ -761,7 +761,7 @@
       "side": "BOTH"
     },
     "AspectRecipeIndex": {
-      "version": "1.2.12",
+      "version": "1.3.0",
       "side": "BOTH"
     },
     "GTNH-Credits": {
@@ -853,7 +853,7 @@
       "side": "BOTH"
     },
     "Nei-Recipe-Panels": {
-      "version": "1.0.3",
+      "version": "1.0.4",
       "side": "BOTH"
     },
     "LiquidLogged": {
