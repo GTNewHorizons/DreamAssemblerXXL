@@ -1,0 +1,11 @@
+{
+  "auto_update": null,
+  "curseforge_project_id": 554840,
+  "expected_mirror_platforms": [],
+  "external_url": "https://www.curseforge.com/minecraft/mc-mods/healer",
+  "legacy_section": "external_mods",
+  "license": "MIT",
+  "modrinth_project_id": null,
+  "name": "Healer",
+  "repo_url": "https://github.com/Glease/Healer"
+}

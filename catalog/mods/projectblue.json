@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/ProjectBlue",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "Permission is granted to use, modify and distribute in modified or unmodified form without restriction.",
+  "modrinth_project_id": null,
+  "name": "ProjectBlue",
+  "repo_url": "https://github.com/GTNewHorizons/ProjectBlue",
+  "side": "BOTH"
+}

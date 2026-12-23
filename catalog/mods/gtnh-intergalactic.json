@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/GTNH-Intergalactic",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "MIT",
+  "modrinth_project_id": null,
+  "name": "GTNH-Intergalactic",
+  "repo_url": "https://github.com/GTNewHorizons/GTNH-Intergalactic",
+  "side": "NONE"
+}

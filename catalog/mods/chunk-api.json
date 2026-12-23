@@ -1,0 +1,11 @@
+{
+  "auto_update": null,
+  "curseforge_project_id": 844484,
+  "expected_mirror_platforms": [],
+  "external_url": "https://www.curseforge.com/minecraft/mc-mods/chunkapi/",
+  "legacy_section": "external_mods",
+  "license": "GPL + LPGL",
+  "modrinth_project_id": null,
+  "name": "Chunk API",
+  "side": "BOTH"
+}

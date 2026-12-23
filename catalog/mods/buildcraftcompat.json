@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/BuildCraftCompat",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "Minecraft Mod Public License v1.0.1 according to CurseForge (https://www.curseforge.com/minecraft/mc-mods/buildcraft-compat).",
+  "modrinth_project_id": null,
+  "name": "BuildCraftCompat",
+  "repo_url": "https://github.com/GTNewHorizons/BuildCraftCompat",
+  "side": "BOTH"
+}

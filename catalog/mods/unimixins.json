@@ -1,0 +1,11 @@
+{
+  "auto_update": null,
+  "curseforge_project_id": 826970,
+  "expected_mirror_platforms": [],
+  "external_url": "https://github.com/LegacyModdingMC/UniMixins",
+  "legacy_section": "external_mods",
+  "license": "MIT/LGPL",
+  "modrinth_project_id": null,
+  "name": "UniMixins",
+  "side": "BOTH"
+}

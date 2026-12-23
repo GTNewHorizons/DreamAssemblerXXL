@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/neiaddons",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "Minecraft Mod Public License v1.0.1",
+  "modrinth_project_id": null,
+  "name": "neiaddons",
+  "repo_url": "https://github.com/GTNewHorizons/neiaddons",
+  "side": "BOTH"
+}

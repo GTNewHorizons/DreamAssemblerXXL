@@ -1,0 +1,15 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/CompactKineticGenerators",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "external_url": "https://forum.industrial-craft.net/thread/12724-ic2-exp-1-7-10-compact-kinetic-generators/",
+  "legacy_section": "github_mods",
+  "license": "MIT License",
+  "modrinth_project_id": null,
+  "name": "CompactKineticGenerators",
+  "repo_url": "https://github.com/GTNewHorizons/CompactKineticGenerators",
+  "side": "BOTH"
+}

@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/Nuclear-Control",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "Original code with a custom license allowing edit and redistribution, GTNH changes licensed under the GNU Lesser General Public Library v3.0.",
+  "modrinth_project_id": null,
+  "name": "Nuclear-Control",
+  "repo_url": "https://github.com/GTNewHorizons/Nuclear-Control",
+  "side": "BOTH"
+}

@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/CraftTweaker",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "Our version - Non-Commercial - Latest Versions licensed under MIT License.",
+  "modrinth_project_id": null,
+  "name": "CraftTweaker",
+  "repo_url": "https://github.com/GTNewHorizons/CraftTweaker",
+  "side": "BOTH"
+}

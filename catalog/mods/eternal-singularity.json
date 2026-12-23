@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/Eternal-Singularity",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "Explicit Permission",
+  "modrinth_project_id": null,
+  "name": "Eternal-Singularity",
+  "repo_url": "https://github.com/GTNewHorizons/Eternal-Singularity",
+  "side": "BOTH"
+}

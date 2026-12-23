@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/MyTown2",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "Unlicense",
+  "modrinth_project_id": null,
+  "name": "MyTown2",
+  "repo_url": "https://github.com/GTNewHorizons/MyTown2",
+  "side": "NONE"
+}

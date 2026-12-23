@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/Tainted-Magic",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "CC-BY-NC-ND-4.0",
+  "modrinth_project_id": null,
+  "name": "Tainted-Magic",
+  "repo_url": "https://github.com/GTNewHorizons/Tainted-Magic",
+  "side": "BOTH"
+}

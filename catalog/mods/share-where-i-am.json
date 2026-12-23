@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/Share-Where-I-am",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "MIT",
+  "modrinth_project_id": null,
+  "name": "Share-Where-I-am",
+  "repo_url": "https://github.com/GTNewHorizons/Share-Where-I-am",
+  "side": "BOTH"
+}

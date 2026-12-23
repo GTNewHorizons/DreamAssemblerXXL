@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/thaumcraft-research-tweaks",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "MIT",
+  "modrinth_project_id": null,
+  "name": "thaumcraft-research-tweaks",
+  "repo_url": "https://github.com/GTNewHorizons/thaumcraft-research-tweaks",
+  "side": "BOTH"
+}

@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/NetherPortalFix",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "1.7.10 branch has no license, 1.13 branch is MIT, 1.17+ is ARR",
+  "modrinth_project_id": null,
+  "name": "NetherPortalFix",
+  "repo_url": "https://github.com/GTNewHorizons/NetherPortalFix",
+  "side": "BOTH"
+}

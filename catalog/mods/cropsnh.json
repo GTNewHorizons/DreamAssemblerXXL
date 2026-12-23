@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/CropsNH",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "GNU Lesser General Public License v3.0",
+  "modrinth_project_id": null,
+  "name": "CropsNH",
+  "repo_url": "https://github.com/GTNewHorizons/CropsNH",
+  "side": "BOTH"
+}
