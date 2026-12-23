@@ -8,6 +8,7 @@ from daxxl.models.available_assets import AvailableAssets
 from daxxl.models.gtnh_release import GTNHRelease, Selection
 from daxxl.models.versionable import version_sort_key
 from daxxl.services.release_service import ReleaseService
+from daxxl.services.update_orchestrator import AssetUpdateFailure
 
 log = get_logger(__name__)
 
@@ -17,13 +18,11 @@ class UpdateService:
         self,
         assets: AvailableAssets,
         release_service: ReleaseService,
-        update_all_callback: Callable[..., Awaitable[list[str]]],
-        save_modpack_callback: Callable[[], None],
+        update_all_callback: Callable[..., Awaitable[list[AssetUpdateFailure]]],
     ) -> None:
         self.assets = assets
         self.release_service = release_service
         self._update_all = update_all_callback
-        self._save_modpack = save_modpack_callback
 
     async def update_release(
         self,
@@ -43,11 +42,14 @@ class UpdateService:
             raise NoModAssetFound("\n".join(errors))
         update_errors = []
         if update_available:
-            update_errors = await self._update_all(
-                progress_callback=progress_callback,
-                global_progress_callback=global_progress_callback,
-                release_version=version,
-            )
+            update_errors = [
+                message
+                for _, message in await self._update_all(
+                    progress_callback=progress_callback,
+                    global_progress_callback=global_progress_callback,
+                    release_version=version,
+                )
+            ]
             if reset_progress_callback:
                 reset_progress_callback()
         if global_progress_callback:
@@ -91,9 +93,15 @@ class UpdateService:
         for mod_id, mod in self.assets.mods_by_id().items():
             if mod.name in (new_mods or ()) and mod.side != Side.NONE:
                 mods[mod_id] = Selection(version_tag=mod.latest_version, side=mod.side)
+        config = self.assets.config.latest_version
+        if version in {DevRelease.DAILY.value, DevRelease.EXPERIMENTAL.value}:
+            latest_config = self.assets.config.get_latest_version(exclude_pre=version == DevRelease.DAILY.value)
+            if latest_config is None:
+                raise NoModAssetFound(f"No eligible configuration for {version}")
+            config = latest_config.version_tag
         return GTNHRelease(
             version=version,
-            config=self.assets.config.latest_version,
+            config=config,
             mods=mods,
             visible=existing_release.visible,
             last_version=last_version or existing_release.last_version,
@@ -112,6 +120,12 @@ class UpdateService:
         if existing_release is None:
             raise ReleaseNotFoundException(f"{release_name.capitalize()} release not found")
         previous_release_name = f"previous_{release_name}"
+        previous_release = self.release_service.get_release(previous_release_name)
+        if previous_release is None:
+            raise ReleaseNotFoundException(
+                f"Cannot update {release_name}: snapshot {previous_release_name!r} is unavailable. "
+                f"Restore releases/manifests/{previous_release_name}.json and its entry in gtnh-modpack.json before retrying."
+            )
         release, update_errors = await self.update_release(
             release_name,
             existing_release=existing_release,
@@ -121,7 +135,5 @@ class UpdateService:
             global_progress_callback=global_progress_callback,
             last_version=previous_release_name,
         )
-        self.release_service.add_release(release, update=True)
-        self.release_service.add_release(existing_release.copy(update={"version": previous_release_name, "visible": False}), update=True)
-        self._save_modpack()
+        self.release_service.rotate_release(release, existing_release, previous_release)
         return release, update_errors

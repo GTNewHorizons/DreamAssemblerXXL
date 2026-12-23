@@ -33,12 +33,11 @@ class AppContext:
         self.blacklisted_repos = self.asset_service.load_blacklisted_repos()
         self.counter = CounterService()
         self.downloader = DownloadService(self.client, self.assets, self.asset_service.save_assets)
-        self.release_service = ReleaseService(self.mod_pack, self.assets)
+        self.release_service = ReleaseService(self.mod_pack, self.assets, self.persistence, catalog=self.asset_service.store)
         self.comparison = ComparisonService(self.assets)
         self.update_orchestrator = AssetUpdateOrchestrator(self.gh_client, self.asset_service, self.assets)
         self.update_service = UpdateService(
             self.assets,
             self.release_service,
             self.update_orchestrator.update_all,
-            lambda: self.persistence.save(self.mod_pack),
         )

@@ -200,7 +200,6 @@ class ReleaseList(LabelFrame, TtkLabelFrame):
         if self.listbox.has_selection():
             index: int = self.listbox.get()
             release_name: str = self.listbox.get_value_at_index(index)
-            self.listbox.delete_value_at_index(index)
             if callback is not None:
                 callback(release_name)
 

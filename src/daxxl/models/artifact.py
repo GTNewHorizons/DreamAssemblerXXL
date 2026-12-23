@@ -85,6 +85,31 @@ class ExternalOrigin(URLs):
     type: Literal["external"] = "external"
 
 
+class ExternalMirror(ArtifactModel):
+    url: StrictStr
+    sha256: StrictStr | None = None
+
+    @validator("url")
+    def check_url(cls, url: str) -> str:
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or not parsed.hostname or parsed.username is not None or parsed.password is not None or any(char.isspace() for char in url):
+            raise ValueError("Use a direct HTTPS URL without credentials")
+        _ = parsed.port  # Access validates the port's syntax and range.
+        return url
+
+    @property
+    def url_error(self) -> str | None:
+        try:
+            self.check_url(self.url)
+        except ValueError as error:
+            return str(error)
+        return None
+
+    @validator("sha256")
+    def check_sha256(cls, value: str | None) -> str | None:
+        return valid_digest(value, "sha256") if value is not None else None
+
+
 Origin = Annotated[GitHubOrigin | CurseForgeOrigin | ModrinthOrigin | ExternalOrigin, Field(discriminator="type")]
 
 

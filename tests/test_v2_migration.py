@@ -13,14 +13,15 @@ from httpx import AsyncClient, MockTransport, Response
 from daxxl.cli import artifacts
 from daxxl.cli.catalog import cli, v0_to_v1
 from daxxl.defs import ROOT_DIR, Side
+from daxxl.gui import gui2
 from daxxl.models import gtnh_release
-from daxxl.models.artifact import CurseForgeOrigin, ExternalOrigin, GitHubOrigin, ModrinthOrigin
+from daxxl.models.artifact import CurseForgeOrigin, ExternalMirror, ExternalOrigin, GitHubOrigin, ModrinthOrigin
 from daxxl.models.gtnh_modpack import GTNHModpack
 from daxxl.models.gtnh_release import parse_manifest
 from daxxl.models.gtnh_version import GTNHVersion
 from daxxl.services import artifact_service, asset_service
 from daxxl.services.catalog_migration import v1_to_v2
-from daxxl.services.catalog_store import CatalogStore, json_text, read_object
+from daxxl.services.catalog_store import CatalogStore, json_text, read_history, read_object, write_history
 from daxxl.services.comparison_service import ComparisonService
 from daxxl.services.manifest_migration import MANIFESTS, stage_manifests
 from daxxl.services.release_service import ReleaseService
@@ -112,6 +113,49 @@ def test_catalog_upgrade_preserves_exact_origins_and_ids(staged, case):
         v1_to_v2(v2, v2.with_name("downgrade"))
 
 
+@pytest.mark.parametrize("url", ["https://mirror.test/mod.jar", "https://mirror.test/mod pack.jar", "https://mirror.test:99999/mod.jar"])
+def test_v2_catalog_round_trips_an_optional_external_mirror(staged, url):
+    v1, v2 = staged
+    v1_to_v2(v1, v2)
+    store = CatalogStore(v2)
+    assets = store.load()
+    first = assets.mods_by_id()["mobs-info-github"].versions[0]
+    first.external_mirror = ExternalMirror(url="https://mirror.test/mod.jar", sha256="a" * 64)
+    store.save(assets)
+    history = store.paths("mobs-info-github")[1]
+    rows = read_history(history)
+    rows[0]["external_mirror"]["url"] = url
+    write_history(history, rows)
+    assets = store.load()
+    original = assets.mods_by_id()["mobs-info-github"]
+    mirror = original.versions[0].external_mirror
+    assert mirror is not None
+    assert mirror.url == url and mirror.sha256 == "a" * 64
+    assert bool(mirror.url_error) == (url != "https://mirror.test/mod.jar")
+    assert assets.mods_by_id()["mobs-info-curse"].versions[0].external_mirror is None
+    store.save(assets)
+    assert read_history(history) == rows
+    candidate = original.copy(deep=True)
+    candidate.side = Side.CLIENT
+    store.save_mod(candidate, original=original, assets=assets)
+    assert read_history(history) == rows
+    assets = store.load()
+    original = assets.mods_by_id()["mobs-info-github"]
+    candidate = original.copy(deep=True)
+    assert candidate.versions[0].external_mirror is not None
+    candidate.versions[0].external_mirror.url = "https://mirror.test:bad/new.jar"
+    with pytest.raises(ValueError):
+        store.save_mod(candidate, original=original, assets=assets)
+    assets.update_mod(candidate)
+    with pytest.raises(ValueError):
+        store.save(assets)
+    assert read_history(history) == rows
+    candidate.versions[0].external_mirror = ExternalMirror(url="https://mirror.test/fixed.jar")
+    store.save_mod(candidate, original=original)
+    fixed = store.load().mods_by_id()["mobs-info-github"].versions[0].external_mirror
+    assert fixed is not None and fixed.url == "https://mirror.test/fixed.jar"
+
+
 @pytest.mark.parametrize(
     ("file_kind", "changes", "message"),
     [
@@ -162,9 +206,20 @@ def test_operator_can_add_an_exact_manual_origin_without_network(staged, tmp_pat
     version = CatalogStore(v2).load().mods_by_id()["mobs-info-github"].get_version("manual")
     assert version is not None and isinstance(version.origin, ModrinthOrigin)
     assert version.origin.filename == "mod.jar" and version.sha256 is None and version.required_mirrors == []
+    for url in ("https://", "https:///mod.jar", "https://bad host/mod.jar", "https://example.test:abc/mod.jar", "https://example.test:99999/mod.jar"):
+        reference.write_text(json_text({"type": "external", "download_url": url}), encoding="utf-8")
+        result = CliRunner().invoke(cli, ["artifacts", "add-version", str(v2), "mobs-info-github", "invalid", "mod.jar", str(reference)])
+        assert result.exit_code != 0 and ("HTTP(S) download URL" in result.output or "port" in result.output.lower())
+        assert not CatalogStore(v2).load().mods_by_id()["mobs-info-github"].has_version("invalid")
+    for tag, url in (("port", "https://example.test:8443/mod.jar"), ("ipv6", "https://[::1]:65535/mod.jar")):
+        reference.write_text(json_text({"type": "external", "download_url": url}), encoding="utf-8")
+        result = CliRunner().invoke(cli, ["artifacts", "add-version", str(v2), "mobs-info-github", tag, "mod.jar", str(reference)])
+        assert result.exit_code == 0, result.output
+        version = CatalogStore(v2).load().mods_by_id()["mobs-info-github"].get_version(tag)
+        assert version is not None and version.origin is not None and version.origin.download_url == url
 
 
-def test_mirror_approval_verifies_and_stores_the_same_provider_response(staged, monkeypatch):
+def test_mirror_approval_verifies_and_stores_the_same_provider_response(staged, monkeypatch, jar_bytes):
     v1, v2 = staged
     v1_to_v2(v1, v2)
     args = ["artifacts", "mirror", str(v2), "mobs-info-github", "1", "curseforge", "7", "9"]
@@ -175,7 +230,7 @@ def test_mirror_approval_verifies_and_stores_the_same_provider_response(staged, 
     version.sha256 = "a" * 64
     store.save(assets)
 
-    payload = b"different bytes"
+    payload = jar_bytes(b"different bytes")
     sha1 = hashlib.sha1(payload).hexdigest()
     sha256 = hashlib.sha256(payload).hexdigest()
     metadata_calls = []
@@ -196,6 +251,25 @@ def test_mirror_approval_verifies_and_stores_the_same_provider_response(staged, 
     assert metadata_calls == ["/v1/mods/7/files/9"]
     assert mirror and mirror.digests == {"sha1": sha1}
     assert mirror.approved_difference and mirror.approved_difference.sha256 == sha256
+    before = store.paths("mobs-info-github")[1].read_bytes()
+    reset = ["artifacts", "reset-mirror", str(v2), "mobs-info-github", "1", "curseforge"]
+    assert CliRunner().invoke(cli, reset, input="n\n").exit_code != 0
+    assert store.paths("mobs-info-github")[1].read_bytes() == before
+    payload = jar_bytes(b"republished mirror")
+    sha1 = hashlib.sha1(payload).hexdigest()
+    metadata_calls.clear()
+    assert "sha1 changed" in CliRunner().invoke(cli, operation, input="y\n").output
+    result = CliRunner().invoke(cli, reset, input="y\n")
+    assert result.exit_code == 0, result.output
+    version = store.load().mods_by_id()["mobs-info-github"].versions[0]
+    cleared = version.platform_files.curseforge
+    assert cleared and (cleared.project_id, cleared.file_id) == (7, 9)
+    assert not cleared.digests and cleared.approved_difference is None and version.sha256 == "a" * 64
+    metadata_calls.clear()
+    result = CliRunner().invoke(cli, operation, input="y\n")
+    assert result.exit_code == 0, result.output
+    renewed = store.load().mods_by_id()["mobs-info-github"].versions[0].platform_files.curseforge
+    assert renewed and renewed.approved_difference and renewed.approved_difference.sha256 == hashlib.sha256(payload).hexdigest()
 
 
 def test_native_republication_requires_an_existing_verified_baseline(staged):
@@ -211,15 +285,58 @@ def test_native_republication_requires_an_existing_verified_baseline(staged):
     assert store.paths("mobs-info-curse")[1].read_bytes() == before
 
 
-@pytest.mark.parametrize("outcome", ["accept", "decline", "mismatch", "missing digest"])
-def test_github_republication_checks_exact_asset_bytes_before_confirmation(staged, monkeypatch, outcome):
+@pytest.mark.parametrize(
+    "outcome",
+    [
+        "accept",
+        "decline",
+        "mismatch",
+        "missing digest",
+        "missing ID",
+        "unchanged",
+        "missing baseline",
+        "renamed",
+        "renamed declined",
+        "local name",
+        "local name declined",
+        "browser name",
+        "browser wrong repo",
+        "browser wrong tag",
+        "browser wrong host",
+    ],
+)
+def test_github_republication_checks_exact_asset_bytes_before_confirmation(staged, monkeypatch, outcome, jar_bytes):
     v1, v2 = staged
     v1_to_v2(v1, v2)
     store = CatalogStore(v2)
     history = store.paths("mobs-info-github")[1]
-    before = history.read_bytes()
-    payload = b"replacement bytes"
+    payload = jar_bytes(b"replacement bytes")
     digest = hashlib.sha256(payload).hexdigest()
+    if outcome in {"missing ID", "unchanged", "missing baseline", "renamed", "renamed declined", "local name", "local name declined"}:
+        assets = store.load()
+        old = assets.mods_by_id()["mobs-info-github"].versions[0]
+        assert isinstance(old.origin, GitHubOrigin)
+        old.origin.asset_id = None
+        filename = "old.jar" if outcome.startswith("renamed") else "replacement.jar"
+        if outcome.startswith("local name"):
+            filename = "%5Freplacement.jar"
+            old.filename = "replacement.jar"
+        old.origin.download_url = f"https://github.com/third/One/releases/download/1/{filename}"
+        old.sha256 = digest if outcome == "unchanged" else "a" * 64 if outcome == "missing ID" else None
+        store.save(assets)
+    if outcome.startswith("browser"):
+        assets = store.load()
+        old = assets.mods_by_id()["mobs-info-github"].versions[0]
+        assert isinstance(old.origin, GitHubOrigin)
+        old.origin.asset_id = 42
+        old.origin.download_url = "https://api.github.com/repos/third/One/releases/assets/42"
+        host = "example.test" if outcome == "browser wrong host" else "github.com"
+        repo = "third/Other" if outcome == "browser wrong repo" else "third/One"
+        tag = "2" if outcome == "browser wrong tag" else "1"
+        old.origin.browser_download_url = f"https://{host}/{repo}/releases/download/{tag}/%5Freplacement.jar"
+        old.filename = "replacement.jar"
+        store.save(assets)
+    before = history.read_bytes()
     calls = []
 
     def respond(request):
@@ -237,11 +354,25 @@ def test_github_republication_checks_exact_asset_bytes_before_confirmation(stage
     monkeypatch.setattr(artifact_service, "get_github_token", lambda: None)
     monkeypatch.setattr(artifacts, "AsyncClient", lambda: AsyncClient(transport=MockTransport(respond)))
     args = ["artifacts", "accept-republication", str(v2), "mobs-info-github", "1"]
-    result = CliRunner().invoke(cli, args, input="n\n" if outcome == "decline" else "y\n")
+    result = CliRunner().invoke(
+        cli, args, input="n\n" if outcome in {"decline", "renamed declined", "local name declined"} or outcome.startswith("browser wrong") else "y\n"
+    )
     assert calls[0] == "/repos/third/One/releases/tags/1"
     assert len(calls) == (1 if outcome == "missing digest" else 2), result.output
-    assert ("Replace the JAR" in result.output) == (outcome in {"accept", "decline"})
-    if outcome == "accept":
+    assert ("Replace the JAR" in result.output) == (
+        outcome in {"accept", "decline", "missing ID", "renamed", "renamed declined", "local name", "local name declined"} or outcome.startswith("browser")
+    )
+    if outcome.startswith("local name") or outcome == "browser name":
+        old_details, new_details = result.output.split("\nNew:", 1)
+        assert "Remote filename: _replacement.jar" in old_details
+        assert "Local filename: replacement.jar" in old_details
+        assert ("'asset_id': 42" if outcome == "browser name" else "'asset_id': 'not recorded'") in old_details
+        assert "SHA-256: not recorded" in old_details
+        assert "None" not in old_details
+        assert "'asset_id': 43" in new_details and f"SHA-256: {digest}" in new_details and "Filename: replacement.jar" in new_details
+    elif outcome in {"accept", "decline"} or outcome.startswith("browser wrong"):
+        assert "Remote filename: not recorded" in result.output
+    if outcome in {"accept", "missing ID", "renamed", "local name", "browser name"}:
         assert result.exit_code == 0, result.output
         version = store.load().mods_by_id()["mobs-info-github"].versions[0]
         assert version.sha256 == digest and isinstance(version.origin, GitHubOrigin) and version.origin.asset_id == 43
@@ -250,6 +381,10 @@ def test_github_republication_checks_exact_asset_bytes_before_confirmation(stage
         assert history.read_bytes() == before
         if outcome == "mismatch":
             assert "does not match its metadata" in result.output
+        elif outcome == "unchanged":
+            assert "has not changed" in result.output
+        elif outcome == "missing baseline":
+            assert "use artifacts verify" in result.output
 
 
 @pytest.mark.parametrize("has_release", [True, False])
@@ -283,6 +418,13 @@ def test_add_github_mod_persists_v2_history(staged, monkeypatch, has_release):
     reloaded = CatalogStore(v2).load().mods_by_id()["example"]
     assert reloaded.auto_update is not None and reloaded.auto_update.repo == "third/Example"
     assert [version.version_tag for version in reloaded.versions] == (["1"] if has_release else [])
+    has_release = True
+    context = Mock(assets=service.assets, asset_service=service)
+    host = Mock(data=context, catalog_mod=Mock(return_value=("example", reloaded)), ids_by_name=Mock(return_value={"Example": "example"}))
+    monkeypatch.setattr(gui2, "AppContext", lambda _: context)
+    monkeypatch.setattr(gui2, "askyesno", lambda *args, **kwargs: True)
+    asyncio.run(gui2.GUI2.refresh(host, "mod"))
+    assert [version.version_tag for version in CatalogStore(v2).load().get_mod("Example").versions] == ["1"]
 
 
 def test_manifest_conversion_comparison_and_channel_side(staged, tmp_path):
@@ -309,7 +451,7 @@ def test_manifest_conversion_comparison_and_channel_side(staged, tmp_path):
     assets.get_mod("Mobs-Info").side = Side.SERVER
     assert current.mods is not None
     del current.mods["mobs-info-curse"]
-    service = UpdateService(assets, ReleaseService(GTNHModpack(), assets), AsyncMock(), lambda: None)
+    service = UpdateService(assets, ReleaseService(GTNHModpack(), assets), AsyncMock())
     generated, _ = asyncio.run(service.update_release("daily", current, update_available=False))
     assert generated.mods is not None
     assert set(generated.mods) == {"mobs-info-github"} and generated.mods["mobs-info-github"].side == Side.CLIENT
@@ -330,7 +472,7 @@ def test_rolling_keeps_a_selected_manual_origin_without_pinning_the_tracked_orig
     mod.add_version(GTNHVersion(version_tag="2", origin=ExternalOrigin(download_url="https://example.test/manual.jar")))
     mod.add_version(GTNHVersion(version_tag="3", origin=GitHubOrigin(repo="third/One", asset_id=99)))
     source = {"version": "daily", "schema_version": 2, "visible": True, "config": "1"}
-    service = UpdateService(assets, ReleaseService(GTNHModpack(), assets), AsyncMock(), lambda: None)
+    service = UpdateService(assets, ReleaseService(GTNHModpack(), assets), AsyncMock())
     for selected, expected in (("1", "3"), ("2", "2")):
         release = parse_manifest(source | {"mods": {"mobs-info-github": {"version_tag": selected, "side": "CLIENT"}}})
         generated, _ = asyncio.run(service.update_release("daily", release, update_available=False))

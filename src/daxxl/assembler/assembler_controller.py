@@ -1,8 +1,10 @@
 from collections.abc import Awaitable, Callable
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from daxxl.app_context import AppContext
 from daxxl.assembler.platforms import CurseAssembler, ModrinthAssembler, PrismAssembler, TechnicAssembler, ZipAssembler
+from daxxl.assembler.platforms.generic_assembler import GenericAssembler
 from daxxl.assembler.platforms.mobile import MobileAssembler
 from daxxl.defs import (
     RELEASE_CHANGELOG_DAILY_BUILDS_DIR,
@@ -12,10 +14,15 @@ from daxxl.defs import (
     DevRelease,
     Side,
 )
+from daxxl.exceptions import ReleaseNotFoundException
 from daxxl.gtnh_logger import get_logger
 from daxxl.models.gtnh_release import GTNHRelease
 
 log = get_logger(__name__)
+
+
+class ChangelogPublishError(OSError):
+    """The archive was installed, but its standalone changelog was not."""
 
 
 class ReleaseAssemblerController:
@@ -30,6 +37,8 @@ class ReleaseAssemblerController:
         task_callback: Callable[[float, str], None] | None = None,
         global_callback: Callable[[float, str], None] | None = None,
         current_task_reset_callback: Callable[[], None] | None = None,
+        *,
+        previous_revision: bytes | None = None,
     ) -> None:
         """
         Constructor of the ReleaseAssemblerClass.
@@ -45,19 +54,15 @@ class ReleaseAssemblerController:
         self.callback: Callable[[float, str], None] | None = global_callback
         self.current_task_reset_callback = current_task_reset_callback
 
-        changelog_path = write_release_changelog(context, release)
+        self.changelog_path, self.changelog_lines, previous = _prepare_release_changelog(context, release, previous_revision)
 
-        self.zip_assembler: ZipAssembler = ZipAssembler(context, release, task_callback, changelog_path=changelog_path)
-        self.prism_assembler: PrismAssembler = PrismAssembler(context, release, task_callback, changelog_path=changelog_path)
-        self.curse_assembler: CurseAssembler = CurseAssembler(context, release, task_callback, changelog_path=changelog_path)
-        self.technic_assembler: TechnicAssembler = TechnicAssembler(
-            context,
-            release,
-            task_callback,
-            changelog_path=changelog_path,
-        )
-        self.modrinth_assembler: ModrinthAssembler = ModrinthAssembler(context, release, task_callback, changelog_path=changelog_path)
-        self.mobile_assembler: MobileAssembler = MobileAssembler(context, release, task_callback, changelog_path=changelog_path)
+        self.zip_assembler = ZipAssembler(context, release, task_callback)
+        self.prism_assembler = PrismAssembler(context, release, task_callback)
+        self.curse_assembler = CurseAssembler(context, release, task_callback)
+        self.technic_assembler = TechnicAssembler(context, release, task_callback)
+        self.technic_assembler.previous_release = previous
+        self.modrinth_assembler = ModrinthAssembler(context, release, task_callback)
+        self.mobile_assembler = MobileAssembler(context, release, task_callback)
 
         # computation of the progress per mod for the progressbar
         self.delta_progress: float = 0.0
@@ -112,7 +117,7 @@ class ReleaseAssemblerController:
         :param verbose: flag to control verbose mode
         :return: None
         """
-        await self.zip_assembler.assemble(side, verbose)
+        await self._assemble_with_changelog(self.zip_assembler, side, verbose)
 
     async def assemble_prism(self, side: Side, verbose: bool = False) -> None:
         """
@@ -122,7 +127,7 @@ class ReleaseAssemblerController:
         :param verbose: flag to control verbose mode
         :return: None
         """
-        await self.prism_assembler.assemble(side, verbose)
+        await self._assemble_with_changelog(self.prism_assembler, side, verbose)
 
     async def assemble_curse(self, side: Side, verbose: bool = False) -> None:
         """
@@ -132,7 +137,7 @@ class ReleaseAssemblerController:
         :param verbose: flag to control verbose mode
         :return: None
         """
-        await self.curse_assembler.assemble(side, verbose)
+        await self._assemble_with_changelog(self.curse_assembler, side, verbose)
 
     async def assemble_modrinth(self, side: Side, verbose: bool = False) -> None:
         """
@@ -152,7 +157,7 @@ class ReleaseAssemblerController:
         :param verbose: flag to control verbose mode
         :return: None
         """
-        await self.mobile_assembler.assemble(side, verbose)
+        await self._assemble_with_changelog(self.mobile_assembler, side, verbose)
 
     async def assemble_technic(self, side: Side, verbose: bool = False) -> None:
         """
@@ -162,14 +167,36 @@ class ReleaseAssemblerController:
         :param verbose: flag to control verbose mode
         :return: None
         """
-        await self.technic_assembler.assemble(side, verbose)
+        await self._assemble_with_changelog(self.technic_assembler, side, verbose)
+
+    async def _assemble_with_changelog(self, assembler: GenericAssembler, side: Side, verbose: bool) -> None:
+        with TemporaryDirectory(dir=self.changelog_path.parent) as directory:
+            staged = Path(directory) / self.changelog_path.name
+            _write_changelog(staged, self.changelog_lines)
+            assembler.changelog_path = staged
+            try:
+                await assembler.assemble(side, verbose)
+                try:
+                    staged.replace(self.changelog_path)
+                except OSError as error:
+                    raise ChangelogPublishError(f"Could not replace changelog {self.changelog_path}: {error}") from error
+            finally:
+                assembler.changelog_path = None
 
 
 # Changes here may need updates to utils.compress_changelog()
-def write_release_changelog(context: AppContext, release: GTNHRelease) -> Path:
+def _prepare_release_changelog(context: AppContext, release: GTNHRelease, previous_revision: bytes | None) -> tuple[Path, list[str], GTNHRelease | None]:
+    release.validate_rolling_baseline()
     current_version = release.version
     previous_version = release.last_version
     previous_release = None if previous_version is None else context.release_service.get_release(previous_version)
+    if previous_version is not None and previous_release is None:
+        raise ReleaseNotFoundException(
+            f"Cannot generate changelog: previous release {previous_version!r} could not be loaded. "
+            f"Restore releases/manifests/{previous_version}.json and its entry in gtnh-modpack.json, then reopen {current_version!r}."
+        )
+    if previous_revision is not None and (previous_release._revision if previous_release is not None else b"") != previous_revision:
+        raise ValueError(f"Comparison release {previous_version!r} changed on disk. Use Open release to reload it.")
     changelog = context.comparison.generate_changelog(release, previous_release)
     release_type = next((dr for dr in DevRelease if dr.value == current_version), None)
     if release_type is not None:
@@ -182,12 +209,19 @@ def write_release_changelog(context: AppContext, release: GTNHRelease) -> Path:
     else:
         changelog_path = RELEASE_CHANGELOG_DIR / f"changelog from {previous_version} to {current_version}.md"
 
-    with open(changelog_path, "w") as f:
-        for mod_changelog in changelog.values():
-            for item in mod_changelog:
-                try:
-                    f.write(item + "\n")
-                except UnicodeEncodeError:
-                    f.write((item + "\n").encode("ascii", "ignore").decode())
+    return changelog_path, [item for mod_changelog in changelog.values() for item in mod_changelog], previous_release
 
+
+def _write_changelog(path: Path, lines: list[str]) -> None:
+    with path.open("w") as f:
+        for item in lines:
+            try:
+                f.write(item + "\n")
+            except UnicodeEncodeError:
+                f.write((item + "\n").encode("ascii", "ignore").decode())
+
+
+def write_release_changelog(context: AppContext, release: GTNHRelease, *, previous_revision: bytes | None = None) -> Path:
+    changelog_path, lines, _ = _prepare_release_changelog(context, release, previous_revision)
+    _write_changelog(changelog_path, lines)
     return changelog_path

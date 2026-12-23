@@ -1,3 +1,4 @@
+import asyncio
 import json
 from collections.abc import Callable
 from pathlib import Path
@@ -25,13 +26,14 @@ from daxxl.github.uri import GitHubURI
 from daxxl.gtnh_logger import get_logger
 from daxxl.models.artifact import GitHubOrigin, GitHubTracking, github_repo
 from daxxl.models.available_assets import AvailableAssets
+from daxxl.models.gtnh_config import GTNHConfig
 from daxxl.models.gtnh_version import version_from_release
 from daxxl.models.mod_info import GTNHModInfo
 from daxxl.models.versionable import Versionable, full_version_refresh, version_is_newer, version_is_older, version_sort_key
 from daxxl.services.artifact_service import RepublicationError, UnverifiedOriginChange
 from daxxl.services.catalog_store import CURRENT_SCHEMA_VERSION, CatalogStore
 from daxxl.services.github_client import GitHubClient
-from daxxl.utils import AttributeDict
+from daxxl.utils import AttributeDict, wait_for_file_io
 
 log = get_logger(__name__)
 
@@ -56,6 +58,10 @@ class AssetService:
         self.store.save(self.assets)
 
     def add_mod(self, mod: GTNHModInfo) -> None:
+        if self.store.schema()["schema_version"] == CURRENT_SCHEMA_VERSION:
+            self.store.save_mod(mod, assets=self.assets)
+            self.assets.add_mod(mod)
+            return
         candidate = self.assets.copy(update={"mods": self.assets.mods.copy()}, exclude={"_modmap"})
         candidate.add_mod(mod)
         self.store.save(candidate)
@@ -80,7 +86,17 @@ class AssetService:
             return None
 
         new_mod = await self.mod_from_repo(new_repo)
-        self.add_mod(new_mod)
+        candidate = self.assets.copy(update={"mods": [*self.assets.mods, new_mod]}, exclude={"_modmap"})
+        revision = candidate._catalog_revision
+        if self.store.schema()["schema_version"] == CURRENT_SCHEMA_VERSION:
+            await wait_for_file_io(asyncio.to_thread(self.store.save_mod, new_mod, assets=candidate))
+        else:
+            await wait_for_file_io(asyncio.to_thread(self.store.save, candidate))
+        self.assets.add_mod(new_mod)
+        if revision is not None and candidate._catalog_revision is not None and self.assets._catalog_revision is not None:
+            self.assets._catalog_revision = self.assets._catalog_revision | {
+                key: value for key, value in candidate._catalog_revision.items() if revision.get(key) != value
+            }
 
         log.info(f"Successfully added {name}!")
         return new_mod
@@ -98,16 +114,11 @@ class AssetService:
             log.warn(f"Mod `{name}` is not present in the assets.")
             return False
 
-        mod_index: int = 0
-
-        for i, mod in enumerate(self.assets.mods):
-            if mod.name == name:
-                mod_index = i
-                break
-
-        del self.assets.mods[mod_index]
+        candidate = self.assets.copy(update={"mods": [mod for mod in self.assets.mods if mod.name != name]}, exclude={"_modmap"})
+        await wait_for_file_io(asyncio.to_thread(self.store.save, candidate))
+        self.assets.mods[:] = candidate.mods
+        self.assets._catalog_revision = candidate._catalog_revision
         self.assets.refresh_modmap()
-        self.save_assets()
 
         log.info(f"Successfully deleted {name}!")
         return True
@@ -142,9 +153,19 @@ class AssetService:
         if "auto_update" in current.__fields_set__:
             if current.auto_update is None:
                 return False
-            changed = await self.update_tracked_mod(current)
+            original = current.copy(deep=True)
+            refreshed = original.copy(deep=True)
+            changed = await self.update_tracked_mod(refreshed)
             if changed:
-                self.save_assets()
+                candidate = self.assets.copy(exclude={"_modmap"})
+                revision = candidate._catalog_revision
+                await wait_for_file_io(asyncio.to_thread(self.store.save_mod, refreshed, original=original, assets=candidate))
+                # Publish the record and its revision together, after the worker finishes.
+                self.assets.update_mod(refreshed)
+                if revision is not None and candidate._catalog_revision is not None and self.assets._catalog_revision is not None:
+                    self.assets._catalog_revision = self.assets._catalog_revision | {
+                        key: value for key, value in candidate._catalog_revision.items() if revision.get(key) != value
+                    }
             return True
         repo = await self.gh_client.get_repo(repo_name)
         refreshed = current.copy(deep=True)
@@ -158,18 +179,31 @@ class AssetService:
             return False
         refreshed.side = current.side
         self.assets.update_mod(refreshed)
-        self.save_assets()
+        await wait_for_file_io(asyncio.to_thread(self.save_assets))
         return True
 
     async def regen_config_assets(self) -> None:
-        with full_version_refresh(self.assets.config, latest_version_floor="0.0.0"):
-            await self.update_versionable_from_repo(self.assets.config, await self.gh_client.get_repo(self.assets.config.name))
-        self.save_assets()
+        config = self.assets.config.copy(deep=True)
+        config.archived_versions = []
+        with full_version_refresh(config, latest_version_floor="0.0.0"):
+            await self.update_versionable_from_repo(config, await self.gh_client.get_repo(config.name))
+        config.archived_versions = [version.version_tag for version in self.assets.config.versions if not config.has_version(version.version_tag)]
+        for version in self.assets.config.versions:
+            if not config.has_version(version.version_tag):
+                config.add_version(version)
+        candidate = self.assets.copy(update={"config": config}, exclude={"_modmap"})
+        await wait_for_file_io(asyncio.to_thread(self.store.save, candidate))
+        self.assets.config = config
+        self.assets._catalog_revision = candidate._catalog_revision
 
     async def regen_translation_assets(self) -> None:
-        with full_version_refresh(self.assets.translations):
-            await self.update_translations_from_repo(self.assets.translations, await self.gh_client.get_repo(self.assets.translations.name))
-        self.save_assets()
+        translations = self.assets.translations.copy(deep=True)
+        with full_version_refresh(translations):
+            await self.update_translations_from_repo(translations, await self.gh_client.get_repo(translations.name))
+        candidate = self.assets.copy(update={"translations": translations}, exclude={"_modmap"})
+        await wait_for_file_io(asyncio.to_thread(self.store.save, candidate))
+        self.assets.translations = translations
+        self.assets._catalog_revision = candidate._catalog_revision
 
     async def mod_from_repo(self, repo: AttributeDict, side: Side = Side.BOTH) -> GTNHModInfo:
         mod = GTNHModInfo(
@@ -243,6 +277,8 @@ class AssetService:
         :param repo: The repo corresponding to the asset
         :return: True if the asset, or any releases were updated; False otherwise
         """
+        if isinstance(versionable, GTNHConfig):
+            return await self.update_versions_from_repo(versionable, repo, release_version=release_version)
         version_updated = False
         versionable_updated = False
         version_outdated = False
@@ -253,12 +289,8 @@ class AssetService:
                 await self.update_github_mod_from_repo(versionable, repo)
             await self.update_versions_from_repo(versionable, repo, release_version=release_version)
 
-            compare_versions = versionable.versions.copy()
-
-            versionable.latest_version = next(
-                (version.version_tag for version in sorted(compare_versions, key=version_sort_key, reverse=True) if not version.version_tag.endswith("-pre")),
-                UNKNOWN_VERSION,
-            )
+            latest = versionable.get_latest_version(exclude_pre=True)
+            versionable.latest_version = latest.version_tag if latest is not None else UNKNOWN_VERSION
 
             return True
 
@@ -350,6 +382,21 @@ class AssetService:
         if for_translation:
             releases = [r for r in releases if r.tag_name.endswith("-latest")]
 
+        if isinstance(asset, GTNHConfig):
+            versions = [version for release in releases if (version := version_from_release(release, asset.versionable_type)) is not None]
+            available = {version.version_tag for version in versions}
+            archived = [version.version_tag for version in asset.versions if version.version_tag not in available]
+            changed = archived != asset.archived_versions
+            previous_latest = asset.latest_version
+            asset.archived_versions = archived
+            for version in versions:
+                if asset.get_version(version.version_tag) != version:
+                    asset.add_version(version)
+                    changed = True
+            latest = asset.get_latest_version(exclude_pre=release_version == DevRelease.DAILY.value)
+            asset.latest_version = latest.version_tag if latest else UNKNOWN_VERSION
+            return changed or previous_latest != asset.latest_version
+
         # Sorted releases, newest version first
         sorted_releases: list[AttributeDict] = sorted(releases, key=lambda r: LegacyVersion(r.tag_name), reverse=True)
 
@@ -410,10 +457,13 @@ class AssetService:
             log.warn(f"{Fore.YELLOW}{mod.name}'s side is already set to {side}{Fore.RESET}")
             return False
 
-        mod.side = side
-        self.save_assets()
+        updated = mod.copy(update={"side": side})
+        candidate = self.assets.copy(update={"mods": [updated if entry is mod else entry for entry in self.assets.mods]}, exclude={"_modmap"})
+        self.store.save(candidate)
+        self.assets.update_mod(updated)
+        self.assets._catalog_revision = candidate._catalog_revision
 
-        log.info(f"{Fore.GREEN}Side of {mod.name} has been set to {mod.side}{Fore.RESET}")
+        log.info(f"{Fore.GREEN}Side of {mod.name} has been set to {side}{Fore.RESET}")
         return True
 
     async def get_missing_repos(self, blacklisted_repos: set[str]) -> set[str]:

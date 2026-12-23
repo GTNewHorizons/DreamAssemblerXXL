@@ -1,5 +1,5 @@
 from collections.abc import Iterable
-from pathlib import Path
+from pathlib import PurePosixPath
 
 
 class Exclusions:
@@ -9,14 +9,15 @@ class Exclusions:
         self.exclusions = exclusions
 
     def __contains__(self, item: str) -> bool:
-        obj = Path(item)
+        obj = PurePosixPath(item.replace("\\", "/"))
         for exclu in self.exclusions:
-            if item == exclu:  # if the file is explicitely listed as excluded
+            exclu = exclu.replace("\\", "/")
+            if obj == PurePosixPath(exclu):  # if the file is explicitely listed as excluded
                 return True
-            if Path(exclu) in obj.parents:  # if a file is in an excluded folder
+            if PurePosixPath(exclu) in obj.parents:  # if a file is in an excluded folder
                 return True
 
-            if exclu.endswith("*") and Path(exclu[:-1]) in obj.parents:
+            if exclu.endswith("*") and PurePosixPath(exclu[:-1]) in obj.parents:
                 return True
 
         return False

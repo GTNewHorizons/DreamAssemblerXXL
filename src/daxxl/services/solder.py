@@ -5,8 +5,10 @@ import hashlib
 import json
 import re
 from collections.abc import Callable
+from contextlib import nullcontext
 from dataclasses import dataclass
 from pathlib import Path
+from tempfile import SpooledTemporaryFile
 from typing import Any
 from urllib.parse import quote, urlsplit
 from zipfile import ZipFile
@@ -16,6 +18,8 @@ import httpx
 from daxxl.assembler.platforms.technic import JAVA_ARGS_PACKAGE, TECHNIC_SELECTION_PATH, java_args_version
 from daxxl.defs import TECHNIC_JAVA_RUNTIME, TECHNIC_JAVA_VERSION, technic_archive_name
 from daxxl.gtnh_logger import get_logger
+from daxxl.models.artifact import valid_digest
+from daxxl.utils import wait_for_file_io
 
 log = get_logger(__name__)
 
@@ -158,26 +162,50 @@ class SolderAPI:
         raise AssertionError("Unreachable")
 
 
-async def _verify_mirror(client: httpx.AsyncClient, url: str, package: SolderPackage, progress_callback: Callable[[int, int], None] | None = None) -> None:
+def _verify_packaged_jar(file: SpooledTemporaryFile[bytes], package: SolderPackage, expected_sha256: str) -> None:
+    label = f"{package.name}/{package.version}"
+    with ZipFile(file) as archive:
+        jars = [entry for entry in archive.infolist() if re.fullmatch(r"mods/[^/\\]+\.jar", entry.filename, flags=re.IGNORECASE)]
+        if len(jars) != 1:
+            raise ValueError(f"{label}: expected exactly one JAR in the package's mods folder.")
+        digest = hashlib.sha256()
+        with archive.open(jars[0]) as jar:
+            while chunk := jar.read(1024 * 1024):
+                digest.update(chunk)
+        if digest.hexdigest() != expected_sha256:
+            raise ValueError(
+                f"{label}: the packaged JAR differs from the catalog SHA-256. "
+                "Regenerate the update ZIP; if this version is already registered, use a new version instead of overwriting it."
+            )
+
+
+async def _verify_mirror(
+    client: httpx.AsyncClient, url: str, package: SolderPackage, progress_callback: Callable[[int, int], None] | None = None, *, jar_sha256: str | None = None
+) -> None:
     _http_url(url)
     digest = hashlib.md5(usedforsecurity=False)
     size = 0
-    async with client.stream("GET", url, headers={"Accept-Encoding": "identity"}, follow_redirects=True) as response:
-        response.raise_for_status()
-        async for chunk in response.aiter_bytes():
-            size += len(chunk)
-            if size > package.filesize:
-                raise ValueError(f"Mirror ZIP size differs from the local archive: {package.path}")
-            digest.update(chunk)
-            if progress_callback:
-                progress_callback(size, package.filesize)
-    if size != package.filesize or digest.hexdigest() != package.md5:
-        raise ValueError(f"Mirror ZIP differs from the local archive: {package.path}. Upload the exact ZIP before publishing.")
+    with SpooledTemporaryFile(max_size=8 * 1024 * 1024) if jar_sha256 is not None else nullcontext() as zip_copy:
+        async with client.stream("GET", url, headers={"Accept-Encoding": "identity"}, follow_redirects=True) as response:
+            response.raise_for_status()
+            async for chunk in response.aiter_bytes(chunk_size=512 * 1024):
+                size += len(chunk)
+                if package.filesize and size > package.filesize:
+                    raise ValueError(f"Mirror ZIP size differs from the expected package: {package.path}")
+                digest.update(chunk)
+                if zip_copy is not None:
+                    await wait_for_file_io(asyncio.to_thread(zip_copy.write, chunk))
+                if progress_callback and package.filesize:
+                    progress_callback(size, package.filesize)
+        if (package.filesize and size != package.filesize) or digest.hexdigest() != package.md5:
+            raise ValueError(f"Mirror ZIP differs from the expected package: {package.path}. Check the mirrored ZIP before publishing.")
+        if zip_copy is not None and jar_sha256 is not None:
+            await wait_for_file_io(asyncio.to_thread(_verify_packaged_jar, zip_copy, package, jar_sha256))
 
 
 def _check_version(package: SolderPackage, remote: dict[str, Any]) -> None:
     recorded_size = int(remote.get("filesize") or 0)  # Older Solder records may not have a size.
-    if str(remote.get("md5", "")).lower() != package.md5 or recorded_size not in {0, package.filesize}:
+    if str(remote.get("md5", "")).lower() != package.md5 or (package.filesize and recorded_size not in {0, package.filesize}):
         raise ValueError(
             f"Solder already has different bytes for {package.name}/{package.version}. "
             "Keep the original ZIP or use a new version; existing mod versions are never overwritten."
@@ -192,6 +220,7 @@ async def publish_solder(
     pack: str,
     *,
     desired_versions: dict[str, str],
+    jar_hashes: dict[str, str],
     confirm_replace: Callable[[], bool] | None = None,
     minecraft: str = "1.7.10",
     forge: str | None = "10.13.4.1614",
@@ -265,6 +294,9 @@ async def publish_solder(
     for name, mod_version in desired_versions.items():
         _identifier(name)
         _identifier(mod_version)
+    if not jar_hashes.keys() <= desired_versions.keys():
+        raise ValueError("JAR hashes reference packages outside the selected release.")
+    jar_hashes = {name: valid_digest(sha256, "sha256") for name, sha256 in jar_hashes.items()}
 
     begin_task("Reading Technic update ZIP")
     loop = asyncio.get_running_loop()
@@ -300,33 +332,47 @@ async def publish_solder(
         known_mods = (await api.request("GET", "mod"))["mods"]
         advance(4, 4, "Mod library loaded")
 
-        # Trust exact versions already registered; verify every new ZIP before any server writes.
         begin_task("Checking packages and mirror files")
         check_count = len(desired_versions)
         new_versions: list[SolderPackage] = []
+        verified_packages: list[tuple[SolderPackage, str]] = []
         verification_errors: list[str] = []
         for index, (name, mod_version) in enumerate(desired_versions.items(), 1):
             label = f"{name}/{mod_version}"
             package = packages.get(name)
+            jar_sha256 = jar_hashes.get(name)
             progress(f"Looking up version {index}/{check_count}: {label}")
             try:
                 remote = None
                 if name in known_mods:
                     remote = await api.request("GET", f"mod/{_identifier(name)}/{_identifier(mod_version)}", missing_ok=True)
-                if remote is not None:
-                    if name == JAVA_ARGS_PACKAGE:
-                        _check_version(java_args, remote)
+                if remote is None:
+                    if package is None:
+                        raise ValueError("Version missing from Solder and the Technic update ZIP. Register it before publishing.")
+                    url = mirror + package.path
+                    progress(f"Verifying new ZIP: {label}")
+                elif jar_sha256 is not None:
+                    url = remote["url"]
+                    package = SolderPackage(name, mod_version, label, valid_digest(str(remote.get("md5", "")).lower(), "md5"), int(remote.get("filesize") or 0))
+                    progress(f"Verifying registered JAR: {label}")
+                elif name == JAVA_ARGS_PACKAGE:
+                    _check_version(java_args, remote)
+                    url = remote["url"]
+                    package = java_args
+                    progress(f"Verifying registered JVM ZIP: {label}")
+                else:
                     progress(f"Already registered; reusing version: {label}")
                     continue
-                if package is None:
-                    raise ValueError("Version missing from Solder and the Technic update ZIP. Register it before publishing.")
-                progress(f"Verifying new ZIP: {package.name}/{package.version}")
                 await _verify_mirror(
                     mirror_client,
-                    mirror + package.path,
+                    url,
                     package,
                     progress_callback=lambda done, total: advance(index - 1 + done / total, check_count, f"Verifying {name}: {done}/{total} bytes"),
+                    jar_sha256=jar_sha256,
                 )
+                verified_packages.append((package, url))
+                if remote is None:
+                    new_versions.append(package)
             except Exception as error:
                 detail = str(error).replace(api.token, "[redacted]")
                 message = f"{package.path if package else label}: {type(error).__name__}: {detail}"
@@ -335,12 +381,11 @@ async def publish_solder(
                 continue
             finally:
                 advance(index, check_count, f"Processed {index}/{check_count}: {label}")
-            new_versions.append(package)
 
         if verification_errors:
             raise ValueError(
                 f"Metadata/mirror verification failed for {len(verification_errors)}/{len(desired_versions)} packages. "
-                "All packages were processed; existing versions were trusted. No changes were made to Solder.\n- " + "\n- ".join(verification_errors)
+                "All packages were processed. No changes were made to Solder.\n- " + "\n- ".join(verification_errors)
             )
 
         try:
@@ -397,10 +442,10 @@ async def publish_solder(
             for name, mod_version in desired_versions.items():
                 if actual[name]["version"] != mod_version:
                     raise ValueError(f"Published manifest has the wrong version of {name}; build remains private.")
-            for package in new_versions:
+            for package, url in verified_packages:
                 remote = actual[package.name]
                 _check_version(package, remote)
-                if remote["url"] != mirror + package.path:
+                if remote["url"] != url:
                     raise ValueError(f"Published manifest differs for {package.name}; build remains private.")
             for field, setting in (
                 ("minecraft", "minecraft"),

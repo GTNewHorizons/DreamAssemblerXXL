@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 
 import orjson
 
-from daxxl.models.gtnh_release import parse_manifest
+from daxxl.models.gtnh_release import parse_named_manifest
 from daxxl.services.catalog_store import CURRENT_SCHEMA_VERSION, CatalogStore, JsonObject, json_text, parse_object, read_object, write_if_changed
 
 MANIFESTS = Path("releases/manifests")
@@ -54,7 +54,7 @@ def stage_manifests(catalog: Path, source: Path, destination: Path, paths: tuple
             raise ValueError(f"Not a manifest path: {path}")
         if not cutover and not (source / path).resolve().is_relative_to(source.resolve()):
             raise ValueError(f"Not a manifest path: {path}")
-        release = parse_manifest(read_input(path))
+        release = parse_named_manifest(read_input(path), path)
         if not cutover and release.mods is not None:
             raise ValueError(f"{path}: already V2; no forward transformation")
         selected, errors = release.selections(assets)
@@ -77,7 +77,7 @@ def stage_manifests(catalog: Path, source: Path, destination: Path, paths: tuple
         for path, data in output.items():
             write_if_changed(stage / path, data)
             if path.is_relative_to(MANIFESTS):
-                parse_manifest(read_object(stage / path))
+                parse_named_manifest(read_object(stage / path), path)
         if destination.exists() or destination.is_symlink():
             raise ValueError(f"Destination already exists: {destination}")
         stage.rename(destination)

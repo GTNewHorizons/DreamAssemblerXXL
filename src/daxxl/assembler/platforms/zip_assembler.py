@@ -1,6 +1,6 @@
 from collections.abc import Callable
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZipFile
 
 from daxxl.app_context import AppContext
 from daxxl.assembler.downloader import get_asset_version_cache_location
@@ -10,7 +10,6 @@ from daxxl.gtnh_logger import get_logger
 from daxxl.models.gtnh_release import GTNHRelease
 from daxxl.models.gtnh_version import GTNHVersion
 from daxxl.models.mod_info import GTNHModInfo
-from daxxl.utils import normalize_archive_permissions
 
 log = get_logger(__name__)
 
@@ -106,18 +105,14 @@ class ZipAssembler(GenericAssembler):
             amount_of_files += self.get_amount_of_files_in_locales()
 
         self.delta_progress = 100 / amount_of_files
-        await GenericAssembler.assemble(self, side, verbose)
-
-        if side.is_server():
-            log.info("Adding server assets to the server release.")
-            with ZipFile(self.get_archive_path(side), "a", compression=ZIP_DEFLATED) as archive:
+        async with self.open_archive(side) as archive:
+            await self.add_pack_contents(side, archive, verbose)
+            if side.is_server():
+                log.info("Adding server assets to the server release.")
                 await self.add_server_assets(archive, server_brand, side)
-                await normalize_archive_permissions(archive)
-        if side.is_client():
-            log.info("Adding locales to client release.")
-            with ZipFile(self.get_archive_path(side), "a", compression=ZIP_DEFLATED) as archive:
+            if side.is_client():
+                log.info("Adding locales to client release.")
                 await self.add_localisation_files(archive)
-                await normalize_archive_permissions(archive)
 
     def get_server_assets(self, server_brand: ServerBrand, side: Side) -> list[Path]:
         """

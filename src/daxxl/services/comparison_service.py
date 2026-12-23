@@ -5,6 +5,8 @@ from daxxl.defs import Side
 from daxxl.gtnh_logger import get_logger
 from daxxl.models.available_assets import AvailableAssets
 from daxxl.models.gtnh_release import GTNHRelease
+from daxxl.models.mod_version_info import ModVersionInfo
+from daxxl.models.versionable import version_is_older
 
 log = get_logger(__name__)
 
@@ -51,6 +53,27 @@ class ComparisonService:
         current, baseline, _ = self._compare(release, previous_release)
         return {current[key][0].name for key in current.keys() & baseline.keys() if current[key][1].version != baseline[key][1].version}
 
+    def describe_changes(self, release: GTNHRelease, previous: GTNHRelease) -> list[str]:
+        def label(info: ModVersionInfo) -> str:
+            return f"{info.version} · {info.side.value}" if info.side else info.version
+
+        current, baseline, errors = self._compare(release, previous)
+        changes = [f"Unresolved: {error}" for error in sorted(set(errors))]
+        if release.config != previous.config:
+            changes.append(f"Config: {previous.config} → {release.config}")
+        if release.visible != previous.visible:
+            changes.append(f"Visibility: {'shown' if release.visible else 'hidden'}")
+        for key in sorted(current.keys() | baseline.keys(), key=lambda key: (current.get(key) or baseline[key])[0].name.casefold()):
+            if key not in baseline:
+                mod, info = current[key]
+                changes.append(f"Added: {mod.name} ({label(info)})")
+            elif key not in current:
+                mod, info = baseline[key]
+                changes.append(f"Removed: {mod.name} ({label(info)})")
+            elif (before := baseline[key][1]) != (after := current[key][1]):
+                changes.append(f"Changed: {current[key][0].name} ({label(before)} → {label(after)})")
+        return changes
+
     def generate_changelog(self, release: GTNHRelease, previous_release: GTNHRelease | None = None) -> dict[str, list[str]]:
         current, baseline, errors = self._compare(release, previous_release)
         changelog: dict[str, list[str]] = defaultdict(list)
@@ -70,12 +93,16 @@ class ComparisonService:
             if old_version == new_version:
                 continue
             versions = mod.get_versions(left=old_version.version if old_version else None, right=new_version.version)
-            if not versions:
+            entries = [ChangelogEntry(version=v.version_tag, changelog_str=v.changelog, prerelease=v.prerelease) for v in versions]
+            if old_version is not None and version_is_older(new_version.version, old_version.version):
+                # A rollback must not present the older release's notes as newly applied changes.
+                entries = [ChangelogEntry(version=tag, changelog_str=None, prerelease=False) for tag in (old_version.version, new_version.version)]
+            if not entries:
                 continue
             mod_changelog = ChangelogCollection(
                 pack_release_version=release.version,
                 mod_name=mod.name,
-                changelog_entries=[ChangelogEntry(version=v.version_tag, changelog_str=v.changelog, prerelease=v.prerelease) for v in versions],
+                changelog_entries=entries,
                 oldest_side=old_version.side if old_version else None,
                 newest_side=new_version.side or mod.side,
                 new_mod=old_version is None,

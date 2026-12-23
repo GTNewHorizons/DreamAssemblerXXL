@@ -1,9 +1,10 @@
 import asyncio
-import os
 import re
 import shutil
-from collections.abc import Callable
+from collections.abc import AsyncIterator, Callable
+from contextlib import asynccontextmanager
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from colorama import Fore
@@ -279,50 +280,35 @@ class GenericAssembler:
         changelog_arcname = self.config_root / self.changelog_path.name if self.config_root is not None and self.changelog_path is not None else None
         self.add_changelog(archive, arcname=changelog_arcname)
 
-    async def run_stuff_before_assembling(self, side: Side) -> None:
-        """
-        Method allowing to run stuff before the actual assembling but after the archive removal if it was already existing.
-        Useful for assemblers like MobileAssembler that needs to insert the metadata inside the zip first for instance.
-
-        :param side: target side
-        :return: None
-        """
-        pass
+    @asynccontextmanager
+    async def open_archive(self, side: Side) -> AsyncIterator[ZipFile]:
+        path = self.get_archive_path(side)
+        log.info(f"Constructing {Fore.YELLOW}{side}{Fore.RESET} archive at {Fore.YELLOW}'{path}'{Fore.RESET}")
+        with TemporaryDirectory(dir=path.parent) as staging_dir:
+            staged_path = Path(staging_dir) / path.name
+            with ZipFile(staged_path, "w", compression=ZIP_DEFLATED) as archive:
+                yield archive
+                await normalize_archive_permissions(archive)
+            staged_path.replace(path)
+        log.info("Archive created successfully!")
 
     async def assemble(self, side: Side, verbose: bool = False) -> None:
-        """
-        Method to assemble the release.
+        async with self.open_archive(side) as archive:
+            await self.add_pack_contents(side, archive, verbose)
 
-        :param side: target side
-        :param verbose: flag to enable the verbose mode
-        :return: None
-        """
+    async def add_pack_contents(self, side: Side, archive: ZipFile, verbose: bool) -> None:
         if side not in {Side.CLIENT, Side.SERVER, Side.CLIENT_JAVA9, Side.SERVER_JAVA9}:
             raise Exception(f"Can only assemble release for CLIENT or SERVER, not {side}")
 
-        archive_name: Path = self.get_archive_path(side)
-
-        # deleting any existing archive
-        if os.path.exists(archive_name):
-            os.remove(archive_name)
-            log.warn(f"Previous archive {Fore.YELLOW}'{archive_name}'{Fore.RESET} deleted")
-
-        await self.run_stuff_before_assembling(side)
-
-        log.info(f"Constructing {Fore.YELLOW}{side}{Fore.RESET} archive at {Fore.YELLOW}'{archive_name}'{Fore.RESET}")
-
-        with ZipFile(self.get_archive_path(side), "a", compression=ZIP_DEFLATED) as archive:
-            log.info("Adding mods to the archive")
-            await self.add_mods(side, self.get_mods(side), archive, verbose=verbose)
-            await self.yield_to_event_loop()
-            log.info("Adding config to the archive")
-            await self.add_config(side, self.get_config(), archive, verbose=verbose)
-            await self.yield_to_event_loop()
-            log.info("Generating the readme for the modpack repo")
-            self.generate_readme()
-            await self.yield_to_event_loop()
-            await normalize_archive_permissions(archive)
-            log.info("Archive created successfully!")
+        log.info("Adding mods to the archive")
+        await self.add_mods(side, self.get_mods(side), archive, verbose=verbose)
+        await self.yield_to_event_loop()
+        log.info("Adding config to the archive")
+        await self.add_config(side, self.get_config(), archive, verbose=verbose)
+        await self.yield_to_event_loop()
+        log.info("Generating the readme for the modpack repo")
+        self.generate_readme()
+        await self.yield_to_event_loop()
 
     def get_archive_path(self, side: Side) -> Path:
         """
@@ -390,13 +376,15 @@ class GenericAssembler:
 
         for mod, version in github_mods:
             assert isinstance(mod, GTNHModInfo)
-            lines.append(f"| [{mod.name}]({mod.repo_url}) | {version.version_tag} |")
+            label = f"[{mod.name}]({mod.repo_url})" if mod.repo_url else mod.name
+            lines.append(f"| {label} | {version.version_tag} |")
 
         external_mods: list[tuple[GTNHModInfo, GTNHVersion]] = self.external_mods(valid_sides)
 
         for mod, version in external_mods:
             assert not mod.is_github()
-            lines.append(f"| [{mod.name}]({mod.external_url}) | {version.version_tag} |")
+            label = f"[{mod.name}]({mod.external_url})" if mod.external_url else mod.name
+            lines.append(f"| {label} | {version.version_tag} |")
 
         return "\n".join(sorted(lines, key=lambda x: x.lower()))
 

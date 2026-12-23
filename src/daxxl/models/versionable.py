@@ -58,8 +58,8 @@ class Versionable(BaseModel):
             return True
         return False
 
-    def get_latest_version(self) -> GTNHVersion | None:
-        return self.versions[-1] if self.versions else None
+    def get_latest_version(self, *, exclude_pre: bool = False) -> GTNHVersion | None:
+        return next((version for version in reversed(self.versions) if not exclude_pre or not version.version_tag.endswith("-pre")), None)
 
     def get_version(self, version: str) -> GTNHVersion | None:
         idx = self.get_version_idx(version)
@@ -80,12 +80,12 @@ class Versionable(BaseModel):
         return self.get_version_idx(version) is not None
 
     def get_versions(self, left: str | None, right: str) -> list[GTNHVersion]:
-        right_idx = bisect.bisect_right(self.versions, LegacyVersion(right), key=version_sort_key)
-        if not left:
-            return self.versions[:right_idx]
-
-        left_idx = bisect.bisect_left(self.versions, LegacyVersion(left), key=version_sort_key)
-        return self.versions[left_idx:right_idx]
+        left_idx = self.get_version_idx(left) if left is not None else 0
+        right_idx = self.get_version_idx(right)
+        if left_idx is None or right_idx is None:
+            return []
+        step = 1 if left_idx <= right_idx else -1
+        return [self.versions[index] for index in range(left_idx, right_idx + step, step)]
 
 
 @contextmanager
@@ -104,13 +104,17 @@ def full_version_refresh(asset: Versionable, latest_version_floor: str = "") -> 
     """
     previous_versions = asset.versions
     previous_latest_version = asset.latest_version
+    previous_needs_attention = asset.needs_attention
     asset.versions = []
     asset.latest_version = latest_version_floor
     try:
         yield
+        if not asset.versions:
+            raise ValueError(f"No usable releases found for {asset.name}; kept its existing history.")
     except BaseException:
         asset.versions = previous_versions
         asset.latest_version = previous_latest_version
+        asset.needs_attention = previous_needs_attention
         raise
 
 

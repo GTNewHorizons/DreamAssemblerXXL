@@ -9,6 +9,30 @@ To run DreamAssemblerXXL do type the following commands in a terminal/console at
 - (only if you are on windows) `chcp 65001`
 - `uv run python -m daxxl.gui.gui`
 
+To try the new Tkinter workspace alongside the existing GUI, install the V2 catalog first, then run
+`uv run --locked python -m daxxl.gui.gui2`. The old command is unchanged. In the new workspace,
+`Ctrl+F` searches the active Catalog or Releases tab and `Ctrl+S` saves the release draft.
+Releases has three sub-tabs: **Manual releases**, **Daily**, and **Experimental**.
+They share one active draft and the Builds tab. Switching releases or channels
+offers Save, Discard, or Cancel when the draft has unsaved changes.
+In **Manual releases**, **Previous release** edits the draft's changelog baseline; Save
+persists it without another prompt. **New from…** leaves this field empty.
+Select and save a previous release before assembling in GUI2, including the Technic ZIP;
+an assembly attempt with an empty baseline shows an error popup. Cache preparation
+remains available. The copied mods and **Compare** remain independent of this choice.
+
+**Daily** and **Experimental** show the current channel and its previous-cycle snapshot,
+including hidden snapshots. Their local trial and CI-run link are in the corresponding sub-tab.
+The active channel's baseline is fixed: `daily` uses `previous_daily`, and `experimental`
+uses `previous_experimental`. Saving or assembling with another or empty baseline is rejected,
+including outside GUI2. Missing snapshots are reported explicitly.
+A local trial updates the draft without rotating snapshots or reserving a CI build number.
+All saved releases and snapshots remain available as copy sources and for exploratory **Compare**.
+
+Java **25** is the default runtime because it is an LTS release, including for Technic.
+The **Java 17–26** archive label indicates only the presumed compatibility range, not a
+different default runtime or validation of every Java version in that range.
+
 DreamAssemblerXXL can be split up in 3 categories: Modpack management (in green), Mod management (in red) and File exclusion management (in yellow)
 
 ![image](https://user-images.githubusercontent.com/12850933/187891144-e9cd9402-eaea-4a10-a658-a46094884f8b.png)
@@ -36,8 +60,36 @@ The file exclusion management section allows you to remove certains files from G
 - Use `uv run python -m daxxl.cli.catalog artifacts --help` to set tracking, declare a manual origin or an exact mirror, fetch native digests, or explicitly approve a different file or a verified republication.
 - For local CurseForge access, put the key alone on one line in `~/.curseforge_api_key` (`%USERPROFILE%\.curseforge_api_key` on Windows), outside the repository. A non-empty `CURSEFORGE_API_KEY` environment variable takes precedence, including in Actions. Use the key only for authorized GTNH mod files. Catalog migration never needs it.
 - The first verification of a CurseForge origin requires the key and the exact project and file IDs, even for a ZIP or Prism build. A legacy URL alone cannot establish that identity. Set the `CURSEFORGE_API_KEY` Actions secret before running builds that need this check; the custom workflow does not run the CurseForge exporter. For CurseForge and Modrinth, `accept-republication` rechecks the same exact file reference against a previously verified hash; it does not replace it with a different provider file.
+- If an origin URL is still recorded but unreachable, the GUI can offer to recover an old-layout cached JAR after verifying its recorded SHA-256. Decline and refresh the catalog if the release was republished. Missing origin URLs, identity or digest conflicts, and unverified first platform downloads do not permit this recovery. CLI/CI refuses this fallback.
 - Once the split catalog is present, use `dry-run=true` to check that `accept` and `upload` are skipped. This is not required for the final data cutover. Rolling diagnostic media stays in the run.
 - If acceptance fails, do not publish. For a stale delta start a new build on `master`. If publication fails **after** acceptance, select **Re-run failed jobs** on that same run, not **Re-run all jobs**. The run summary identifies the accepted commit and bundle ID. If the bundle expired, recovery stops rather than rebuilding under the same release name.
+
+### Repair an incomplete origin
+
+GUI2's **Origin** panel identifies the catalog record, exact tag, JSONL file and missing
+field. Repair the existing version as follows:
+
+1. Save or discard pending drafts, close the GUI and stop other writers to this checkout.
+2. Open the indicated `catalog/versions/<catalog-id>.jsonl`. Locate the single JSON object
+   whose `version_tag` equals the displayed tag. Edit only its `origin` fields, retaining
+   one JSON object per line.
+3. Confirm the identity of that exact JAR on its provider:
+   - CurseForge: `project_id` and `file_id` are positive integer IDs.
+   - Modrinth: `project_id`, `version_id` and `filename` identify the exact file.
+   - GitHub: retain the recorded `repo`; supply the exact integer `asset_id` or an HTTPS
+     `download_url` of the form `https://github.com/<owner>/<repo>/releases/download/<tag>/<filename>`.
+   Do not infer the origin's project from the mod's settings, substitute a newer file, or
+   erase recorded hashes or approvals to make verification pass. If the identity cannot
+   be established, leave the reference blocked.
+4. From the repository root, validate the edited catalog without writing it:
+   ```console
+   uv run --locked python -c "from pathlib import Path; from daxxl.services.catalog_store import CatalogStore; CatalogStore(Path.cwd()).load(); print('Catalog valid')"
+   ```
+   This checks catalog structure, not the remote file's identity or bytes.
+5. Reopen GUI2, select the same mod and tag, and use **Origin → Read metadata**.
+   CurseForge needs the key described above. Then use **Prepare release cache** on a
+   saved release containing that tag to verify the JAR. Resolve any identity or digest
+   conflict before building; do not approve a different file as a missing-field repair.
 
 ## Publish a new version to Technic Solder
 
@@ -74,8 +126,12 @@ to the target pack. The Technic Platform linking key is not a bearer token.
    Keep the mirror URL's trailing slash.
 3. Once the upload is done, click **Publish Solder build**. The button does not upload
    any files. It checks the loaded release against the selection saved in the update ZIP,
-   then checks the required ZIPs on the mirror before making any writes. If the selection
+   then checks the required ZIPs on the mirror before making any writes. It also checks
+   each selected mod's packaged JAR against its catalog SHA-256, including versions
+   already registered in Solder and omitted from the update ZIP. If the selection
    changed or an older ZIP has no saved selection, regenerate it and upload the changes.
+   If a registered version contains different JAR bytes, use a new version; the existing
+   Solder version is never overwritten.
 
 ### GUI configuration file
 
@@ -164,10 +220,12 @@ a Java 25 installation manually. The bundled `version.json` supplies lwjgl3ify's
 and main class; the JVM patch adds the requested arguments and selects Java 25. The mandatory
 Java 25 `modpack` package is still distributed separately.
 
-An exact mod/version already registered in Solder is reused without downloading its
-mirror ZIP. For `gtnh-java-args`, publication also checks the stored MD5 and size against
-the local ZIP. An existing mod entry alone does not qualify: each new version must
-still pass verification.
+An exact mod/version already registered in Solder is reused after verification.
+For selected JARs, publication downloads the registered mirror ZIP, checks its MD5
+and size when recorded, and compares the embedded JAR's SHA-256 with the selected
+catalog artifact. For `gtnh-java-args`, it downloads the registered ZIP and checks
+its bytes, stored MD5 and size against the local ZIP. An existing mod entry alone
+does not qualify: each new version must still pass verification.
 
 For a version not yet registered, the update ZIP must contain its package. The publisher
 downloads the mirror ZIP and verifies its size and MD5 against that package. No mod or

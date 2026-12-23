@@ -363,13 +363,19 @@ class GithubPanel(LabelFrame, TtkLabelFrame):
             showerror("No repository name selected.", "Please select a repository before trying to edit it.")
             return
 
+        try:
+            if not await context.asset_service.delete_mod(repo_name):
+                return
+        except (OSError, ValueError) as error:
+            showerror("Cannot delete repository", str(error))
+            return
         repo_list: list[str] = sorted([name for name in self.listbox.get_values() if name != repo_name])
         self.listbox.set_values(repo_list)
         self.reset_mod_info_callback()
 
         self.delete_mod_from_memory(repo_name)
 
-        if await context.asset_service.delete_mod(repo_name) and verbose:
+        if verbose:
             showinfo("Repository successfully deleted", f"{repo_name} has been successfully deleted from assets.")
 
     async def refresh_repo(self) -> None:

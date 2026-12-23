@@ -101,7 +101,7 @@ def test_gui_publication_uses_config_and_restores_progress_on_failure(tmp_path, 
     window = create_autospec(
         gui.Window,
         instance=True,
-        controller=SimpleNamespace(version="2", technic_package_versions=AsyncMock(return_value={"same": "1"})),
+        controller=SimpleNamespace(version="2", technic_publication_requirements=AsyncMock(return_value=({"same": "1"}, {"same": "a" * 64}))),
         toggled=True,
         current_task_reset_callback=lambda: values.update(task=0),
         global_reset_callback=lambda: values.update({"global": 0}),
@@ -300,6 +300,7 @@ def publication(tmp_path, monkeypatch):
 
 def publish(archive, server, **kwargs):
     kwargs.setdefault("progress", lambda _: None)
+    kwargs.setdefault("jar_hashes", {})
     return asyncio.run(publish_solder(archive, "2", "https://solder.test/api/", "test-secret", "pack", desired_versions=server.desired_versions, **kwargs))
 
 
@@ -428,13 +429,20 @@ def test_failed_writes_are_not_retried_or_followed_by_publication(publication, m
         assert not server.build["is_published"] and server.build["private"]
 
 
-def test_registered_versions_skip_checks_and_both_progress_bars_complete_on_gui_thread(publication):
+def test_registered_jars_are_checked_and_both_progress_bars_complete_on_gui_thread(publication):
     archive, server = publication
     for package in server.packages.values():
         server.versions[package.name, package.version] = server.mod(package.name, package.version, server.files[package.path])
         server.mod_names.add(package.name)
-    server.versions["same", "1"].update(md5="0" * 32, filesize=None)
-    server.files.clear()  # Any mirror request would fail; existing metadata must not be compared with local ZIPs.
+    for name in ("same", "lwjgl3ify"):
+        version = server.desired_versions[name]
+        contents = zip_bytes(f"mods/{name}.jar", name.encode())
+        server.versions[name, version] = server.mod(name, version, contents)
+        server.files[f"mods/{name}/{name}-{version}.zip"] = contents
+    server.versions["same", "1"]["filesize"] = None
+    for metadata in server.versions.values():
+        metadata["md5"] = metadata["md5"].upper()
+    jar_hashes = {name: hashlib.sha256(name.encode()).hexdigest() for name in server.desired_versions}
     phases, overall = [], [0.0]
     gui_thread = threading.get_ident()
 
@@ -450,14 +458,23 @@ def test_registered_versions_skip_checks_and_both_progress_bars_complete_on_gui_
         assert threading.get_ident() == gui_thread and amount >= 0
         overall.append(overall[-1] + amount)
 
-    publish(archive, server, task_progress_callback=update_task, global_progress_callback=update_global, current_task_reset_callback=reset_task)
+    publish(
+        archive,
+        server,
+        jar_hashes=jar_hashes,
+        task_progress_callback=update_task,
+        global_progress_callback=update_global,
+        current_task_reset_callback=reset_task,
+    )
     for values in [overall, *phases]:
         assert values == sorted(values)
         assert all(0 <= value <= 100.000001 for value in values)
         assert values[-1] == pytest.approx(100)
     assert any(0 < value < 100 for value in overall)
-    assert server.mods["same"]["md5"] == "0" * 32 and server.mods["same"]["filesize"] is None
-    assert not any(path.startswith("/mods/") for _, path, _ in server.calls)
+    assert server.mods["same"]["filesize"] is None
+    assert {path for method, path, _ in server.calls if method == "GET" and path.startswith("/mods/")} == {
+        f"/mods/{name}/{name}-{version}.zip" for name, version in server.desired_versions.items()
+    } | {f"/{server.packages['gtnh-java-args'].path}"}
     assert not any(method == "POST" and (path == "/api/mod" or path.endswith("/version")) for method, path, _ in server.calls)
 
 

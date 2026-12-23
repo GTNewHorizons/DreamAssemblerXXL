@@ -7,7 +7,7 @@ from pydantic import Field, root_validator, validator
 
 from daxxl.defs import VersionableType
 from daxxl.gtnh_logger import get_logger
-from daxxl.models.artifact import GitHubOrigin, Origin, Platform, PlatformFiles, valid_digest
+from daxxl.models.artifact import ExternalMirror, GitHubOrigin, Origin, Platform, PlatformFiles, valid_digest
 from daxxl.models.base import GTNHBaseModel
 from daxxl.utils import AttributeDict
 
@@ -51,6 +51,7 @@ class GTNHVersion(GTNHBaseModel):
     sha256: str | None = None
     required_mirrors: list[Platform] = Field(default_factory=list)
     platform_files: PlatformFiles = Field(default_factory=PlatformFiles)
+    external_mirror: ExternalMirror | None = None
 
     @validator("sha256")
     def check_sha256(cls, value: str | None) -> str | None:

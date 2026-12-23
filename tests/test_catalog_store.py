@@ -1,26 +1,39 @@
 import asyncio
+import hashlib
 import subprocess
+from pathlib import Path
 from shutil import copytree
+from threading import Event, get_ident
+from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
 import pytest
 from click.testing import CliRunner
 from gidgethub.httpx import GitHubAPI
+from httpx import AsyncClient, MockTransport, Response
 
+from daxxl.assembler.downloader import get_asset_version_cache_location
 from daxxl.cli import catalog
 from daxxl.cli.catalog import cli, v0_to_v1
-from daxxl.defs import DevRelease, ModSource, Side
+from daxxl.defs import DevRelease, ModSource, Side, VersionableType
 from daxxl.exceptions import InvalidDailyIDException, NoModAssetFound
+from daxxl.gui.github.github_panel import GithubPanel
+from daxxl.models.artifact import GitHubOrigin, GitHubTracking
 from daxxl.models.available_assets import AvailableAssets
 from daxxl.models.gtnh_modpack import GTNHModpack
 from daxxl.models.gtnh_release import GTNHRelease
 from daxxl.models.gtnh_version import GTNHVersion
 from daxxl.models.mod_info import GTNHModInfo
+from daxxl.release_controller import ReleaseController
 from daxxl.services import asset_service, catalog_store
+from daxxl.services.artifact_service import IntegrityError, RepublicationError
+from daxxl.services.catalog_migration import v1_to_v2
 from daxxl.services.catalog_store import CatalogStore, json_text, read_object
 from daxxl.services.counter_service import CounterService
+from daxxl.services.download_service import DownloadService
 from daxxl.services.github_client import GitHubClient
 from daxxl.services.release_service import ReleaseService
+from daxxl.services.update_orchestrator import AssetUpdateError, AssetUpdateOrchestrator
 from daxxl.services.update_service import UpdateService
 from daxxl.utils import AttributeDict
 
@@ -165,12 +178,104 @@ def test_rejected_mod_does_not_block_the_next_save(split, monkeypatch, source):
             service.add_mod(mod)
 
     assert not service.assets.has_mod("ZED")
+    previous_side = service.assets.get_mod("Zed").side
+    with monkeypatch.context() as patch:
+        patch.setattr(service.store, "save", Mock(side_effect=ValueError("stale catalog")))
+        for _ in range(2):
+            with pytest.raises(ValueError, match="stale catalog"):
+                service.set_mod_side("Zed", Side.CLIENT)
+            assert service.assets.get_mod("Zed").side == previous_side
+            assert service.load_assets().get_mod("Zed").side == previous_side
     assert service.set_mod_side("Zed", Side.CLIENT)
     service.add_mod(mod.copy(update={"name": "Another"}))
     assert service.assets.has_mod("Another")
     persisted = service.load_assets()
     assert persisted.has_mod("Another") and not persisted.has_mod("ZED")
     assert persisted.get_mod("Zed").side == Side.CLIENT
+    with monkeypatch.context() as patch:
+        patch.setattr(service.store, "save", Mock(side_effect=ValueError("stale catalog")))
+        with pytest.raises(ValueError, match="stale catalog"):
+            asyncio.run(service.delete_mod("Zed"))
+    assert service.assets.has_mod("Zed") and service.load_assets().has_mod("Zed")
+    manifests = root / "releases" / "manifests"
+    manifests.mkdir(parents=True)
+    references = {
+        "daily": {"github_mods": {"Zed": "1"}, "external_mods": {}},
+        "hidden": {"schema_version": 2, "visible": False, "mods": {"zed": {"version_tag": "1", "side": "CLIENT"}}},
+    }
+    for name, fields in references.items():
+        (manifests / f"{name}.json").write_text(json_text({"version": name, "config": "1"} | fields), encoding="utf-8")
+    load = catalog_store.parse_object
+
+    def check_locked(data, location):
+        if str(manifests) in location:
+            with pytest.raises(ValueError, match="catalog is locked"):
+                service.store.save(service.assets)
+        return load(data, location)
+
+    with monkeypatch.context() as patch:
+        patch.setattr("daxxl.models.gtnh_release.parse_object", check_locked)
+        with pytest.raises(ValueError, match="daily, hidden"):
+            asyncio.run(service.delete_mod("Zed"))
+    assert service.assets.has_mod("Zed") and service.load_assets().has_mod("Zed")
+    for path in manifests.glob("*.json"):
+        path.unlink()
+    original = {path: path.read_bytes() for path in service.store.paths("zed")}
+    unlink = Path.unlink
+    for failed in original:
+
+        def fail_unlink(path, *args, **kwargs):
+            if path == failed:
+                raise PermissionError("catalog file in use")
+            return unlink(path, *args, **kwargs)
+
+        with monkeypatch.context() as patch:
+            patch.setattr(Path, "unlink", fail_unlink)
+            with pytest.raises(PermissionError, match="file in use"):
+                asyncio.run(service.delete_mod("Zed"))
+        assert service.assets.has_mod("Zed") and service.load_assets().has_mod("Zed")
+        assert {path: path.read_bytes() for path in original} == original
+    assert asyncio.run(service.delete_mod("Zed"))
+    assert not service.assets.has_mod("Zed") and not service.load_assets().has_mod("Zed")
+
+
+def test_addition_publishes_its_record_and_revision_together(split, monkeypatch):
+    _, legacy, _ = split
+    root = legacy.parent / "v2"
+    v1_to_v2(legacy, root)
+    monkeypatch.setattr(asset_service, "ROOT_DIR", root)
+    service = asset_service.AssetService(Mock(get_repo=AsyncMock(return_value=AttributeDict({"name": "Added"}))), Mock(), "owner")
+    mod = service.assets.get_mod("Zed").copy(deep=True)
+    mod.name, mod._catalog_id = "Added", None
+    monkeypatch.setattr(service, "mod_from_repo", AsyncMock(return_value=mod))
+    assert service.assets._catalog_revision is not None
+    revision = service.assets._catalog_revision.copy()
+    written, finish = Event(), Event()
+    save = service.store.save_mod
+
+    def pause_after_write(*args, **kwargs):
+        save(*args, **kwargs)
+        written.set()
+        assert finish.wait(5), "The loop did not release the addition"
+
+    monkeypatch.setattr(service.store, "save_mod", pause_after_write)
+
+    async def run():
+        task = asyncio.create_task(service.add_github_mod("Added"))
+        try:
+            assert await asyncio.to_thread(written.wait, 5)
+            assert not service.assets.has_mod("Added")
+            assert service.assets._catalog_revision == revision
+            with pytest.raises(ValueError, match="changed on disk"):
+                await service.delete_mod("Zed")
+        finally:
+            finish.set()
+            await task
+        assert await service.delete_mod("Zed")
+
+    asyncio.run(run())
+    for assets in (service.assets, service.load_assets()):
+        assert assets.has_mod("Added") and not assets.has_mod("Zed")
 
 
 def test_migration_and_scoped_writes(split):
@@ -179,7 +284,9 @@ def test_migration_and_scoped_writes(split):
     assert set(report["id_overrides"].values()) == {"mobs-info-curse", "mobs-info-github"}
 
     def snapshot():
-        return {p.relative_to(root).as_posix(): (p.read_bytes(), p.stat().st_mtime_ns) for p in root.rglob("*") if p.is_file()}
+        return {
+            p.relative_to(root).as_posix(): (p.read_bytes(), p.stat().st_mtime_ns) for p in root.rglob("*") if p.is_file() and root / "cache" not in p.parents
+        }
 
     initial = snapshot()
     assert all(b"\r\n" not in data and (not data or data.endswith(b"\n")) for data, _ in initial.values())
@@ -229,6 +336,14 @@ def test_regeneration_updates_history_without_rewriting_mod_settings(split, monk
     store = CatalogStore(root)
     fiche, history, state = store.paths("zed")
     original = [path.read_bytes() for path in (fiche, history, state)]
+    ui_thread = get_ident()
+    save = service.save_assets
+
+    def background_save():
+        assert get_ident() != ui_thread
+        save()
+
+    monkeypatch.setattr(service, "save_assets", background_save)
 
     async def regenerate(mod, repo):
         assert mod.side == Side.BOTH
@@ -270,6 +385,459 @@ def test_batch_regeneration_keeps_going_after_an_empty_history(split, monkeypatc
     assert assets.get_mod("Mobs-Info").latest_version == "2"
 
 
+def test_individual_refresh_cannot_leak_into_another_mod_edit(split, monkeypatch):
+    _, legacy, _ = split
+    root = legacy.parent / "v2"
+    v1_to_v2(legacy, root)
+    monkeypatch.setattr(asset_service, "ROOT_DIR", root)
+
+    async def upstream(url):
+        yield {
+            "tag_name": "2",
+            "body": "",
+            "prerelease": False,
+            "assets": [
+                {
+                    "id": 2,
+                    "name": "other.jar",
+                    "created_at": "2026-01-01T00:00:00Z",
+                    "url": "https://api.github.com/repos/owner/Other/releases/assets/2",
+                    "browser_download_url": "https://github.com/owner/Other/releases/download/2/other.jar",
+                }
+            ],
+        }
+
+    service = asset_service.AssetService(Mock(), Mock(getiter=upstream), "owner")
+    other = service.assets.get_mod("Zed").copy(deep=True)
+    other.name, other._catalog_id = "Other", None
+    other.auto_update = GitHubTracking(repo="owner/Other")
+    service.add_mod(other)
+    context = SimpleNamespace(asset_service=service, assets=service.assets)
+    host = Mock(
+        spec=GithubPanel,
+        listbox=Mock(has_selection=Mock(return_value=True), get_value_at_index=Mock(return_value="Other")),
+        get_context_callback=AsyncMock(return_value=context),
+    )
+    write = catalog_store.write_history
+
+    def refuse_new_history(path, entries):
+        if path == service.store.paths("other")[1] and any(entry["version_tag"] == "2" for entry in entries):
+            raise OSError("history write refused")
+        return write(path, entries)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(catalog_store, "write_history", refuse_new_history)
+        with pytest.raises(OSError, match="history write refused"):
+            asyncio.run(GithubPanel.refresh_repo(host))
+    assert service.assets.get_mod("Other").latest_version == service.load_assets().get_mod("Other").latest_version == "1"
+    controller = Mock(spec=ReleaseController, get_context=AsyncMock(return_value=context))
+    asyncio.run(ReleaseController.set_mod_side_default(controller, "Zed", Side.CLIENT))
+    assert service.load_assets().get_mod("Other").latest_version == "1"
+    assert asyncio.run(service.regen_github_repo_asset("Other"))
+    assert service.load_assets().get_mod("Other").latest_version == service.assets.get_mod("Other").latest_version == "2"
+
+
+@pytest.mark.parametrize("timing", ["hash first", "refresh first", "before adoption", "origin changed", "save failed"])
+def test_individual_refresh_preserves_concurrent_download_hashes(split, monkeypatch, jar_bytes, timing):
+    _, legacy, _ = split
+    root = legacy.parent / "v2"
+    v1_to_v2(legacy, root)
+    monkeypatch.setattr(asset_service, "ROOT_DIR", root)
+    monkeypatch.setattr("daxxl.assembler.downloader.CACHE_DIR", root / "cache")
+    service = asset_service.AssetService(Mock(), Mock(), "owner")
+    original = service.assets.get_mod("Zed")
+    mod = original.copy(deep=True)
+    mod.auto_update = GitHubTracking(repo="owner/Zed")
+    mod.versions = [GTNHVersion(version_tag="1", filename="zed.jar", origin=GitHubOrigin(repo="owner/Zed", asset_id=1))]
+    service.store.save_mod(mod, original=original, assets=service.assets)
+    service.assets.update_mod(mod)
+    payload = jar_bytes(b"verified old version")
+    digest = hashlib.sha256(payload).hexdigest()
+
+    async def run():
+        started, resume = asyncio.Event(), asyncio.Event()
+        adopt = Event()
+        if timing == "before adoption":
+            save_mod = service.store.save_mod
+            loop = asyncio.get_running_loop()
+
+            def pause_after_save(*args, **kwargs):
+                save_mod(*args, **kwargs)
+                loop.call_soon_threadsafe(started.set)
+                assert adopt.wait(5), "The loop did not release adoption"
+
+            monkeypatch.setattr(service.store, "save_mod", pause_after_save)
+
+        async def upstream(url):
+            if timing == "hash first":
+                started.set()
+                await resume.wait()
+            yield {
+                "tag_name": "2",
+                "body": "",
+                "prerelease": False,
+                "assets": [
+                    {
+                        "id": 2,
+                        "name": "zed-2.jar",
+                        "created_at": "2026-01-01T00:00:00Z",
+                        "url": "https://api.github.com/repos/owner/Zed/releases/assets/2",
+                        "browser_download_url": "https://github.com/owner/Zed/releases/download/2/zed-2.jar",
+                    }
+                ],
+            }
+
+        async def respond(request):
+            if request.headers["Accept"] == "application/vnd.github+json":
+                return Response(200, json={"id": 1, "digest": "sha256:" + digest})
+            if timing not in {"hash first", "before adoption"}:
+                started.set()
+                await resume.wait()
+            return Response(200, content=payload)
+
+        monkeypatch.setattr(service.gh, "getiter", upstream)
+        async with AsyncClient(transport=MockTransport(AsyncMock(side_effect=respond))) as client:
+            downloader = DownloadService(client, service.assets, save=service.save_assets)
+            if timing in {"hash first", "before adoption"}:
+                task = asyncio.create_task(service.regen_github_repo_asset("Zed"))
+            else:
+                task = asyncio.create_task(downloader.download_asset(mod, "1"))
+            try:
+                await asyncio.wait_for(started.wait(), 5)
+                if timing == "before adoption":
+                    with pytest.raises(ValueError, match="changed on disk"):
+                        await downloader.download_asset(mod, "1")
+                    assert service.load_assets().get_mod("Zed").latest_version == "2"
+                    adopt.set()
+                    assert await task
+                    assert await downloader.download_asset(service.assets.get_mod("Zed"), "1") is not None
+                elif timing == "hash first":
+                    assert await downloader.download_asset(mod, "1") is not None
+                    saved_version = service.load_assets().get_mod("Zed").get_version("1")
+                    assert saved_version is not None and saved_version.sha256 == digest
+                    resume.set()
+                    with pytest.raises(ValueError, match="changed on disk"):
+                        await task
+                    assert service.assets.get_mod("Zed").latest_version == "1"
+                    assert await service.regen_github_repo_asset("Zed")
+                else:
+                    assert await service.regen_github_repo_asset("Zed")
+                    if timing == "origin changed":
+                        current_version = service.assets.get_mod("Zed").get_version("1")
+                        assert current_version is not None
+                        current_version.origin = GitHubOrigin(repo="owner/Zed", asset_id=99)
+                        service.save_assets()
+                    elif timing == "save failed":
+                        downloader.save = Mock(side_effect=OSError("hash write refused"))
+                    resume.set()
+                    if timing == "origin changed":
+                        with pytest.raises(IntegrityError, match="changed during download"):
+                            await task
+                    elif timing == "save failed":
+                        with pytest.raises(OSError, match="hash write refused"):
+                            await task
+                    else:
+                        assert await task is not None
+            finally:
+                resume.set()
+                adopt.set()
+                await asyncio.gather(task, return_exceptions=True)
+        expected = None if timing in {"origin changed", "save failed"} else digest
+        for assets in (service.assets, service.load_assets()):
+            current = assets.get_mod("Zed")
+            current_version = current.get_version("1")
+            assert current.latest_version == "2" and current_version is not None and current_version.sha256 == expected
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("writer", ["translations", "live catalog"])
+def test_full_save_rejects_an_individual_refresh_after_serialization(split, monkeypatch, writer):
+    _, legacy, _ = split
+    root = legacy.parent / "v2"
+    v1_to_v2(legacy, root)
+    monkeypatch.setattr(asset_service, "ROOT_DIR", root)
+    service = asset_service.AssetService(Mock(get_repo=AsyncMock(return_value=Mock())), Mock(), "owner")
+    original = service.assets.get_mod("Zed")
+    mod = original.copy(deep=True)
+    mod.auto_update = GitHubTracking(repo="owner/Zed")
+    service.store.save_mod(mod, original=original, assets=service.assets)
+    service.assets.update_mod(mod)
+    revision = service.assets._catalog_revision
+    assert revision is not None
+    expected = revision.copy()
+    translations = service.assets.translations.copy(deep=True)
+    serialized, finish = Event(), Event()
+    document = catalog_store.asset_document
+
+    def pause_after_serialization(assets):
+        result = document(assets)
+        if not serialized.is_set():
+            serialized.set()
+            assert finish.wait(5), "The loop did not release the full save"
+        return result
+
+    async def update_mod(candidate):
+        candidate.add_version(GTNHVersion(version_tag="2", origin=candidate.versions[0].origin))
+        return True
+
+    async def update_translations(candidate, repo):
+        candidate.add_version(GTNHVersion(version_tag="2-latest"))
+        return True
+
+    monkeypatch.setattr(catalog_store, "asset_document", pause_after_serialization)
+    monkeypatch.setattr(service, "update_tracked_mod", update_mod)
+    monkeypatch.setattr(service, "update_translations_from_repo", update_translations)
+
+    async def run():
+        operation = service.regen_translation_assets() if writer == "translations" else asyncio.to_thread(service.save_assets)
+        task = asyncio.create_task(operation)
+        try:
+            assert await asyncio.to_thread(serialized.wait, 5), "The full save did not reach serialization"
+            assert await service.regen_github_repo_asset("Zed")
+            assert revision == expected
+            assert service.assets._catalog_revision != expected
+            finish.set()
+            with pytest.raises(ValueError, match="changed on disk"):
+                await task
+        finally:
+            finish.set()
+            await asyncio.gather(task, return_exceptions=True)
+
+    asyncio.run(run())
+    for assets in (service.assets, service.load_assets()):
+        assert assets.get_mod("Zed").latest_version == "2"
+        assert assets.translations == translations
+
+
+@pytest.mark.parametrize("schema", [1, 2])
+def test_translation_refresh_adopts_only_saved_candidates(split, monkeypatch, schema):
+    _, root, _ = split
+    if schema == 2:
+        target = root.parent / "v2"
+        v1_to_v2(root, target)
+        root = target
+    monkeypatch.setattr(asset_service, "ROOT_DIR", root)
+    service = asset_service.AssetService(Mock(get_repo=AsyncMock(return_value=Mock())), Mock(), "owner")
+    before = service.assets.translations.copy(deep=True)
+    write = catalog_store.write_if_changed
+
+    def refuse(path, text):
+        if path.name == "translations.json" and "2-latest" in text:
+            raise OSError("translation write refused")
+        return write(path, text)
+
+    async def run():
+        started, resume = asyncio.Event(), asyncio.Event()
+
+        async def update(translations, repo):
+            translations.add_version(GTNHVersion(version_tag="2-latest"))
+            started.set()
+            await resume.wait()
+            return True
+
+        monkeypatch.setattr(service, "update_translations_from_repo", update)
+        with monkeypatch.context() as patch:
+            patch.setattr(catalog_store, "write_if_changed", refuse)
+            task = asyncio.create_task(service.regen_translation_assets())
+            try:
+                await asyncio.wait_for(started.wait(), 5)
+                assert service.assets.translations == before
+                assert service.set_mod_side("Zed", Side.CLIENT)
+                assert service.load_assets().translations == before
+                resume.set()
+                with pytest.raises(OSError, match="translation write refused"):
+                    await task
+            finally:
+                resume.set()
+                await asyncio.gather(task, return_exceptions=True)
+        assert service.assets.translations == before
+        assert service.set_mod_side("Zed", Side.BOTH)
+        assert service.load_assets().translations == before
+        await service.regen_translation_assets()
+        assert service.assets.translations == service.load_assets().translations
+        assert service.assets.translations.latest_version == "2-latest"
+        assert [version.version_tag for version in service.assets.translations.versions] == ["2-latest"]
+
+    asyncio.run(run())
+
+
+def test_config_refresh_preserves_history_and_failed_writes(split, monkeypatch, jar_bytes):
+    _, root, _ = split
+    monkeypatch.setattr(asset_service, "ROOT_DIR", root)
+    github = Mock(spec=GitHubClient)
+    github.get_repo = AsyncMock(return_value=Mock())
+    service = asset_service.AssetService(github, Mock(spec=GitHubAPI), "example")
+
+    async def refresh(config, repo):
+        config.add_version(GTNHVersion(version_tag="2"))
+        return True
+
+    monkeypatch.setattr(service, "update_versionable_from_repo", refresh)
+    asyncio.run(service.regen_config_assets())
+    assert [version.version_tag for version in service.assets.config.versions] == ["1", "2"]
+    assert service.load_assets().config == service.assets.config
+    assert service.assets.config.latest_version == "2"
+    previous = service.assets.config.copy(deep=True)
+    with monkeypatch.context() as patch:
+        patch.setattr(service.store, "save", Mock(side_effect=OSError("disk full")))
+        with pytest.raises(OSError, match="disk full"):
+            asyncio.run(service.regen_config_assets())
+    assert service.assets.config == previous and service.load_assets().config == previous
+    monkeypatch.setattr(service, "update_versionable_from_repo", AsyncMock(return_value=False))
+    with pytest.raises(ValueError, match="No usable releases"):
+        asyncio.run(service.regen_config_assets())
+    assert service.assets.config == previous and service.load_assets().config == previous
+
+    async def older(config, repo):
+        config.add_version(GTNHVersion(version_tag="1"))
+        config.add_version(GTNHVersion(version_tag="3-pre"))
+        return True
+
+    monkeypatch.setattr(service, "update_versionable_from_repo", older)
+    asyncio.run(service.regen_config_assets())
+    saved = service.load_assets()
+    assert saved.config.has_version("2") and saved.config.archived_versions == ["2"]
+    updates = UpdateService(saved, Mock(), AsyncMock())
+    for channel, expected in ((DevRelease.DAILY, "1"), (DevRelease.EXPERIMENTAL, "3-pre")):
+        generated, _ = asyncio.run(updates.update_release(channel.value, GTNHRelease(version=channel.value, config="2", mods={}), update_available=False))
+        assert generated.config == expected
+
+    restored = False
+    asset_id = 20
+
+    async def upstream(url):
+        for tag in ("1", "2", "3-pre"):
+            yield {
+                "tag_name": tag,
+                "zipball_url": f"https://example.test/source-{tag}.zip",
+                "prerelease": tag.endswith("-pre"),
+                "body": "",
+                "assets": [
+                    {
+                        "name": f"restored-{tag}.zip",
+                        "created_at": "2026-01-01T00:00:00Z",
+                        "url": f"https://api.github.com/repos/owner/Config/releases/assets/{asset_id}"
+                        if tag == "2"
+                        else f"https://example.test/restored-{tag}.zip",
+                        "browser_download_url": f"https://example.test/restored-{tag}.zip",
+                    }
+                ]
+                if tag != "2" or restored
+                else [],
+            }
+
+    service.assets.config.versionable_type = VersionableType.config
+    archived_version = service.assets.config.get_version("2")
+    assert archived_version is not None
+    archived_version.filename = "old.zip"
+    monkeypatch.setattr(service.gh, "getiter", upstream)
+    monkeypatch.setattr(service, "update_versionable_from_repo", asset_service.AssetService.update_versionable_from_repo.__get__(service))
+    github.get_repo.return_value = AttributeDict(name="Config")
+    github.get_all_repos = AsyncMock(return_value={name: AttributeDict(name=name) for name in ("Config", "Translations")})
+    asyncio.run(service.regen_config_assets())
+    orchestrator = AssetUpdateOrchestrator(github, service, service.assets)
+    monkeypatch.setattr(orchestrator, "_refresh_translations", AsyncMock(return_value=False))
+    for channel, expected in ((DevRelease.DAILY, "1"), (DevRelease.EXPERIMENTAL, "3-pre")):
+        assert not asyncio.run(orchestrator.update_all(["Config"], release_version=channel.value))
+        saved = service.load_assets()
+        archived_version = saved.config.get_version("2")
+        assert saved.config.archived_versions == ["2"] and archived_version is not None and archived_version.filename == "old.zip"
+        generated, _ = asyncio.run(
+            UpdateService(saved, Mock(), AsyncMock()).update_release(channel.value, GTNHRelease(config="2", mods={}), update_available=False)
+        )
+        assert generated.config == expected
+
+    restored = True
+    assert not asyncio.run(orchestrator.update_all(["Config"], release_version=DevRelease.DAILY.value))
+    assert not service.assets.config.archived_versions
+    restored_version = service.load_assets().config.get_version("2")
+    assert restored_version is not None and restored_version.download_url == "https://api.github.com/repos/owner/Config/releases/assets/20"
+    latest = service.assets.config.get_latest_version(exclude_pre=True)
+    assert latest is not None and latest.version_tag == "2"
+
+    monkeypatch.setattr("daxxl.assembler.downloader.CACHE_DIR", root / "cache")
+    legacy_cache = root / "cache" / "config" / "Config" / "restored-2.zip"
+    legacy_cache.parent.mkdir(parents=True)
+    legacy_cache.write_bytes(jar_bytes(b"unidentified old cache"))
+    requests = []
+    payload = jar_bytes(b"first asset")
+
+    def download(request):
+        requests.append(str(request.url))
+        return Response(200, content=payload)
+
+    async def verify_cache():
+        nonlocal asset_id, payload
+        async with AsyncClient(transport=MockTransport(download)) as client:
+            downloader = DownloadService(client, service.assets)
+            first = await downloader.download_asset(service.assets.config, "2")
+            assert first is not None and first.read_bytes() == payload and first != legacy_cache
+            assert await downloader.download_asset(service.assets.config, "2") == first
+            assert len(requests) == 1
+            asset_id, payload = 21, jar_bytes(b"replacement asset")
+            await orchestrator.update_all(["Config"])
+            second = await downloader.download_asset(service.assets.config, "2")
+            assert second is not None and second != first and second.name == first.name == "restored-2.zip"
+            assert second.read_bytes() == payload and len(requests) == 2
+            version = service.assets.config.get_version("2")
+            assert version is not None and second == get_asset_version_cache_location(service.assets.config, version)
+            assert service.load_assets().config.get_version("2").download_url == requests[-1]
+            version.download_url = "https://example.test/config.zip"
+            for content in (b"unidentified first", b"unidentified replacement"):
+                payload = jar_bytes(content)
+                path = await downloader.download_asset(service.assets.config, "2")
+                assert path is not None and path.read_bytes() == payload
+            assert len(requests) == 4
+
+    asyncio.run(verify_cache())
+
+
+@pytest.mark.parametrize("failure", ["blocked", "write", "ordinary", "Config", "Translations"])
+@pytest.mark.parametrize("channel", [None, "daily", "experimental"])
+def test_failed_refresh_cannot_leak_into_a_later_catalog_edit(split, monkeypatch, failure, channel):
+    _, legacy, _ = split
+    root = legacy.parent / "v2"
+    v1_to_v2(legacy, root)
+    monkeypatch.setattr(asset_service, "ROOT_DIR", root)
+    github = Mock(get_repo=AsyncMock(return_value=Mock()), org="example")
+    if failure in {"Config", "Translations"}:
+
+        async def repo(name):
+            if name == failure:
+                raise OSError("repo unavailable")
+            return Mock()
+
+        github.get_repo.side_effect = repo
+    service = asset_service.AssetService(github, Mock(spec=GitHubAPI), "example")
+    shared = service.assets
+    shared.get_mod("Zed").auto_update = GitHubTracking(repo="owner/Zed")
+    service.save_assets()
+
+    async def update(mod, release_version):
+        mod.add_version(GTNHVersion(version_tag="2", origin=mod.versions[0].origin))
+        return True
+
+    monkeypatch.setattr(service, "update_tracked_mod", update)
+    monkeypatch.setattr(service, "update_versionable_from_repo", AsyncMock(return_value=False))
+    orchestrator = AssetUpdateOrchestrator(github, service, shared)
+    error = RepublicationError("republished") if failure == "blocked" else OSError("repo unavailable") if failure == "ordinary" else None
+    monkeypatch.setattr(orchestrator, "_refresh_translations", AsyncMock(return_value=False, side_effect=error))
+    blocked = failure == "blocked" or channel is not None and failure in {"Config", "Translations"}
+    with monkeypatch.context() as patch:
+        if failure == "write":
+            patch.setattr(service, "save_assets", Mock(side_effect=OSError("disk full")))
+        if not blocked and failure != "write":
+            assert len(asyncio.run(orchestrator.update_all(release_version=channel))) == 1
+        else:
+            with pytest.raises(AssetUpdateError if blocked else OSError):
+                asyncio.run(orchestrator.update_all(release_version=channel))
+    expected = "1" if blocked or failure == "write" else "2"
+    assert service.assets is shared and shared.get_mod("Zed").latest_version == expected
+    service.set_mod_side("Zed", Side.CLIENT)
+    assert service.load_assets().get_mod("Zed").latest_version == expected
+
+
 @pytest.mark.parametrize("replacement", ["add", "delete", "replace"])
 def test_latest_is_resolvable_between_writes(split, monkeypatch, replacement):
     _, root, _ = split
@@ -302,6 +870,24 @@ def test_latest_is_resolvable_between_writes(split, monkeypatch, replacement):
     store.save(assets)
     assert pointers == {"add": ["1", "2"], "delete": ["0", "0"], "replace": ["1", "2", "2"]}[replacement]
     assert store.load().get_mod("Zed").versions == mod.versions
+    before = {path: path.read_bytes() for path in store.paths("zed")}
+    mod.add_version(GTNHVersion(version_tag="3"))
+    write = catalog_store.write_if_changed
+
+    def refuse_new_state(path, contents):
+        if path == state and '"latest_version": "3"' in contents:
+            raise OSError("state write interrupted")
+        return write(path, contents)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(catalog_store, "write_if_changed", refuse_new_state)
+        with pytest.raises(OSError, match="state write interrupted"):
+            store.save(assets)
+    assert {path: path.read_bytes() for path in before} == before
+    reloaded = store.load()
+    reloaded.get_mod("Zed").add_version(GTNHVersion(version_tag="3"))
+    store.save(reloaded)
+    assert store.load().get_mod("Zed").latest_version == "3"
 
 
 @pytest.mark.parametrize(
@@ -359,7 +945,7 @@ def test_release_selection_is_unchanged(name, split):
         raise AssertionError("Frozen generation should not contact GitHub")
 
     async def selection(assets):
-        update = UpdateService(assets, releases, unexpected_update, lambda: None)
+        update = UpdateService(assets, releases, unexpected_update)
         missing = set()
         for mod in release.github_mods.keys() | release.external_mods.keys():
             try:

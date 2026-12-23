@@ -1,3 +1,4 @@
+import asyncio
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 from typing import Any
@@ -15,6 +16,7 @@ from daxxl.models.gtnh_config import GTNHConfig
 from daxxl.models.gtnh_release import GTNHRelease
 from daxxl.models.mod_info import GTNHModInfo
 from daxxl.models.mod_version_info import ModVersionInfo
+from daxxl.utils import wait_for_file_io
 
 logger = get_logger(__name__)
 
@@ -61,6 +63,7 @@ class ReleaseController:
         global_callback: Callable[[float, str], None] = _noop,
         global_reset_callback: Callable[[], None] = _noop,
         current_task_reset_callback: Callable[[], None] = _noop,
+        confirm_legacy_cache: Callable[[str], Awaitable[bool]] | None = None,
     ) -> None:
         """
         Constructor of the ReleaseController class.
@@ -74,6 +77,7 @@ class ReleaseController:
         self.global_callback = global_callback
         self.global_reset_callback = global_reset_callback
         self.current_task_reset_callback = current_task_reset_callback
+        self.confirm_legacy_cache = confirm_legacy_cache
 
         self._client: httpx.AsyncClient | None = None
         self._context: AppContext | None = None
@@ -83,6 +87,7 @@ class ReleaseController:
         self.external_mods: dict[str, ModVersionInfo] = {}  # name <-> version of external mods mappings for the current release
         self.version: str = ""  # modpack release name
         self.last_version: str | None = None  # last version of the release
+        self._loaded_release: GTNHRelease | None = None
 
         self.delta_progress: float = 0  # progression between 2 tasks (in %) for the global progress bar
         self._assembler_controller: ReleaseAssemblerController | None = None
@@ -105,6 +110,7 @@ class ReleaseController:
         """
         if self._context is None:
             self._context = AppContext(await self._get_client())
+            self._context.downloader.confirm_legacy_cache = self.confirm_legacy_cache
         return self._context
 
     async def close(self) -> None:
@@ -134,7 +140,7 @@ class ReleaseController:
         :param name: mod name
         :return: None
         """
-        del self.github_mods[name]
+        self.github_mods.pop(name, None)
 
     def add_external_mod(self, name: str, version: str) -> None:
         """
@@ -153,7 +159,7 @@ class ReleaseController:
         :param name: mod name
         :return: None
         """
-        del self.external_mods[name]
+        self.external_mods.pop(name, None)
 
     def get_github_mods(self) -> dict[str, ModVersionInfo]:
         """
@@ -269,7 +275,7 @@ class ReleaseController:
         if previous_side == side:
             raise SideAlreadySetException(f"{mod_name}'s side is already set on {side}")
 
-        return context.asset_service.set_mod_side(mod_name, side)
+        return await wait_for_file_io(asyncio.to_thread(context.asset_service.set_mod_side, mod_name, side))
 
     async def add_exclusion(self, side: Side, exclusion: str) -> bool:
         """
@@ -280,10 +286,7 @@ class ReleaseController:
         :return: True if the exclusion was added, False if it was already present
         """
         context: AppContext = await self.get_context()
-        added = context.mod_pack.add_exclusion(side, exclusion)
-        if added:
-            context.persistence.save(context.mod_pack)
-        return added
+        return context.persistence.update_exclusion(context.mod_pack, side, exclusion, remove=False)
 
     async def delete_exclusion(self, side: Side, exclusion: str) -> bool:
         """
@@ -294,10 +297,7 @@ class ReleaseController:
         :return: True if the exclusion was removed, False if it wasn't present
         """
         context: AppContext = await self.get_context()
-        removed = context.mod_pack.delete_exclusion(side, exclusion)
-        if removed:
-            context.persistence.save(context.mod_pack)
-        return removed
+        return context.persistence.update_exclusion(context.mod_pack, side, exclusion, remove=True)
 
     async def get_modpack_exclusions(self, side: Side) -> list[str]:
         """
@@ -407,6 +407,7 @@ class ReleaseController:
         self.external_mods = {mod.name: info for mod, info in selections.values() if not mod.is_github() and info.side != Side.NONE}
         self.version = release_object.version
         self.last_version = release_object.last_version
+        self._loaded_release = release_object
         self._assembler_controller = None
         logger.info(f"Loaded pack version {Fore.CYAN}{release_object.version}{Fore.RESET} in memory.")
         return release_object
@@ -422,6 +423,7 @@ class ReleaseController:
         context: AppContext = await self.get_context()
         if previous_version == release_name or context.release_service.get_release(previous_version) is None:
             raise ReleaseNotFoundException(f"Previous release {previous_version!r} does not exist or is the release being edited")
+        loaded = self._loaded_release if self.version == release_name else None
         release: GTNHRelease = GTNHRelease(
             version=release_name,
             config=self.gtnh_config,
@@ -434,38 +436,55 @@ class ReleaseController:
                 for mod_name, info in self.external_mods.items()
             },
             last_version=previous_version,
+            visible=loaded.visible if loaded is not None else True,
         )
 
-        is_release_added: bool = context.release_service.add_release(release, update=True)
+        is_release_added = await wait_for_file_io(
+            asyncio.to_thread(
+                context.release_service.add_release, release, update=loaded is not None, revision=loaded._revision if loaded is not None else None
+            )
+        )
 
         if is_release_added:
             await self.load_gtnh_version(release)
-            context.persistence.save(context.mod_pack)
 
         return is_release_added
 
-    async def delete_gtnh_version(self, release_name: str) -> None:
+    async def release_for_deletion(self, release_name: str) -> GTNHRelease:
+        if self._loaded_release is not None and self._loaded_release.version == release_name:
+            return self._loaded_release
+        release = (await self.get_context()).release_service.get_release(release_name)
+        if release is None:
+            raise ReleaseNotFoundException(f"Release {release_name!r} is no longer available")
+        return release
+
+    async def delete_gtnh_version(self, release: GTNHRelease) -> str | None:
         """
         Delete a modpack version, loading the latest remaining release if the deleted one was loaded.
 
-        :param release_name: name of the release
-        :return: None
+        :param release: the release snapshot confirmed by the operator
+        :return: a warning if deletion succeeded but the next release could not be loaded
         """
         context: AppContext = await self.get_context()
+        release_name = release.version
         was_loaded = self.version == release_name
-        context.release_service.delete_release(release_name)
-        context.persistence.save(context.mod_pack)
+        await wait_for_file_io(asyncio.to_thread(context.release_service.delete_release, release_name, revision=release._revision))
 
         if was_loaded:
+            self.github_mods.clear()
+            self.external_mods.clear()
+            self.gtnh_config = ""
+            self.version = ""
+            self.last_version = None
+            self._loaded_release = None
+            self._assembler_controller = None
             releases: list[GTNHRelease] = await self.get_releases()
             if releases:
-                await self.load_gtnh_version(releases[-1])
-            else:
-                self.github_mods.clear()
-                self.external_mods.clear()
-                self.gtnh_config = ""
-                self.version = ""
-                self.last_version = None
+                try:
+                    await self.load_gtnh_version(releases[-1])
+                except InvalidReleaseException as error:
+                    return f"Deleted {release_name}. No release is active: {error}"
+        return None
 
     async def update_assets(self) -> tuple[list[GTNHModInfo], list[str]]:
         """
@@ -479,12 +498,12 @@ class ReleaseController:
 
         context: AppContext = await self.get_context()
         global_delta_progress: float = 100 / (1 + 1)  # 1 for the syncing of the mods, 1 for update checks
-        update_errors: list[str] = await context.update_orchestrator.update_all(
+        update_errors = await context.update_orchestrator.update_all(
             progress_callback=self.delta_progress_callback,
             global_progress_callback=lambda msg: self.global_callback(global_delta_progress, msg),
         )
 
-        return [mod for mod in context.assets.mods if mod.needs_attention], update_errors
+        return [mod for mod in context.assets.mods if mod.needs_attention], [message for _, message in update_errors]
 
     async def update_rolling_release(self, release_type: DevRelease) -> tuple[list[GTNHModInfo], list[str]]:
         """
@@ -521,11 +540,11 @@ class ReleaseController:
             last_version=self.last_version,
         ).copy(deep=True)
 
-    async def technic_package_versions(self) -> dict[str, str]:
-        context = await self.get_context()
+    async def technic_publication_requirements(self) -> tuple[dict[str, str], dict[str, str]]:
+        context = await asyncio.to_thread(AppContext, await self._get_client())
         release = self._current_release()
         release.validate_release(context.assets)
-        return TechnicAssembler(context, release).get_package_versions(Side.CLIENT)
+        return TechnicAssembler(context, release).get_publication_requirements()
 
     async def pre_assembling(self) -> ReleaseAssemblerController:
         """

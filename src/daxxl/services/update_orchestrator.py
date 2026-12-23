@@ -12,9 +12,19 @@ from daxxl.models.versionable import Versionable, full_version_refresh
 from daxxl.services.artifact_service import RepublicationError, UnverifiedOriginChange
 from daxxl.services.asset_service import AssetService
 from daxxl.services.github_client import GitHubClient
-from daxxl.utils import AttributeDict
+from daxxl.utils import AttributeDict, wait_for_file_io
 
 log = get_logger(__name__)
+
+AssetUpdateFailure = tuple[str | None, str]
+
+
+class AssetUpdateError(ValueError):
+    def __init__(self, errors: list[AssetUpdateFailure], *, write_error: ValueError | OSError | None = None) -> None:
+        self.errors = errors
+        self.write_error = write_error
+        outcome = "Catalog refresh failed; no updates saved:" if write_error is None else "Catalog refresh failed while saving:"
+        super().__init__(outcome + "\n" + "\n".join(message for _, message in errors))
 
 
 class AssetUpdateOrchestrator:
@@ -24,24 +34,28 @@ class AssetUpdateOrchestrator:
         self.assets = assets
 
     @staticmethod
-    async def _run_safely(name: str, coro: "Coroutine[Any, Any, bool]", errors: list[str]) -> bool:
+    async def _run_safely(name: str, coro: "Coroutine[Any, Any, bool]", errors: list[AssetUpdateFailure], mod_name: str | None = None) -> bool:
         """
         Await `coro`, recording an error message tagged with `name` in `errors` instead of
         letting the exception propagate out of the batch of concurrently-checked assets.
 
         :param name: asset name
         :param coro: the update coroutine to run
-        :param errors: shared list error messages are appended to
+        :param errors: shared list of (mod name or None, message) failures
+        :param mod_name: catalog mod identity, absent for config and translations
         :return: the coroutine's result, or False if it raised
         """
         try:
             return await coro
-        except (RepublicationError, UnverifiedOriginChange):
-            raise
         except Exception as error:
             message = f"Failed to update {name}: {error}"
-            log.error(f"{RED_CROSS} {Fore.RED}{message}{Fore.RESET}")
-            errors.append(message)
+            errors.append((mod_name, message))
+            try:
+                log.error(f"{RED_CROSS} {Fore.RED}{message}{Fore.RESET}")
+            except UnicodeEncodeError:
+                log.error(message.encode("ascii", "backslashreplace").decode())
+            if isinstance(error, (RepublicationError, UnverifiedOriginChange)):
+                raise
             return False
 
     async def update_all(
@@ -50,18 +64,32 @@ class AssetUpdateOrchestrator:
         progress_callback: Callable[[float, str], None] | None = None,
         global_progress_callback: Callable[[str], None] | None = None,
         release_version: str | None = None,
-    ) -> list[str]:
+    ) -> list[AssetUpdateFailure]:
         """
-        :return: error messages for assets that failed to update, empty if all succeeded
+        :return: (mod name or None, message) failures, empty if all succeeded
         """
-        updated, errors = await self.update_available_assets(
-            mods_to_update,
-            progress_callback=progress_callback,
-            global_progress_callback=global_progress_callback,
-            release_version=release_version,
-        )
-        if updated:
-            self.asset_service.save_assets()
+        before = await asyncio.to_thread(lambda: self.assets.copy(deep=True, exclude={"_modmap"}))
+        try:
+            updated, errors = await self.update_available_assets(
+                mods_to_update,
+                progress_callback=progress_callback,
+                global_progress_callback=global_progress_callback,
+                release_version=release_version,
+            )
+            if updated:
+                try:
+                    await wait_for_file_io(asyncio.to_thread(self.asset_service.save_assets))
+                except (ValueError, OSError) as error:
+                    if errors:
+                        raise AssetUpdateError([*errors, (None, str(error))], write_error=error) from error
+                    raise
+        except BaseException:
+            self.assets.mods[:] = before.mods
+            self.assets.config = before.config
+            self.assets.translations = before.translations
+            self.assets._catalog_revision = before._catalog_revision
+            self.assets.refresh_modmap()
+            raise
         return errors
 
     async def _refresh_translations(self, repo: AttributeDict | None) -> bool:
@@ -87,19 +115,29 @@ class AssetUpdateOrchestrator:
         progress_callback: Callable[[float, str], None] | None = None,
         global_progress_callback: Callable[[str], None] | None = None,
         release_version: str | None = None,
-    ) -> tuple[bool, list[str]]:
+    ) -> tuple[bool, list[AssetUpdateFailure]]:
 
         if global_progress_callback is not None:
             global_progress_callback("Downloading data from Github")
 
         v2 = any("auto_update" in mod.__fields_set__ for mod in self.assets.mods)
-        all_repos = (
-            {name: await self.gh_client.get_repo(name) for name in (self.assets.config.name, self.assets.translations.name)}
-            if v2
-            else await self.gh_client.get_all_repos()
-        )
+        all_repos = {} if v2 else await self.gh_client.get_all_repos()
+        lookup_failed = False
 
-        errors: list[str] = []
+        async def update_repo_asset(asset: Versionable) -> bool:
+            nonlocal lookup_failed
+            try:
+                repo = await self.gh_client.get_repo(asset.name) if v2 else all_repos.get(asset.name)
+                if repo is None:
+                    raise RepoNotFoundException(f"no repo named {asset.name} in the {self.gh_client.org} org")
+            except Exception:
+                lookup_failed = True
+                raise
+            if asset is self.assets.translations:
+                return await self._refresh_translations(repo)
+            return await self.asset_service.update_versionable_from_repo(asset, repo, release_version)
+
+        errors: list[AssetUpdateFailure] = []
         tasks = []
         to_update_from_repos: list[Versionable] = [
             mod for mod in self.assets.mods if mod.auto_update is not None or (not v2 and mod.source == ModSource.github)
@@ -123,25 +161,17 @@ class AssetUpdateOrchestrator:
                 from daxxl.models.mod_info import GTNHModInfo
 
                 assert isinstance(asset, GTNHModInfo)
-                tasks.append(self._run_safely(asset.name, self.asset_service.update_tracked_mod(asset, release_version), errors))
+                tasks.append(self._run_safely(asset.name, self.asset_service.update_tracked_mod(asset, release_version), errors, asset.name))
                 continue
-            repo = all_repos.get(asset.name)
-            if not repo:
-                log.error(f"{Fore.RED}Missing repo for {Fore.CYAN}{asset.name}{Fore.RED}, skipping update check.{Fore.RESET}")
-                continue
-            tasks.append(self._run_safely(asset.name, self.asset_service.update_versionable_from_repo(asset, repo, release_version), errors))
+            tasks.append(self._run_safely(asset.name, update_repo_asset(asset), errors, None if asset is self.assets.config else asset.name))
 
         # update translation manually because version check cannot work on this repo given the nature of the releases
-        tasks.append(
-            self._run_safely(
-                self.assets.translations.name,
-                self._refresh_translations(all_repos.get(self.assets.translations.name)),
-                errors,
-            )
-        )
+        tasks.append(self._run_safely(self.assets.translations.name, update_repo_asset(self.assets.translations), errors))
 
         gathered = await asyncio.gather(*tasks, return_exceptions=True)
         for result in gathered:
-            if isinstance(result, BaseException):
+            if isinstance(result, BaseException) and not isinstance(result, Exception):
                 raise result
+        if any(isinstance(result, Exception) for result in gathered) or (v2 and release_version is not None and lookup_failed):
+            raise AssetUpdateError(errors)
         return any(gathered), errors
