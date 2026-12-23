@@ -5,9 +5,14 @@ from httpx import AsyncClient
 from daxxl.app_context import AppContext
 from daxxl.assembler.assembler_controller import ReleaseAssemblerController
 from daxxl.defs import Side
-from daxxl.gtnh_logger import get_logger
 
-log = get_logger(__name__)
+
+async def verified_assembler(context: AppContext, release_name: str) -> ReleaseAssemblerController:
+    release = context.release_service.get_release(release_name)
+    if release is None:
+        raise click.ClickException(f"Release {Fore.LIGHTRED_EX}{release_name}{Fore.RESET} not found")
+    await context.downloader.download_release(release)
+    return ReleaseAssemblerController(context, release)
 
 
 @click.command()
@@ -15,13 +20,9 @@ log = get_logger(__name__)
 @click.argument("release_name")
 @click.option("--verbose", default=False, is_flag=True)
 async def assemble_release(side: Side, release_name: str, verbose: bool) -> None:
-    context = AppContext(AsyncClient(http2=True))
-    release = context.release_service.get_release(release_name)
-    if not release:
-        log.error(f"Release `{Fore.LIGHTRED_EX}{release_name}{Fore.RESET}` not found! Error building {Fore.YELLOW}{side.value}{Fore.RESET} archive.")
-        return
-
-    await ReleaseAssemblerController(context, release).assemble(side, verbose=verbose)
+    async with AsyncClient(http2=True) as client:
+        assembler = await verified_assembler(AppContext(client), release_name)
+        await assembler.assemble(side, verbose=verbose)
 
 
 if __name__ == "__main__":

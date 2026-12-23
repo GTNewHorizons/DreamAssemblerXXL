@@ -10,7 +10,7 @@ from async_tkinter_loop import async_mainloop
 from ttkthemes import ThemedTk
 
 from daxxl.defs import RELEASE_TECHNIC_DIR, ROOT_DIR, Archive, DevRelease, Position, Side, technic_archive_name
-from daxxl.exceptions import ReleaseNotFoundException, SideAlreadySetException
+from daxxl.exceptions import InvalidReleaseException, ReleaseNotFoundException, SideAlreadySetException
 from daxxl.gtnh_logger import get_logger
 from daxxl.gui.exclusion.exclusion_panel import ExclusionPanel, ExclusionPanelCallback
 from daxxl.gui.external.external_panel import ExternalPanel, ExternalPanelCallback
@@ -519,12 +519,15 @@ class Window(ThemedTk, Tk):
         except ReleaseNotFoundException:
             showerror("incorrect version detected", f"modpack version {release} doesn't exist")
             return
+        except (InvalidReleaseException, OSError, ValueError) as error:
+            name = release if isinstance(release, str) else release.version
+            showerror("Cannot load release", f"{name}: {error}")
+            return
 
+        self.github_panel.modpack_version.set(release_object.config)
+        self.modpack_list_frame.modpack_list.set_loaded_version(release_object.version)
         if not init:
             showinfo("version loaded successfully!", f"modpack version {release_object.version} loaded successfully!")
-        else:
-            # display the loaded version at boot
-            self.modpack_list_frame.modpack_list.set_loaded_version(self.controller.version)
 
     async def add_gtnh_version(self, release_name: str, previous_version: str) -> None:
         """
@@ -534,7 +537,14 @@ class Window(ThemedTk, Tk):
         :param previous_version: the previous modpack version
         :return: None
         """
-        if await self.controller.add_gtnh_version(release_name, previous_version):
+        try:
+            saved = await self.controller.add_gtnh_version(release_name, previous_version)
+        except (ReleaseNotFoundException, InvalidReleaseException, OSError, ValueError) as error:
+            showerror("Cannot save release", str(error))
+            return
+        if saved:
+            self.modpack_list_frame.populate_data(await self.controller.get_releases())
+            self.modpack_list_frame.modpack_list.set_loaded_version(release_name)
             showinfo("release successfully generated", f"modpack version {release_name} successfully generated!")
 
     async def delete_gtnh_version(self, release_name: str) -> None:
@@ -585,24 +595,28 @@ class Window(ThemedTk, Tk):
 
         :return: None
         """
-        # load last gtnh version if there is any:
-        releases: list[GTNHRelease] = await self.controller.get_releases()
-        if len(releases) > 0:
-            await self.load_gtnh_version(releases[-1], init=True)
-
-        data_github_mods: GithubPanelData = GithubPanelData(
-            github_mod_list=await self.controller.get_repos(),
-            modpack_versions=await self.controller.get_modpack_versions(),
-            current_modpack_version=self.controller.gtnh_config,
-        )
-
+        try:
+            data_github_mods = GithubPanelData(
+                github_mod_list=await self.controller.get_repos(),
+                modpack_versions=await self.controller.get_modpack_versions(),
+                current_modpack_version=self.controller.gtnh_config,
+            )
+            external_mods = await self.controller.get_external_modlist()
+        except (OSError, ValueError) as error:
+            message = str(error)
+            if isinstance(error, FileNotFoundError) and (ROOT_DIR / "gtnh-assets.json").is_file() and not (ROOT_DIR / "catalog/format.json").exists():
+                message += "\n\nInstall the catalog with: uv run --locked python -m daxxl.cli.catalog migrate"
+            showerror("Cannot load catalog", message)
+            return
         self.github_panel.populate_data(data_github_mods)
+        self.external_mod_frame.populate_data(external_mods)
 
-        self.external_mod_frame.populate_data(await self.controller.get_external_modlist())
-
-        self.modpack_list_frame.populate_data(await self.controller.get_releases())
+        releases = await self.controller.get_releases()
+        self.modpack_list_frame.populate_data(releases)
         self.exclusion_frame_server.populate_data(await self.controller.get_modpack_exclusions(Side.SERVER))
         self.exclusion_frame_client.populate_data(await self.controller.get_modpack_exclusions(Side.CLIENT))
+        if releases:
+            await self.load_gtnh_version(releases[-1], init=True)
 
     def run(self) -> None:
         """

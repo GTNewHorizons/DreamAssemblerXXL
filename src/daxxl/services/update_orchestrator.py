@@ -9,6 +9,7 @@ from daxxl.exceptions import RepoNotFoundException
 from daxxl.gtnh_logger import get_logger
 from daxxl.models.available_assets import AvailableAssets
 from daxxl.models.versionable import Versionable, full_version_refresh
+from daxxl.services.artifact_service import RepublicationError, UnverifiedOriginChange
 from daxxl.services.asset_service import AssetService
 from daxxl.services.github_client import GitHubClient
 from daxxl.utils import AttributeDict
@@ -35,6 +36,8 @@ class AssetUpdateOrchestrator:
         """
         try:
             return await coro
+        except (RepublicationError, UnverifiedOriginChange):
+            raise
         except Exception as error:
             message = f"Failed to update {name}: {error}"
             log.error(f"{RED_CROSS} {Fore.RED}{message}{Fore.RESET}")
@@ -89,11 +92,18 @@ class AssetUpdateOrchestrator:
         if global_progress_callback is not None:
             global_progress_callback("Downloading data from Github")
 
-        all_repos = await self.gh_client.get_all_repos()
+        v2 = any("auto_update" in mod.__fields_set__ for mod in self.assets.mods)
+        all_repos = (
+            {name: await self.gh_client.get_repo(name) for name in (self.assets.config.name, self.assets.translations.name)}
+            if v2
+            else await self.gh_client.get_all_repos()
+        )
 
         errors: list[str] = []
         tasks = []
-        to_update_from_repos: list[Versionable] = [mod for mod in self.assets.mods if mod.source == ModSource.github]
+        to_update_from_repos: list[Versionable] = [
+            mod for mod in self.assets.mods if mod.auto_update is not None or (not v2 and mod.source == ModSource.github)
+        ]
         to_update_from_repos.append(self.assets.config)
 
         delta_progress: float = 100 / len(to_update_from_repos)
@@ -106,11 +116,16 @@ class AssetUpdateOrchestrator:
                     progress_callback(delta_progress, "")
                 continue  # skipped mod is part of the process so we update the progress
 
-            repo = all_repos.get(asset.name)
-
             if progress_callback is not None:
                 progress_callback(delta_progress, f"updating {asset.name}")
 
+            if v2 and asset is not self.assets.config:
+                from daxxl.models.mod_info import GTNHModInfo
+
+                assert isinstance(asset, GTNHModInfo)
+                tasks.append(self._run_safely(asset.name, self.asset_service.update_tracked_mod(asset, release_version), errors))
+                continue
+            repo = all_repos.get(asset.name)
             if not repo:
                 log.error(f"{Fore.RED}Missing repo for {Fore.CYAN}{asset.name}{Fore.RED}, skipping update check.{Fore.RESET}")
                 continue
@@ -126,4 +141,7 @@ class AssetUpdateOrchestrator:
         )
 
         gathered = await asyncio.gather(*tasks, return_exceptions=True)
+        for result in gathered:
+            if isinstance(result, BaseException):
+                raise result
         return any(gathered), errors

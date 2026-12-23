@@ -55,6 +55,11 @@ class AvailableAssets(GTNHBaseModel):
     def has_mod(self, mod_name: str) -> bool:
         return mod_name in self._modmap
 
+    def mods_by_id(self) -> dict[str, GTNHModInfo]:
+        from daxxl.services.catalog_store import catalog_id
+
+        return {mod._catalog_id or catalog_id(mod.name): mod for mod in self.mods}
+
     def get_mod(self, mod_name: str) -> GTNHModInfo:
         """
         Get a mod by name.

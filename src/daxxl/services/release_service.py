@@ -2,6 +2,7 @@ from colorama import Fore
 
 from daxxl.defs import RELEASE_MANIFEST_DIR
 from daxxl.gtnh_logger import get_logger
+from daxxl.models.available_assets import AvailableAssets
 from daxxl.models.gtnh_modpack import GTNHModpack
 from daxxl.models.gtnh_release import GTNHRelease, load_release, save_release
 
@@ -9,16 +10,21 @@ log = get_logger(__name__)
 
 
 class ReleaseService:
-    def __init__(self, mod_pack: GTNHModpack) -> None:
+    def __init__(self, mod_pack: GTNHModpack, assets: AvailableAssets | None = None) -> None:
         self.mod_pack = mod_pack
+        self.assets = assets
 
     def add_release(self, release: GTNHRelease, update: bool = False) -> bool:
         log.info(f"Adding Release `{Fore.GREEN}{release.version}{Fore.RESET}`")
         if not update and release.version in self.mod_pack.releases:
             log.error(f"Release `{Fore.RED}{release.version}{Fore.RESET} already exists, and update was not specified!")
             return False
+        if self.assets is None:
+            raise ValueError("The catalog is required to save a release")
+        if not save_release(release, self.assets, update=update):
+            return False
         self.mod_pack.releases.add(release.version)
-        return save_release(release, update=update)
+        return True
 
     def get_release(self, release_name: str) -> GTNHRelease | None:
         if release_name in self.mod_pack.releases:

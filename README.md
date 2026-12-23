@@ -3,14 +3,15 @@
 A replacement for DreamMasterXXL, minus the nerfs.
 
 * [gtnh-assets.json](gtnh-assets.json): V0 catalog and counters retained until the final cutover
-* `catalog/` and `automated-builds-metadata/`: Staged V1 output, not committed on `part_1`
+* `catalog/` and `automated-builds-metadata/`: Staged output, not committed on the delivery branches
 * [releases](releases): Manifests for each officially released modpack version
 * [repo-blacklist.json](repo-blacklist.json): GitHub repositories that are not part of the pack
 
 
 ### CLI - CLI Tools
-* `uv run --locked python -m daxxl.cli.catalog migrate`: Validate and install the V1 catalog in this checkout, without changing manifests.
+* `uv run --locked python -m daxxl.cli.catalog migrate`: Validate and install the latest catalog in this checkout, without rewriting manifests.
 * `uv run python -m daxxl.cli.catalog v0-to-v1 gtnh-assets.json STAGE`: Split a legacy catalog offline into a new staging directory.
+* `uv run python -m daxxl.cli.catalog v1-to-v2 V1_STAGE V2_STAGE`: Upgrade the split catalog offline. See [staging and verification](usage.md#catalog-migration-and-rolling-builds).
 * [assemble_daily.py](src/daxxl/cli/assemble_daily.py): Assemble a new daily build (needs the manifest to exist prior to run this)
 * [assemble_experimental.py](src/daxxl/cli/assemble_experimental.py): Assemble a new experimental build (needs the manifest to exist prior to run this)
 * [assemble_release.py](src/daxxl/cli/assemble_release.py): Assemble a release ZIP (CLIENT/SERVER)

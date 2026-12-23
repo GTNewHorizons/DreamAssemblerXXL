@@ -10,6 +10,7 @@ from daxxl.defs import MAVEN_BASE_URL, OTHER, ROOT_DIR, UNKNOWN
 from daxxl.exceptions import RepoNotFoundException
 from daxxl.github.uri import GitHubURI
 from daxxl.gtnh_logger import get_logger
+from daxxl.models.artifact import GitHubTracking
 from daxxl.utils import AttributeDict, get_github_token
 
 log = get_logger(__name__)
@@ -29,7 +30,8 @@ class GitHubClient:
     @AsyncLRU(maxsize=None)
     async def get_repo(self, name: str) -> AttributeDict:
         try:
-            return AttributeDict(await self.gh.getitem(self.uri.repo(name)))
+            url = f"https://api.github.com/repos/{GitHubTracking(repo=name).repo}" if "/" in name else self.uri.repo(name)
+            return AttributeDict(await self.gh.getitem(url))
         except BadRequest as error:
             raise RepoNotFoundException(f"Repo not found {name}") from error
 

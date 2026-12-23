@@ -54,6 +54,7 @@ def test_old_catalog_refreshes_exact_tag_and_keeps_versions_separate(tmp_path, m
 def test_normal_asset_download_does_not_request_stale_lwjgl_profile_id(tmp_path, monkeypatch):
     monkeypatch.setattr("daxxl.assembler.downloader.CACHE_DIR", tmp_path)
     monkeypatch.setattr("daxxl.services.download_service.get_github_token", lambda: "test-token")
+    monkeypatch.setattr("daxxl.services.artifact_service.get_github_token", lambda: "test-token")
     version = version_info("3.0.37")
     profile_url = "https://api.github.com/repos/GTNewHorizons/lwjgl3ify/releases/assets/200"
     tagged_url = "https://github.com/GTNewHorizons/lwjgl3ify/releases/download/3.0.37/version.json"

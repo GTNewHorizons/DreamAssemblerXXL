@@ -23,11 +23,13 @@ from daxxl.defs import (
 )
 from daxxl.github.uri import GitHubURI
 from daxxl.gtnh_logger import get_logger
+from daxxl.models.artifact import GitHubOrigin, GitHubTracking, github_repo
 from daxxl.models.available_assets import AvailableAssets
 from daxxl.models.gtnh_version import version_from_release
 from daxxl.models.mod_info import GTNHModInfo
 from daxxl.models.versionable import Versionable, full_version_refresh, version_is_newer, version_is_older, version_sort_key
-from daxxl.services.catalog_store import CatalogStore
+from daxxl.services.artifact_service import RepublicationError, UnverifiedOriginChange
+from daxxl.services.catalog_store import CURRENT_SCHEMA_VERSION, CatalogStore
 from daxxl.services.github_client import GitHubClient
 from daxxl.utils import AttributeDict
 
@@ -112,7 +114,7 @@ class AssetService:
 
     async def regen_github_assets(self, callback: Callable[[float, str], None] | None = None) -> list[str]:
         log.debug("refreshing all the github mods")
-        repo_names = [mod.name for mod in self.assets.mods if mod.source == ModSource.github]
+        repo_names = [mod.name for mod in self.assets.mods if mod.auto_update or ("auto_update" not in mod.__fields_set__ and mod.source == ModSource.github)]
         if not repo_names:
             log.warn(f"{Fore.YELLOW}No github mods in the assets, nothing to refresh{Fore.RESET}")
             return []
@@ -137,6 +139,13 @@ class AssetService:
             await self.add_github_mod(repo_name)
             return True
         current = self.assets._modmap[repo_name]
+        if "auto_update" in current.__fields_set__:
+            if current.auto_update is None:
+                return False
+            changed = await self.update_tracked_mod(current)
+            if changed:
+                self.save_assets()
+            return True
         repo = await self.gh_client.get_repo(repo_name)
         refreshed = current.copy(deep=True)
         refreshed.versions = []
@@ -173,9 +182,59 @@ class AssetService:
             private=repo.private,
         )
 
+        if self.store.schema()["schema_version"] == CURRENT_SCHEMA_VERSION:
+            mod.auto_update = GitHubTracking(repo=repo.get("full_name") or github_repo(repo.html_url) or f"{self.org}/{repo.name}")
+            mod.legacy_section = "github_mods"
+            await self.update_tracked_mod(mod)
+            return mod
         await self.update_versions_from_repo(mod, repo)
 
         return mod
+
+    async def update_tracked_mod(self, mod: GTNHModInfo, release_version: str | None = None) -> bool:
+        if mod.auto_update is None:
+            return False
+        repo = mod.auto_update.repo
+        releases = self.gh.getiter(f"https://api.github.com/repos/{repo}/releases")
+        existing = {version.version_tag: version for version in mod.versions}
+        additions = []
+        discovered_hashes = []
+        for release in [AttributeDict(item) async for item in releases]:
+            if release_version == DevRelease.DAILY.value and release.tag_name.endswith("-pre"):
+                continue
+            old = existing.get(release.tag_name)
+            if old is not None and (not isinstance(old.origin, GitHubOrigin) or old.origin.repo.casefold() != repo.casefold()):
+                continue
+            candidate = version_from_release(release, mod.versionable_type, repo=repo)
+            if candidate is None:
+                continue
+            if old is None:
+                candidate.required_mirrors = mod.expected_mirror_platforms.copy()
+                additions.append(candidate)
+                continue
+            assert isinstance(old.origin, GitHubOrigin) and isinstance(candidate.origin, GitHubOrigin)
+            previous_hash = old.sha256 or old.origin.digests.get("sha256")
+            previous_id = old.origin.asset_id
+            changed_id = previous_id is not None and previous_id != candidate.origin.asset_id
+            if changed_id and candidate.sha256 is None:
+                raise UnverifiedOriginChange(
+                    f"{mod.name} {old.version_tag}: asset ID changed from {previous_id} to {candidate.origin.asset_id}, "
+                    "but GitHub supplied no SHA-256 for the replacement"
+                )
+            if changed_id or (previous_hash and candidate.sha256 and previous_hash != candidate.sha256):
+                raise RepublicationError(
+                    f"{mod.name} {old.version_tag}: origin changed from asset {previous_id} ({previous_hash}) "
+                    f"to {candidate.origin.asset_id} ({candidate.sha256}); review the republication explicitly"
+                )
+            if previous_id == candidate.origin.asset_id and candidate.sha256 and old.sha256 is None:
+                discovered_hashes.append((old, candidate.sha256))
+        for candidate in additions:
+            mod.add_version(candidate)
+        for version, digest in discovered_hashes:
+            version.sha256 = digest
+            if version.origin is not None:
+                version.origin.digests = version.origin.digests | {"sha256": digest}
+        return bool(additions or discovered_hashes)
 
     async def update_versionable_from_repo(self, versionable: Versionable, repo: AttributeDict, release_version: str | None = None) -> bool:
         """

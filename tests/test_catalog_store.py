@@ -73,18 +73,41 @@ def test_catalog_cli_has_no_downgrade():
     assert "No such command 'v1-to-v0'" in result.output
 
 
-def test_migrate_refuses_local_catalog_changes(tmp_path, monkeypatch):
-    git = ["git", "-C", str(tmp_path), "-c", "user.email=fixture@example.test", "-c", "user.name=Fixture"]
-    subprocess.run([*git, "init", "-q"], check=True)
+@pytest.mark.parametrize(
+    ("name", "message"),
+    [
+        ("gtnh-assets.json", "local changes"),
+        ("automated-builds-metadata/notes.txt", "discard a local entry"),
+        ("catalog/mods/notes.txt", "discard a local entry"),
+        ("catalog/local/notes.txt", "discard a local entry"),
+    ],
+)
+def test_migrate_refuses_local_catalog_changes(tmp_path, monkeypatch, name, message):
     legacy = tmp_path / "gtnh-assets.json"
-    legacy.write_bytes(b"committed data")
-    subprocess.run([*git, "add", legacy.name], check=True)
+    legacy.write_text(json_text(legacy_data()), encoding="utf-8")
+    root, tracked = tmp_path, legacy
+    if name != legacy.name:
+        root = tmp_path / "v1"
+        v0_to_v1(legacy, root)
+        tracked = root / ".gitignore"
+        tracked.write_text("notes.txt\n", encoding="utf-8")
+    git = ["git", "-C", str(root), "-c", "user.email=fixture@example.test", "-c", "user.name=Fixture"]
+    subprocess.run([*git, "init", "-q"], check=True)
+    subprocess.run([*git, "add", tracked.name], check=True)
     subprocess.run([*git, "commit", "-qm", "Record catalog input"], check=True)
-    legacy.write_bytes(b"uncommitted data")
-    monkeypatch.chdir(tmp_path)
+    local = root / name
+    local.parent.mkdir(parents=True, exist_ok=True)
+    local.write_bytes(b"uncommitted data")
+    before = {path: path.read_bytes() for path in root.rglob("*") if path.is_file() and ".git" not in path.relative_to(root).parts}
+    monkeypatch.chdir(root)
     result = CliRunner().invoke(cli, ["migrate"])
-    assert result.exit_code != 0 and "local changes" in result.output
-    assert legacy.read_bytes() == b"uncommitted data" and not (tmp_path / "catalog").exists()
+    assert result.exit_code != 0 and message in result.output
+    assert {path: path.read_bytes() for path in root.rglob("*") if path.is_file() and ".git" not in path.relative_to(root).parts} == before
+    assert not list(root.glob(".migration-*"))
+    if name == legacy.name:
+        assert not (root / "catalog").exists()
+    else:
+        assert str(local if local.parent.name != "local" else local.parent) in result.output
 
 
 @pytest.mark.parametrize("start", [0, 1])
@@ -97,7 +120,7 @@ def test_migrate_runs_registered_steps_from_the_installed_schema(tmp_path, monke
     legacy.write_text(json_text(legacy_data()), encoding="utf-8")
     subprocess.run([*git, "add", legacy.name], check=True)
     subprocess.run([*git, "commit", "-qm", "Record catalog input"], check=True)
-    first = catalog.Migration(catalog.import_legacy_catalog)
+    first = catalog.import_legacy_catalog
     if start == 1:
         monkeypatch.setattr(catalog, "MIGRATIONS", {0: first})
         catalog.migrate_checkout(root)
@@ -106,7 +129,7 @@ def test_migrate_runs_registered_steps_from_the_installed_schema(tmp_path, monke
 
     def step_zero(source, target):
         calls.append(0)
-        return first.catalog(source, target)
+        return first(source, target)
 
     def step_one(source, target):
         calls.append(1)
@@ -116,7 +139,7 @@ def test_migrate_runs_registered_steps_from_the_installed_schema(tmp_path, monke
         format_path.write_text(json_text({"schema_version": 2}), encoding="utf-8")
         return {}
 
-    monkeypatch.setattr(catalog, "MIGRATIONS", {0: catalog.Migration(step_zero), 1: catalog.Migration(step_one)})
+    monkeypatch.setattr(catalog, "MIGRATIONS", {0: step_zero, 1: step_one})
     report = catalog.migrate_checkout(root)
     assert calls == list(range(start, 2))
     assert report["source_schema"] == start and report["schema_version"] == 2

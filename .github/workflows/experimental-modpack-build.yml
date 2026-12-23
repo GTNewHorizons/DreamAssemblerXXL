@@ -59,6 +59,7 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.NIGHTLY_GITHUB_TOKEN }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           uv run python -m daxxl.cli.generate_experimental --id "${{ github.run_number }}" --update-available
           uv run python -m daxxl.cli.assemble_experimental
@@ -104,14 +105,7 @@ jobs:
           echo "# GTNH Experimental build ${{ steps.date.outputs.today }}" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
 
-          for section in github_mods external_mods; do
-            echo "## $section" >> "$GITHUB_STEP_SUMMARY"
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "| Mod | Version | Side |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| --- | ------- | ---- |" >> "$GITHUB_STEP_SUMMARY"
-            jq -r --arg section "$section" '.[$section] | to_entries[] | "| \(.key) | \(.value.version) | \(.value.side) |"' releases/manifests/experimental.json | sort >> "$GITHUB_STEP_SUMMARY"
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-          done
+          jq -r -f scripts/manifest_summary.jq releases/manifests/experimental.json >> "$GITHUB_STEP_SUMMARY"
 
       - name: Relocate built zips
         shell: bash

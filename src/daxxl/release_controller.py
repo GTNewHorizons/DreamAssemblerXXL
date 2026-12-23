@@ -6,14 +6,13 @@ import httpx
 from colorama import Fore
 
 from daxxl.app_context import AppContext
-from daxxl.assembler.assembler_controller import ReleaseAssemblerController
+from daxxl.assembler.assembler_controller import ReleaseAssemblerController, write_release_changelog
 from daxxl.assembler.platforms.technic import TechnicAssembler
-from daxxl.defs import Archive, DevRelease, ModSource, Side
-from daxxl.exceptions import ReleaseNotFoundException, SideAlreadySetException
+from daxxl.defs import Archive, DevRelease, Side
+from daxxl.exceptions import InvalidReleaseException, ReleaseNotFoundException, SideAlreadySetException
 from daxxl.gtnh_logger import get_logger
 from daxxl.models.gtnh_config import GTNHConfig
 from daxxl.models.gtnh_release import GTNHRelease
-from daxxl.models.gtnh_version import GTNHVersion
 from daxxl.models.mod_info import GTNHModInfo
 from daxxl.models.mod_version_info import ModVersionInfo
 
@@ -322,7 +321,7 @@ class ReleaseController:
         :return: a list of github mod names
         """
         context: AppContext = await self.get_context()
-        return [x.name for x in context.assets.mods if x.source == ModSource.github]
+        return [x.name for x in context.assets.mods if x.is_github()]
 
     async def get_external_modlist(self) -> list[str]:
         """
@@ -331,7 +330,7 @@ class ReleaseController:
         :return: a list of string with all the external mods available
         """
         context: AppContext = await self.get_context()
-        return [mod.name for mod in context.assets.mods if mod.source != ModSource.github]
+        return [mod.name for mod in context.assets.mods if not mod.is_github()]
 
     async def get_modpack_versions(self) -> list[str]:
         """
@@ -358,10 +357,14 @@ class ReleaseController:
         if len(context.mod_pack.releases) > 0:
             # the releases field is actually a set of the release names
             for release_name in context.mod_pack.releases:
-                release: GTNHRelease | None = context.release_service.get_release(release_name)
+                try:
+                    release = context.release_service.get_release(release_name)
+                except (OSError, ValueError) as error:
+                    logger.warn(f"Skipping unreadable manifest {release_name!r}: {error}")
+                    continue
 
                 # discarding all the None releases, as it means the json data couldn't be loaded
-                if release is not None:
+                if release is not None and release.visible:
                     releases.append(release)
 
             # sorting releases by date. Some manifests store last_updated as offset-naive and others as
@@ -395,60 +398,18 @@ class ReleaseController:
         if release_object is None:
             raise ReleaseNotFoundException(f"modpack version {release} doesn't exist")
 
-        release_object = await self.strip_disabled_mods(release_object)
-        self.github_mods = release_object.github_mods
+        context = await self.get_context()
+        selections, errors = release_object.selections(context.assets)
+        if errors:
+            raise InvalidReleaseException("\n".join(errors))
+        self.github_mods = {mod.name: info for mod, info in selections.values() if mod.is_github() and info.side != Side.NONE}
         self.gtnh_config = release_object.config
-        self.external_mods = release_object.external_mods
+        self.external_mods = {mod.name: info for mod, info in selections.values() if not mod.is_github() and info.side != Side.NONE}
         self.version = release_object.version
         self.last_version = release_object.last_version
         self._assembler_controller = None
         logger.info(f"Loaded pack version {Fore.CYAN}{release_object.version}{Fore.RESET} in memory.")
         return release_object
-
-    async def strip_disabled_mods(self, release: GTNHRelease) -> GTNHRelease:
-        """
-        Method used to strip the disabled mods from any release improperly generated during its loading.
-
-        :param release: the target release
-        :return: the release with the stripped disabled mods
-        """
-        # todo: create a new instance for release object and edit it instead, because mutating args is bad mkay?
-        mod_name: str
-        version: ModVersionInfo
-        context: AppContext = await self.get_context()
-        github_mods: dict[str, ModVersionInfo] = release.github_mods
-        external_mods: dict[str, ModVersionInfo] = release.external_mods
-        valid_side: set[Side] = {Side.NONE}
-        github_mods_to_delete: list[str] = []
-        external_mods_to_delete: list[str] = []
-        mod_data: tuple[GTNHModInfo, GTNHVersion] | None
-
-        for mod_name, version in github_mods.items():
-            mod_data = context.assets.get_mod_and_version(mod_name, version, valid_sides=valid_side)
-            if mod_data is not None:
-                logger.warn(
-                    f"{Fore.YELLOW}Release {release.version} had github mod {mod_name}"
-                    f" in its manifest but it is disabled. Stripping it from memory.{Fore.RESET}"
-                )
-                github_mods_to_delete.append(mod_name)
-
-        for mod_name in github_mods_to_delete:
-            del github_mods[mod_name]
-
-        for mod_name, version in external_mods.items():
-            mod_data = context.assets.get_mod_and_version(mod_name, version, valid_sides=valid_side)
-            if mod_data is not None:
-                logger.warn(
-                    f"{Fore.YELLOW}Release {self.version} had external mod {mod_name}in its manifest but it is disabled. Stripping it from memory.{Fore.RESET}"
-                )
-                external_mods_to_delete.append(mod_name)
-
-        for mod_name in external_mods_to_delete:
-            del external_mods[mod_name]
-
-        release.github_mods = github_mods
-        release.external_mods = external_mods
-        return release
 
     async def add_gtnh_version(self, release_name: str, previous_version: str) -> bool:
         """
@@ -459,6 +420,8 @@ class ReleaseController:
         :return: True if the release was added
         """
         context: AppContext = await self.get_context()
+        if previous_version == release_name or context.release_service.get_release(previous_version) is None:
+            raise ReleaseNotFoundException(f"Previous release {previous_version!r} does not exist or is the release being edited")
         release: GTNHRelease = GTNHRelease(
             version=release_name,
             config=self.gtnh_config,
@@ -472,8 +435,6 @@ class ReleaseController:
             },
             last_version=previous_version,
         )
-
-        self.last_version = previous_version
 
         is_release_added: bool = context.release_service.add_release(release, update=True)
 
@@ -575,11 +536,6 @@ class ReleaseController:
         release = self._current_release()
         self.global_reset_callback()
         self.current_task_reset_callback()
-        cached = self._assembler_controller
-        if cached is not None and cached.release.dict(exclude={"last_updated"}) == release.dict(exclude={"last_updated"}):
-            self.global_callback(self.delta_progress, "Using cached assets")
-            return cached
-
         context: AppContext = await self.get_context()
         logger.info(f"version: {self.version}")
         self.global_callback(self.delta_progress, "Downloading assets")
@@ -601,10 +557,13 @@ class ReleaseController:
 
         :return: None
         """
-        self.delta_progress = 100 / 2
-        release_assembler: ReleaseAssemblerController = await self.pre_assembling()
-        release_assembler.generate_changelog()
-        self.global_callback(self.delta_progress, f"Generate changelog from {self.last_version} to {self.version}")
+        if not self.version:
+            raise ReleaseNotFoundException("Load a release before generating a changelog.")
+        release = self._current_release()
+        self.global_reset_callback()
+        self.current_task_reset_callback()
+        write_release_changelog(await self.get_context(), release)
+        self.global_callback(100, f"Generate changelog from {release.last_version} to {release.version}")
 
     async def assemble_release(self, side: Side, archive_type: Archive) -> None:
         """

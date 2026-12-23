@@ -63,25 +63,33 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.NIGHTLY_GITHUB_TOKEN }}
         run: uv run python -m daxxl.cli.generate_daily --id "${{ github.run_number }}" --update-available
 
-      - name: Check for new release tags
+      - name: Check for daily manifest changes
         id: release-changes
         if: github.event_name == 'schedule' || !inputs.force_new_build
-        shell: python
+        shell: uv run --locked python {0}
         run: |
-          import json
           import os
           from pathlib import Path
 
-          def release_versions(name):
-              manifest = json.loads(Path(f"releases/manifests/{name}.json").read_text(encoding="utf-8"))
-              return (
-                  manifest["config"],
-                  {mod: info["version"] for mod, info in manifest["github_mods"].items()},
-                  {mod: info["version"] for mod, info in manifest["external_mods"].items()},
-              )
+          from daxxl.defs import Side
+          from daxxl.models.gtnh_release import parse_manifest
+          from daxxl.services.catalog_store import CatalogStore, read_object
+
+          assets = CatalogStore(Path.cwd()).load()
+
+          def release_selections(name):
+              release = parse_manifest(read_object(Path(f"releases/manifests/{name}.json")))
+              selected, errors = release.selections(assets)
+              if errors:
+                  raise ValueError(f"{name}: " + "; ".join(errors))
+              return release.config, {
+                  mod_id: (info.version, info.side)
+                  for mod_id, (_, info) in selected.items()
+                  if info.side != Side.NONE
+              }
 
           # Generation moves the checked-in daily manifest to previous_daily.
-          if release_versions("daily") == release_versions("previous_daily"):
+          if release_selections("daily") == release_selections("previous_daily"):
               with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
                   print("unchanged=true", file=output)
 
@@ -100,6 +108,7 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.NIGHTLY_GITHUB_TOKEN }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           # Assembly advances the last successful daily counter
           previous_daily=$(jq -er '.latest_successful' automated-builds-metadata/daily.json)
@@ -153,15 +162,7 @@ jobs:
           echo "## GTNH Daily build ${{ steps.date.outputs.today }}" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
 
-          for section in github_mods external_mods; do
-            echo "<details><summary><b>$section</b></summary>" >> "$GITHUB_STEP_SUMMARY"
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "| Mod | Version | Side |" >> "$GITHUB_STEP_SUMMARY"
-            echo "| --- | ------- | ---- |" >> "$GITHUB_STEP_SUMMARY"
-            jq -r --arg section "$section" '.[$section] | to_entries[] | "| \(.key) | \(.value.version) | \(.value.side) |"' releases/manifests/daily.json | sort >> "$GITHUB_STEP_SUMMARY"
-            echo "" >> "$GITHUB_STEP_SUMMARY"
-            echo "</details>" >> "$GITHUB_STEP_SUMMARY"
-          done
+          jq -r -f scripts/manifest_summary.jq releases/manifests/daily.json >> "$GITHUB_STEP_SUMMARY"
 
       - name: Relocate built zips
         if: steps.release-changes.outputs.unchanged != 'true'
@@ -214,7 +215,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          echo "No new mod or config release tags since the previous daily."
+          echo "No changes to the mod selections or config since the previous daily."
           gh run cancel "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY"
           # Keep the run active until GitHub applies the cancellation request.
           sleep infinity

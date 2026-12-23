@@ -8,13 +8,15 @@ from colorama import Fore
 from httpx import AsyncClient, HTTPStatusError, TransportError
 
 from daxxl.assembler.downloader import get_asset_version_cache_location
-from daxxl.defs import GREEN_CHECK, RED_CROSS
+from daxxl.defs import GREEN_CHECK, RED_CROSS, Side
 from daxxl.exceptions import NoModAssetFound
 from daxxl.gtnh_logger import get_logger
+from daxxl.models.artifact import CurseForgeOrigin, GitHubOrigin, ModrinthOrigin
 from daxxl.models.available_assets import AvailableAssets
 from daxxl.models.gtnh_release import GTNHRelease
 from daxxl.models.gtnh_version import GTNHVersion
 from daxxl.models.versionable import Versionable
+from daxxl.services.artifact_service import ArtifactService, IntegrityError, file_hashes, get_curseforge_api_key, github_headers
 from daxxl.utils import get_github_token
 
 log = get_logger(__name__)
@@ -37,9 +39,11 @@ def is_retryable(error: Exception) -> bool:
 
 
 class DownloadService:
-    def __init__(self, client: AsyncClient, assets: AvailableAssets) -> None:
+    def __init__(self, client: AsyncClient, assets: AvailableAssets, save: Callable[[], None] | None = None) -> None:
         self.client = client
         self.assets = assets
+        self.save = save
+        self.artifacts = ArtifactService(client)
 
     async def download_version_json(self, asset: Versionable, version: GTNHVersion) -> Path:
         """Refresh the selected release's profile, even when its tag has not changed."""
@@ -47,8 +51,8 @@ class DownloadService:
         extra = next((item for item in version.extra_assets if item.filename == "version.json"), None)
         api_url = extra.download_url if extra is not None else None
         browser_url = extra.browser_download_url if extra is not None else None
-        if not browser_url and version.browser_download_url:
-            browser_url = urljoin(version.browser_download_url, "version.json")
+        if not browser_url and version.jar_page:
+            browser_url = urljoin(version.jar_page, "version.json")
         # The tagged URL survives replacement of a GitHub asset with a new ID.
         url = (api_url or browser_url) if asset.private else (browser_url or api_url)
         if url is None:
@@ -60,7 +64,13 @@ class DownloadService:
         await self._download_file(url, destination, headers)
         return destination
 
-    async def _download_file(self, download_url: str, destination: Path, headers: dict[str, str]) -> None:
+    async def _download_file(
+        self,
+        download_url: str,
+        destination: Path,
+        headers: dict[str, str],
+        verify: Callable[[Path], None] | None = None,
+    ) -> None:
         """
         Stream `download_url` into `destination`, retrying transient failures.
 
@@ -83,6 +93,8 @@ class DownloadService:
                         with open(temporary, "wb") as f:
                             async for chunk in response.aiter_bytes(chunk_size=8192):
                                 f.write(chunk)
+                    if verify is not None:
+                        verify(temporary)
                     temporary.replace(destination)
                     return
                 except (HTTPStatusError, TransportError) as error:
@@ -96,6 +108,73 @@ class DownloadService:
         finally:
             temporary.unlink(missing_ok=True)
 
+    async def _verified_jar(self, asset: Versionable, version: GTNHVersion, path: Path, force: bool) -> str:
+        origin = version.origin
+        assert origin is not None
+        url = origin.download_url
+        github = isinstance(origin, GitHubOrigin)
+        if github and origin.asset_id is not None:
+            url = f"https://api.github.com/repos/{origin.repo}/releases/assets/{origin.asset_id}"
+        curseforge = isinstance(origin, CurseForgeOrigin)
+        modrinth = isinstance(origin, ModrinthOrigin)
+        expected = origin.digests.copy()
+        if version.sha256:
+            expected["sha256"] = version.sha256
+        if github and "sha256" not in expected:
+            url, digests = await self.artifacts.metadata(origin)
+            expected.update(digests)
+
+        observed = ""
+
+        def verify(file: Path) -> None:
+            nonlocal observed
+            digests = file_hashes(file, {*expected, "sha256"})
+            if any(digests[name] != value for name, value in expected.items()):
+                raise IntegrityError(f"{asset.name} {version.version_tag}: JAR does not match its expected digest")
+            observed = digests["sha256"]
+
+        if path.is_file() and expected and (not github or "sha256" in expected) and (not (curseforge or modrinth) or version.sha256):
+            try:
+                verify(path)
+            except IntegrityError:
+                log.warn(f"{asset.name} {version.version_tag}: corrupt cache entry; deleting and redownloading from the recorded origin")
+                path.unlink()
+            else:
+                if not force:
+                    return observed
+
+        # A legacy URL alone cannot establish the identity of the first CurseForge download.
+        resolve = modrinth or not url or (curseforge and (not version.sha256 or bool(get_curseforge_api_key())))
+        expected_url, remote = await self.artifacts.metadata(origin) if resolve else (url, {})
+        if resolve and (curseforge or modrinth) and (not expected_url or urlsplit(expected_url).scheme != "https"):
+            raise IntegrityError(f"{asset.name} {version.version_tag}: provider has no authorized HTTPS download for this file")
+        for algorithm, digest in remote.items():
+            if algorithm in expected and expected[algorithm] != digest:
+                raise IntegrityError(f"{asset.name} {version.version_tag}: origin metadata no longer matches the catalog")
+            expected[algorithm] = digest
+        if not expected_url or urlsplit(expected_url).scheme not in {"https", "http"}:
+            raise IntegrityError(f"{asset.name} {version.version_tag}: no recorded JAR download URL")
+        for attempt in range(2):
+            try:
+                await self._download_file(expected_url, path, github_headers(expected_url), verify)
+                return observed
+            except IntegrityError:
+                if attempt:
+                    raise
+                log.warn(f"{asset.name} {version.version_tag}: invalid download; retrying the recorded origin")
+        raise AssertionError("Unreachable download retry")
+
+    def _record_hashes(self, hashes: list[tuple[GTNHVersion, str]]) -> None:
+        for version, digest in hashes:
+            version.sha256 = digest
+        if hashes and self.save is not None:
+            try:
+                self.save()
+            except Exception:
+                for version, _ in hashes:
+                    version.sha256 = None
+                raise
+
     async def download_asset(
         self,
         asset: Versionable,
@@ -104,13 +183,14 @@ class DownloadService:
         download_callback: Callable[[str], None] | None = None,
         error_callback: Callable[[str], None] | None = None,
         force_redownload: bool = False,
+        pending_hashes: list[tuple[GTNHVersion, str]] | None = None,
     ) -> Path | None:
         if asset_version is None:
             asset_version = asset.latest_version
 
         asset_type = "Github" if is_github else "External"
         version = asset.get_version(asset_version)
-        if not version or not version.filename or not version.download_url:
+        if not version or not version.filename or (version.origin is None and not version.download_url):
             log.error(
                 f"{RED_CROSS} {Fore.RED}Version `{Fore.YELLOW}{asset_version}{Fore.RED}` not found for {asset_type} Asset "
                 f"`{Fore.CYAN}{asset.name}{Fore.RED}`{Fore.RESET}"
@@ -121,20 +201,26 @@ class DownloadService:
 
         private_repo = f" {Fore.MAGENTA}<PRIVATE REPO>{Fore.RESET}" if asset.private else ""
 
-        log.debug(
-            f"Downloading {asset_type} Asset `{Fore.CYAN}{asset.name}:{Fore.YELLOW}{asset_version}{Fore.RESET}`"
-            f" from {version.browser_download_url}{private_repo}"
-        )
+        log.debug(f"Downloading {asset_type} Asset `{Fore.CYAN}{asset.name}:{Fore.YELLOW}{asset_version}{Fore.RESET}` from {version.jar_page}{private_repo}")
 
-        files_to_download = [(get_asset_version_cache_location(asset, version), version.download_url)]
+        main_path = get_asset_version_cache_location(asset, version)
+        digest = None
+        if version.origin is not None:
+            try:
+                digest = await self._verified_jar(asset, version, main_path, force_redownload)
+            except (HTTPStatusError, TransportError, OSError, ValueError, KeyError, TypeError) as error:
+                message = f"Failed to verify {asset.name} {asset_version}: {error}"
+                log.error(message)
+                if error_callback:
+                    error_callback(message)
+                return None
+            if download_callback:
+                download_callback(main_path.name)
+        files_to_download = [(main_path, version.download_url)] if version.origin is None and version.download_url else []
         for extra_asset in version.extra_assets:
             # Technic fetches the profile separately from the tag, not from a potentially stale asset ID.
             if extra_asset.download_url is not None and not (asset.name == "lwjgl3ify" and extra_asset.filename == "version.json"):
                 files_to_download.append((get_asset_version_cache_location(asset, version, extra_asset.filename), extra_asset.download_url))
-
-        headers = {"Accept": "application/octet-stream"}
-        if is_github:
-            headers |= {"Authorization": f"token {get_github_token()}"}
 
         for mod_filename, download_url in files_to_download:
             if os.path.exists(mod_filename) and not force_redownload:
@@ -144,7 +230,7 @@ class DownloadService:
                 continue
 
             try:
-                await self._download_file(download_url, mod_filename, headers)
+                await self._download_file(download_url, mod_filename, github_headers(download_url))
             except (HTTPStatusError, TransportError) as error:
                 message = f"Failed to download `{asset_version}` of {asset_type} asset {mod_filename.name}: {error}"
                 log.error(f"{RED_CROSS} {Fore.RED}{message}{Fore.RESET}")
@@ -156,7 +242,12 @@ class DownloadService:
             if download_callback:
                 download_callback(str(mod_filename.name))
 
-        return mod_filename
+        if digest is not None and version.sha256 is None:
+            if pending_hashes is None:
+                self._record_hashes([(version, digest)])
+            else:
+                pending_hashes.append((version, digest))
+        return main_path
 
     async def download_release(
         self,
@@ -179,6 +270,7 @@ class DownloadService:
         release.validate_release(self.assets)
         log.debug(f"Downloading mods for Release `{Fore.LIGHTYELLOW_EX}{release.version}{Fore.RESET}`")
         errors: list[str] = []
+        pending_hashes: list[tuple[GTNHVersion, str]] = []
 
         def report_error(message: str) -> None:
             errors.append(message)
@@ -186,25 +278,25 @@ class DownloadService:
                 error_callback(message)
 
         # computation of the progress per mod for the progressbar
-        delta_progress = 100 / (len(release.github_mods) + len(release.external_mods) + len(self.assets.translations.versions) + 1)  # +1 for the config
+        selected, _ = release.selections(self.assets)
+        delta_progress = 100 / (len(selected) + len(self.assets.translations.versions) + 1)
 
         # Download Mods
-        log.debug(f"Downloading {Fore.GREEN}{len(release.github_mods)}{Fore.RESET} Mod(s)")
         downloaders = []
-        for is_github, mods in [(True, release.github_mods), (False, release.external_mods)]:
-            for mod_name, mod_version in mods.items():
-                mod = self.assets.get_mod(mod_name)
 
-                def mod_callback(name):
-                    return download_callback(delta_progress, f"mod {name} downloaded!") if download_callback else None
+        def mod_callback(name):
+            return download_callback(delta_progress, f"mod {name} downloaded!") if download_callback else None
 
+        for mod, mod_version in selected.values():
+            if mod_version.side != Side.NONE:
                 downloaders.append(
                     self.download_asset(
                         mod,
                         mod_version.version,
-                        is_github=is_github,
+                        is_github=mod.is_github(),
                         download_callback=mod_callback,
                         error_callback=report_error,
+                        pending_hashes=pending_hashes,
                     )
                 )
 
@@ -245,5 +337,6 @@ class DownloadService:
 
         if errors:
             raise NoModAssetFound("Asset download failed:\n- " + "\n- ".join(errors))
+        self._record_hashes(pending_hashes)
 
         return downloaded

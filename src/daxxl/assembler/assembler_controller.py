@@ -45,7 +45,7 @@ class ReleaseAssemblerController:
         self.callback: Callable[[float, str], None] | None = global_callback
         self.current_task_reset_callback = current_task_reset_callback
 
-        changelog_path: Path = self.generate_changelog()
+        changelog_path = write_release_changelog(context, release)
 
         self.zip_assembler: ZipAssembler = ZipAssembler(context, release, task_callback, changelog_path=changelog_path)
         self.prism_assembler: PrismAssembler = PrismAssembler(context, release, task_callback, changelog_path=changelog_path)
@@ -164,40 +164,30 @@ class ReleaseAssemblerController:
         """
         await self.technic_assembler.assemble(side, verbose)
 
-    # Changes to this method may need updates to utils.compress_changelog()
-    def generate_changelog(self) -> Path:
-        """
-        Method to generate the changelog of a release.
 
-        :return: the path to the changelog
-        """
+# Changes here may need updates to utils.compress_changelog()
+def write_release_changelog(context: AppContext, release: GTNHRelease) -> Path:
+    current_version = release.version
+    previous_version = release.last_version
+    previous_release = None if previous_version is None else context.release_service.get_release(previous_version)
+    changelog = context.comparison.generate_changelog(release, previous_release)
+    release_type = next((dr for dr in DevRelease if dr.value == current_version), None)
+    if release_type is not None:
+        changelog_dir = RELEASE_CHANGELOG_EXPERIMENTAL_BUILDS_DIR if release_type is DevRelease.EXPERIMENTAL else RELEASE_CHANGELOG_DAILY_BUILDS_DIR
+        changelog_path = (
+            changelog_dir / f"changelog from {release_type.value} "
+            f"{context.counter.get_last_successful_dev_build_id(release_type)} to "
+            f"{context.counter.get_dev_release_count(release_type)}.md"
+        )
+    else:
+        changelog_path = RELEASE_CHANGELOG_DIR / f"changelog from {previous_version} to {current_version}.md"
 
-        current_version: str = self.release.version
-        previous_version: str | None = self.release.last_version
-        previous_release: GTNHRelease | None = None if previous_version is None else self.context.release_service.get_release(previous_version)
-        changelog: dict[str, list[str]] = self.context.comparison.generate_changelog(self.release, previous_release)
-        changelog_path: Path
-        release_type: DevRelease | None = None
-        for dr in DevRelease:
-            if dr.value in current_version:
-                release_type = dr
-                break
-        if release_type is not None:
-            changelog_dir = RELEASE_CHANGELOG_EXPERIMENTAL_BUILDS_DIR if release_type is DevRelease.EXPERIMENTAL else RELEASE_CHANGELOG_DAILY_BUILDS_DIR
-            changelog_path = (
-                changelog_dir / f"changelog from {release_type.value} "
-                f"{self.context.counter.get_last_successful_dev_build_id(release_type)} to "
-                f"{self.context.counter.get_dev_release_count(release_type)}.md"
-            )
-        else:
-            changelog_path = RELEASE_CHANGELOG_DIR / f"changelog from {previous_version} to {current_version}.md"
+    with open(changelog_path, "w") as f:
+        for mod_changelog in changelog.values():
+            for item in mod_changelog:
+                try:
+                    f.write(item + "\n")
+                except UnicodeEncodeError:
+                    f.write((item + "\n").encode("ascii", "ignore").decode())
 
-        with open(changelog_path, "w") as f:
-            for mod, mod_changelog in changelog.items():
-                for item in mod_changelog:
-                    try:
-                        f.write(item + "\n")
-                    except UnicodeEncodeError:
-                        f.write((item + "\n").encode("ascii", "ignore").decode())
-
-        return changelog_path
+    return changelog_path

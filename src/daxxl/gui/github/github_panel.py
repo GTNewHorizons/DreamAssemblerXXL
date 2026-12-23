@@ -324,14 +324,15 @@ class GithubPanel(LabelFrame, TtkLabelFrame):
 
         context: AppContext = await self.get_context_callback()
         try:
-            await context.asset_service.add_github_mod(repo_name)
-            repo = await context.gh_client.get_latest_github_release(repo_name)
-            assert repo
-            version = repo.tag_name
-            self.add_mod_to_memory(repo_name, version)
+            mod = await context.asset_service.add_github_mod(repo_name)
+            if mod is None:
+                showwarning("Repository already in the assets", f"{repo_name} is already in the assets.")
+                return
+            if mod.has_version(mod.latest_version):
+                self.add_mod_to_memory(mod.name, mod.latest_version)
 
             if name_override is None:  # no need to readd the mod if this is called by refresh_repo
-                repo_list += [repo_name]
+                repo_list += [mod.name]
                 self.listbox.set_values(sorted(repo_list))
 
                 # not showing the info if this is called by refresh_mod
@@ -340,7 +341,7 @@ class GithubPanel(LabelFrame, TtkLabelFrame):
         except RepoNotFoundException:
             showerror(
                 "Error while adding the repository",
-                f"{repo_name} is not a valid NH repository. A couple things to check:"
+                f"{repo_name} is not a valid repository. A couple things to check:"
                 "\n- Did you used the repository's url instead of its name?"
                 "\n- Did you spelled it correctly?"
                 "\n- Did you registered your token in DreamAssemblerXXL in case of a private repo?",

@@ -2,12 +2,14 @@ from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 from shutil import rmtree
+from stat import FILE_ATTRIBUTE_REPARSE_POINT, S_ISDIR, S_ISREG
 from subprocess import CalledProcessError, check_output
 from tempfile import TemporaryDirectory, mkdtemp
-from typing import NamedTuple
 
 import click
 
+from daxxl.cli.artifacts import cli as artifacts_cli
+from daxxl.services.catalog_migration import v1_to_v2
 from daxxl.services.catalog_store import (
     BUILD_METADATA_DIR,
     CHANNELS,
@@ -24,6 +26,7 @@ from daxxl.services.catalog_store import (
     validated_assets,
     write_if_changed,
 )
+from daxxl.services.manifest_migration import stage_manifests
 
 
 def v0_to_v1(source: Path, destination: Path) -> JsonObject:
@@ -73,16 +76,14 @@ def v0_to_v1(source: Path, destination: Path) -> JsonObject:
     return report
 
 
-class Migration(NamedTuple):
-    catalog: Callable[[Path, Path], JsonObject]
-    manifests: Callable[[Path, Path, Path | None, Path], JsonObject] | None = None
-
-
 def import_legacy_catalog(source: Path, destination: Path) -> JsonObject:
     return v0_to_v1(source / "gtnh-assets.json", destination)
 
 
-MIGRATIONS = {0: Migration(import_legacy_catalog)}
+MIGRATIONS: dict[int, Callable[[Path, Path], JsonObject]] = {
+    0: import_legacy_catalog,
+    1: v1_to_v2,
+}
 
 
 def checkout_schema(root: Path) -> int:
@@ -102,6 +103,18 @@ def checkout_schema(root: Path) -> int:
     return 0
 
 
+def check_replaced_paths(source: Path, destination: Path) -> None:
+    info = source.lstat()
+    if not getattr(info, "st_file_attributes", 0) & FILE_ATTRIBUTE_REPARSE_POINT:
+        if S_ISDIR(info.st_mode) and destination.is_dir():
+            for child in source.iterdir():
+                check_replaced_paths(child, destination / child.name)
+            return
+        if S_ISREG(info.st_mode) and destination.is_file():
+            return
+    raise ValueError(f"Migration would discard a local entry: {source}")
+
+
 def migrate_checkout(root: Path) -> JsonObject:
     def git(*args: str) -> bytes:
         return check_output(["git", "-C", str(root), *args])
@@ -111,7 +124,14 @@ def migrate_checkout(root: Path) -> JsonObject:
     commit = git("rev-parse", "--verify", "HEAD").decode().strip()
     source_version = checkout_schema(root)
     latest = max(MIGRATIONS) + 1
-    report: JsonObject = {"source_commit": commit, "source_schema": source_version, "schema_version": latest}
+    report: JsonObject = {
+        "checkout": str(root.resolve()),
+        "installed": True,
+        "source_commit": commit,
+        "source_schema": source_version,
+        "schema_version": latest,
+        "manifests_changed": False,
+    }
     if source_version == latest:
         CatalogStore(root).load()
         for channel in CHANNELS:
@@ -128,8 +148,6 @@ def migrate_checkout(root: Path) -> JsonObject:
     legacy = root / "gtnh-assets.json"
     folders = ("catalog", BUILD_METADATA_DIR)
     inputs = [legacy.name] if source_version == 0 else list(folders)
-    if any(step.manifests for _, step in steps):
-        inputs.extend(("gtnh-modpack.json", "releases/manifests"))
 
     def check_checkout() -> None:
         if git("rev-parse", "--verify", "HEAD").decode().strip() != commit:
@@ -147,30 +165,21 @@ def migrate_checkout(root: Path) -> JsonObject:
     try:
         catalog = root
         catalog_report: JsonObject = {}
-        manifests = None
-        for version, step in steps:
+        for version, transform in steps:
             destination = stage / str(version + 1)
-            catalog_report = step.catalog(catalog, destination)
+            catalog_report = transform(catalog, destination)
             catalog = destination
-            if step.manifests:
-                destination = stage / f"manifests-{version + 1}"
-                result = step.manifests(catalog, root, manifests, destination)
-                if result.get("source_commit", commit) != commit:
-                    raise ValueError("Catalog and manifests came from different commits")
-                report.update(result)
-                manifests = destination
         check_checkout()
+        if source_version != 0:
+            for name in folders:
+                check_replaced_paths(root / name, catalog / name)
         original = stage / "original"
         original.mkdir()
-        paths = sorted(file.relative_to(manifests) for file in manifests.rglob("*.json")) if manifests else []
         try:
             for name in folders:
                 if source_version != 0:
                     (root / name).rename(original / name)
                 (catalog / name).rename(root / name)
-            if manifests:
-                for path in paths:
-                    (manifests / path).replace(root / path)
             if source_version == 0:
                 legacy.unlink()
         except (OSError, KeyboardInterrupt):
@@ -181,11 +190,8 @@ def migrate_checkout(root: Path) -> JsonObject:
                         (root / name).rename(catalog / name)
                     if (original / name).exists():
                         (original / name).rename(root / name)
-                replaced = [path.as_posix() for path in paths if not (manifests / path).exists()] if manifests else []
                 if source_version == 0 and not legacy.exists():
-                    replaced.append(legacy.name)
-                if replaced:
-                    git("restore", f"--source={commit}", "--worktree", "--", *replaced)
+                    git("restore", f"--source={commit}", "--worktree", "--", legacy.name)
             except (OSError, KeyboardInterrupt, CalledProcessError) as error:
                 raise ValueError(f"Migration rollback failed; recover the data staged at {stage}: {error}") from error
             keep_stage = False
@@ -203,23 +209,62 @@ def cli() -> None:
 
 @cli.command("migrate")
 def migrate_command() -> None:
-    """Upgrade this checkout to the latest supported data schema."""
+    """Install the latest catalog in this checkout without rewriting manifests."""
     try:
         report = migrate_checkout(Path.cwd())
     except (OSError, ValueError, KeyError, CalledProcessError) as error:
         raise click.ClickException(str(error)) from error
+    status = "installed" if report["changed"] else "already installed"
+    click.echo(f"Catalog V{report['schema_version']} {status} in {report['checkout']}; manifests unchanged.", err=True)
     click.echo(json_text(report), nl=False)
+
+
+cli.add_command(artifacts_cli)
+
+
+def echo_staged(report: JsonObject, destination: Path) -> None:
+    path = str(destination.resolve())
+    click.echo(f"Staged at {path}; nothing installed in the checkout.", err=True)
+    click.echo(json_text(report | {"staged_at": path, "installed": False}), nl=False)
 
 
 @cli.command("v0-to-v1")
 @click.argument("source", type=click.Path(exists=True, dir_okay=False, path_type=Path))
 @click.argument("destination", type=click.Path(path_type=Path))
 def import_command(source: Path, destination: Path) -> None:
+    """Stage a V1 catalog without installing it."""
     try:
         report = v0_to_v1(source, destination)
     except (OSError, ValueError, KeyError) as error:
         raise click.ClickException(str(error)) from error
-    click.echo(json_text(report), nl=False)
+    echo_staged(report, destination)
+
+
+@cli.command("v1-to-v2")
+@click.argument("source", type=click.Path(exists=True, file_okay=False, path_type=Path))
+@click.argument("destination", type=click.Path(path_type=Path))
+def upgrade_command(source: Path, destination: Path) -> None:
+    """Stage a V2 catalog without installing it."""
+    try:
+        report = v1_to_v2(source, destination)
+    except (OSError, ValueError, KeyError) as error:
+        raise click.ClickException(str(error)) from error
+    echo_staged(report, destination)
+
+
+@cli.command("manifests-to-v2")
+@click.argument("catalog", type=click.Path(exists=True, file_okay=False, path_type=Path))
+@click.argument("source", type=click.Path(exists=True, file_okay=False, path_type=Path))
+@click.argument("destination", type=click.Path(path_type=Path))
+@click.argument("paths", nargs=-1, type=click.Path(path_type=Path))
+@click.option("--cutover", is_flag=True, help="Check and stage every tracked manifest in the source checkout.")
+def manifests_command(catalog: Path, source: Path, destination: Path, paths: tuple[Path, ...], cutover: bool) -> None:
+    """Stage V2 manifests without rewriting the source manifests."""
+    try:
+        report = stage_manifests(catalog, source, destination, paths, cutover=cutover)
+    except (OSError, ValueError, KeyError, CalledProcessError) as error:
+        raise click.ClickException(str(error)) from error
+    echo_staged(report, destination)
 
 
 if __name__ == "__main__":

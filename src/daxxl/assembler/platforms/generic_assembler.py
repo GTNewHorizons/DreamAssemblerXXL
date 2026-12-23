@@ -140,14 +140,7 @@ class GenericAssembler:
         """
         release = self.release if release is None else release
 
-        external_mods: list[tuple[GTNHModInfo, GTNHVersion]] = list(
-            filter(
-                None,
-                [self.context.assets.get_mod_and_version(name, version, valid_sides) for name, version in release.external_mods.items()],
-            )
-        )
-
-        return external_mods
+        return self._selected_mods(release, valid_sides, github=False)
 
     def github_mods(self, valid_sides: set[Side], release: GTNHRelease | None = None) -> list[tuple[GTNHModInfo, GTNHVersion]]:
         """
@@ -158,14 +151,17 @@ class GenericAssembler:
         """
         release = self.release if release is None else release
 
-        github_mods: list[tuple[GTNHModInfo, GTNHVersion]] = list(
-            filter(
-                None,
-                [self.context.assets.get_mod_and_version(name, version, valid_sides) for name, version in release.github_mods.items()],
-            )
-        )
+        return self._selected_mods(release, valid_sides, github=True)
 
-        return github_mods
+    def _selected_mods(self, release: GTNHRelease, sides: set[Side], *, github: bool) -> list[tuple[GTNHModInfo, GTNHVersion]]:
+        selected, errors = release.selections(self.context.assets)
+        for error in errors:
+            log.warn(f"{release.version}: {error}")
+        return [
+            (mod, version)
+            for mod, info in selected.values()
+            if mod.is_github() == github and info.side in sides and (version := mod.get_version(info.version)) is not None
+        ]
 
     def get_config(self) -> tuple[GTNHConfig, GTNHVersion]:
         """

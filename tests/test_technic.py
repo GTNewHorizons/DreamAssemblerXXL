@@ -421,7 +421,7 @@ def test_regenerating_refreshes_lwjgl_profile_at_the_same_tag(technic, tmp_path,
     asyncio.run(run())
 
 
-def test_assembly_cache_tracks_release_edits_and_resets_progress(monkeypatch):
+def test_assembly_rechecks_assets_and_tracks_release_edits(monkeypatch):
     progress = {"task": 0, "global": 0}
 
     def advance(bar, amount):
@@ -452,7 +452,7 @@ def test_assembly_cache_tracks_release_edits_and_resets_progress(monkeypatch):
     monkeypatch.setattr("daxxl.release_controller.ReleaseAssemblerController", TestAssembler)
 
     async def run():
-        await controller.pre_assembling()  # A preceding changelog action cached the first selection.
+        await controller.pre_assembling()
         controller.set_modpack_version("second")
         await controller.assemble_release(Side.CLIENT, Archive.TECHNIC)
         controller.set_github_mod_version("lwjgl3ify", "3.0.40")
@@ -461,5 +461,5 @@ def test_assembly_cache_tracks_release_edits_and_resets_progress(monkeypatch):
 
     asyncio.run(run())
     assert assembled == [("second", "3.0.37"), ("second", "3.0.40"), ("second", "3.0.40")]
-    assert download.await_count == 3  # Only the identical last run can reuse the cached inputs.
+    assert download.await_count == 4  # Even an identical selection rechecks the JARs in the cache.
     assert progress == {"task": 100, "global": 100}
