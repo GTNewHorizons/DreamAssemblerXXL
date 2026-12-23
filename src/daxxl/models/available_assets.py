@@ -20,10 +20,6 @@ class AvailableAssets(GTNHBaseModel):
     config: GTNHConfig
     translations: GTNHTranslations
     mods: list[GTNHModInfo] = Field(default_factory=list)
-    latest_experimental: int
-    latest_successful_experimental: int
-    latest_daily: int
-    latest_successful_daily: int
 
     def add_mod(self, mod: GTNHModInfo) -> None:
         log.info(f"Adding {mod.name}")

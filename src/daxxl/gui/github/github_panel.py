@@ -325,7 +325,6 @@ class GithubPanel(LabelFrame, TtkLabelFrame):
         context: AppContext = await self.get_context_callback()
         try:
             await context.asset_service.add_github_mod(repo_name)
-            context.asset_service.save_assets()
             repo = await context.gh_client.get_latest_github_release(repo_name)
             assert repo
             version = repo.tag_name
@@ -346,6 +345,8 @@ class GithubPanel(LabelFrame, TtkLabelFrame):
                 "\n- Did you spelled it correctly?"
                 "\n- Did you registered your token in DreamAssemblerXXL in case of a private repo?",
             )
+        except ValueError as error:
+            showerror("Error while adding the repository", str(error))
 
     async def delete_repo(self, verbose: bool = True) -> None:
         """
@@ -383,7 +384,9 @@ class GithubPanel(LabelFrame, TtkLabelFrame):
             return
 
         context: AppContext = await self.get_context_callback()
-        await context.asset_service.regen_github_repo_asset(repo_name)
+        if not await context.asset_service.regen_github_repo_asset(repo_name):
+            showwarning("Repository not refreshed", f"No versions found for {repo_name}; existing history kept.")
+            return
         await self.on_listbox_click()
         showinfo("Repository refreshed successfully", f"{repo_name} has been refreshed successfully!")
 
@@ -408,5 +411,8 @@ class GithubPanel(LabelFrame, TtkLabelFrame):
         self.reset_current_task_progress_bar()
 
         context: AppContext = await self.get_context_callback()
-        await context.asset_service.regen_github_assets(callback=self._update_callback)
+        skipped = await context.asset_service.regen_github_assets(callback=self._update_callback)
+        if skipped:
+            showwarning("Some repositories were not refreshed", f"No versions found; existing histories kept for:\n{', '.join(skipped)}")
+            return
         showinfo("Github assets had been updated successfully", "All the github assets had been updated successfully!")

@@ -278,11 +278,12 @@ class ModAdderWindow(LabelFrame, TtkLabelFrame):
             slug=None,
             versions=[mod_version],
         )
-        # adding mod
         if self.add_mod:
-            context.assets.add_mod(mod)
-
-        # adding version
+            try:
+                context.asset_service.add_mod(mod)
+            except ValueError as error:
+                showerror("Error while adding the mod", str(error))
+                return
         else:
             mod = context.assets.get_mod(name)
 
@@ -299,12 +300,12 @@ class ModAdderWindow(LabelFrame, TtkLabelFrame):
             # updating latest version
             if versionable.version_is_newer(mod_version.version_tag, mod.latest_version):
                 mod.latest_version = mod_version.version_tag
-        if self.edit_version_mode:
-            mod.source = ModSource.curse if curse_src else ModSource.other
-            if mod.source == ModSource.curse:
-                mod.project_id = project_id
-        context.assets.update_mod(mod)
-        context.asset_service.save_assets()
+            if self.edit_version_mode:
+                mod.source = ModSource.curse if curse_src else ModSource.other
+                if mod.source == ModSource.curse:
+                    mod.project_id = project_id
+            context.assets.update_mod(mod)
+            context.asset_service.save_assets()
 
         if self.add_mod_version:
             showinfo(

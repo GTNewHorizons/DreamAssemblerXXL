@@ -11,6 +11,9 @@ on:
         description: Name of the build-bundle artifact to download
         type: string
         required: true
+      bundle-id:
+        description: Use this immutable artifact ID instead of the name when supplied.
+        type: string
       zip-prefix:
         description: >-
           Basename prefix of the built zips, such that the four variants are
@@ -36,6 +39,13 @@ on:
         description: Title used when first creating the rolling media asset store release.
         type: string
         required: true
+      publish-media:
+        type: boolean
+        default: true
+      source-ref:
+        description: Git revision used to build the archives being tested.
+        type: string
+        default: master
       retention-days:
         description: How many days assets should be kept in the rolling asset store.
         type: number
@@ -102,7 +112,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
-          ref: master
+          ref: ${{ inputs.source-ref }}
           persist-credentials: false
           sparse-checkout: |
             scripts/
@@ -116,7 +126,8 @@ jobs:
       - name: Download build bundle
         uses: actions/download-artifact@v8
         with:
-          name: ${{ inputs.bundle-name }}
+          name: ${{ !inputs.bundle-id && inputs.bundle-name || '' }}
+          artifact-ids: ${{ inputs.bundle-id }}
 
       - name: Unpack build artifacts
         run: |
@@ -302,7 +313,7 @@ jobs:
       # date and run number so every run is preserved; the prune step below rolls assets with a 90-day retention.
       - name: Publish media to rolling asset store
         id: publish-media
-        if: success() || failure()
+        if: ${{ inputs.publish-media && (success() || failure()) }}
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -359,6 +370,20 @@ jobs:
             fi
           fi
 
+      - name: Keep diagnostic media in the run
+        id: run-media
+        if: ${{ !inputs.publish-media && (success() || failure()) }}
+        uses: actions/upload-artifact@v7
+        continue-on-error: true
+        with:
+          name: test-media-java${{ matrix.java-version }}
+          path: |
+            ${{ env.WORK_DIR }}/run/screenshot.*.png
+            ${{ env.WORK_DIR }}/run/client.mp4
+            ${{ env.WORK_DIR }}/run/client_profile.svg
+            ${{ env.WORK_DIR }}/run/client_profile.html
+          if-no-files-found: ignore
+
       - name: Upload test job summary
         shell: bash
         if: success() || failure()
@@ -371,6 +396,7 @@ jobs:
           VIDEO_RELEASE_URL: ${{ steps.publish-media.outputs.url_video }}
           FLAMEGRAPH_RELEASE_URL: ${{ steps.publish-media.outputs.url_flamegraph }}
           FLAMEGRAPH_HTML_URL: ${{ steps.publish-media.outputs.url_flamegraph_html }}
+          RUN_MEDIA_URL: ${{ steps.run-media.outputs.artifact-url }}
         run: |
           echo "<details open><summary><b>Client test results (Java ${{ matrix.java-version }})</b></summary>" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
@@ -383,6 +409,8 @@ jobs:
             cell=""
             if [ -n "$url" ]; then
               cell="![screenshot]($url)"
+            elif [ -f "$WORK_DIR/run/screenshot.$marker.png" ]; then
+              cell=":white_check_mark:"
             else
               cell=":x:"
             fi
@@ -402,11 +430,16 @@ jobs:
 
           if [ -n "$VIDEO_RELEASE_URL" ]; then
             echo "| Recording | [:white_check_mark: recording]($VIDEO_RELEASE_URL) |" >> "$GITHUB_STEP_SUMMARY"
+          elif [ -f "$WORK_DIR/run/client.mp4" ]; then
+            echo "| Recording | :white_check_mark: |" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "| Recording | :x: |" >> "$GITHUB_STEP_SUMMARY"
           fi
 
           echo "" >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$RUN_MEDIA_URL" ]; then
+            echo "[Download test media]($RUN_MEDIA_URL)" >> "$GITHUB_STEP_SUMMARY"
+          fi
           echo "</details>" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
 
@@ -442,7 +475,7 @@ jobs:
 
   prune-old-media:
     needs: test
-    if: always()
+    if: ${{ always() && inputs.publish-media }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write # delete old release assets

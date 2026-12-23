@@ -29,6 +29,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "pyyaml>=6,<7",
     "ruff>=0.15.16",
     "ty>=0.0.44",
 ]

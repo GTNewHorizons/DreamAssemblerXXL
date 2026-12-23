@@ -25,6 +25,14 @@ The file exclusion management section allows you to remove certains files from G
 
 ![image](https://user-images.githubusercontent.com/12850933/187896905-1bb63b0e-fad0-43fc-aa9f-21ebd37d7cd8.png)
 
+## Catalog migration and rolling builds
+
+- Import V0 offline: `uv run python -m daxxl.cli.catalog v0-to-v1 OLD.json STAGE`. `STAGE` must not exist and will contain `catalog/` and `automated-builds-metadata/`.
+- To run the V1 app locally, close the GUI and run `uv run --locked python -m daxxl.cli.catalog migrate` from the root of a scratch checkout of `part_1`. It validates the tracked V0 input before installing `catalog/` and `automated-builds-metadata/` and removing `gtnh-assets.json` from that checkout. Manifests are unchanged. Do not commit the generated data.
+- For the final cutover, pause the rolling workflows and let active runs finish. Import from current `master`, validate the staged data, and use the V1 result as input for V2. The V0 → V1 step does not move or convert manifests. Migrations are forward-only; Git history retains the prior data. No legacy export or separate backup is needed.
+- Once the split catalog is present, use `dry-run=true` to check that `accept` and `upload` are skipped. This is not required for the final data cutover. Rolling diagnostic media stays in the run.
+- If acceptance fails, do not publish. For a stale delta start a new build on `master`. If publication fails **after** acceptance, select **Re-run failed jobs** on that same run, not **Re-run all jobs**. The run summary identifies the accepted commit and bundle ID. If the bundle expired, recovery stops rather than rebuilding under the same release name.
+
 ## Publish a new version to Technic Solder
 
 ### Technic assembly performance

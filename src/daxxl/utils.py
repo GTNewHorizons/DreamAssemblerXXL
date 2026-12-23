@@ -59,10 +59,10 @@ async def normalize_archive_permissions(archive: ZipFile) -> None:
         await asyncio.sleep(0)
 
 
-def atomic_write_text(path: Path, data: str) -> None:
+def atomic_write_text(path: Path, data: str, *, newline: str | None = None) -> None:
     temporary = path.with_name(f"{path.name}.tmp")
     try:
-        with open(temporary, "w", encoding="utf-8") as f:
+        with open(temporary, "w", encoding="utf-8", newline=newline) as f:
             f.write(data)
             f.flush()
             os.fsync(f.fileno())

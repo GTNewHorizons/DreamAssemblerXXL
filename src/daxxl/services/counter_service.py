@@ -1,105 +1,32 @@
-from collections.abc import Callable
+from pathlib import Path
 
-from daxxl.defs import DevRelease
+from daxxl.defs import ROOT_DIR, DevRelease
 from daxxl.exceptions import InvalidDailyIDException, InvalidExperimentalIDException
-from daxxl.gtnh_logger import get_logger
-from daxxl.models.available_assets import AvailableAssets
-
-log = get_logger(__name__)
+from daxxl.services.catalog_store import counter_path, json_text, read_counter, write_if_changed
 
 
 class CounterService:
-    def __init__(self, assets: AvailableAssets, save_callback: Callable[[], None]) -> None:
-        self._assets = assets
-        self._save = save_callback
+    def __init__(self, root: Path = ROOT_DIR) -> None:
+        self.root = root
 
     def get_dev_release_count(self, release_type: DevRelease) -> int:
-        """
-        Return the current count for the desired dev release.
-
-        Returns
-        -------
-        int: the current count for the desired dev release.
-        """
-        if release_type == DevRelease.EXPERIMENTAL:
-            return self._assets.latest_experimental
-        elif release_type == DevRelease.DAILY:
-            return self._assets.latest_daily
-        else:
-            raise NotImplementedError(f"{release_type} dev release is not yet supported")
+        return read_counter(self.root, release_type)["latest"]
 
     def set_dev_release_id(self, release_type: DevRelease, build_id: int) -> None:
-        """
-        Set the dev release id to a specific number. Has to be greater than the last id.
-
-        Returns
-        -------
-        None
-        """
-        if release_type == DevRelease.EXPERIMENTAL:
-            if build_id <= self._assets.latest_experimental:
-                raise InvalidExperimentalIDException(
-                    f"Cannot set new experimental id to {build_id}, needs to be greater than latest experimental count {self._assets.latest_experimental}"
-                )
-            self._assets.latest_experimental = build_id
-
-        elif release_type == DevRelease.DAILY:
-            if build_id <= self._assets.latest_daily:
-                raise InvalidDailyIDException(f"Cannot set new daily id to {build_id}, needs to be greater than latest daily count {self._assets.latest_daily}")
-            self._assets.latest_daily = build_id
-        else:
-            raise NotImplementedError(f"{release_type} dev release is not yet supported")
+        state = read_counter(self.root, release_type)
+        if build_id <= state["latest"]:
+            error = InvalidDailyIDException if release_type == DevRelease.DAILY else InvalidExperimentalIDException
+            raise error(f"Cannot set {release_type.value} id to {build_id}: it must be greater than {state['latest']}")
+        state["latest"] = build_id
+        write_if_changed(counter_path(self.root, release_type), json_text(state))
 
     def increment_dev_build_id(self, release_type: DevRelease) -> None:
-        """
-        Increment the dev build id.
-
-        Returns
-        -------
-        None
-        """
-        if release_type == DevRelease.EXPERIMENTAL:
-            self._assets.latest_experimental += 1
-        elif release_type == DevRelease.DAILY:
-            self._assets.latest_daily += 1
-        else:
-            raise NotImplementedError(f"{release_type} dev release is not yet supported")
-        self._save()
+        self.set_dev_release_id(release_type, self.get_dev_release_count(release_type) + 1)
 
     def set_last_successful_dev_build_id(self, release_type: DevRelease, build_id: int) -> None:
-        """
-        Set the last successful dev build id.
-
-        Parameters
-        ----------
-        build_id: int
-            The last successful dev build id.
-
-        Returns
-        -------
-        None
-        """
-        if release_type == DevRelease.EXPERIMENTAL:
-            self._assets.latest_successful_experimental = build_id
-        elif release_type == DevRelease.DAILY:
-            self._assets.latest_successful_daily = build_id
-        else:
-            raise NotImplementedError(f"{release_type} dev release is not yet supported")
-        self._save()
-        log.info(f"last successful build set to {build_id}")
+        state = read_counter(self.root, release_type)
+        state["latest_successful"] = build_id
+        write_if_changed(counter_path(self.root, release_type), json_text(state))
 
     def get_last_successful_dev_build_id(self, release_type: DevRelease) -> int:
-        """
-        get the last successful dev build id.
-
-        Returns
-        -------
-        int
-            The last successful dev build id.
-        """
-        if release_type == DevRelease.EXPERIMENTAL:
-            return self._assets.latest_successful_experimental
-        elif release_type == DevRelease.DAILY:
-            return self._assets.latest_successful_daily
-        else:
-            raise NotImplementedError(f"{release_type} dev release is not yet supported")
+        return read_counter(self.root, release_type)["latest_successful"]

@@ -45,7 +45,6 @@ class Archive(str, Enum):
     MOBILE = "Mobile"
 
 
-AVAILABLE_ASSETS_FILE = "gtnh-assets.json"
 GTNH_MODPACK_FILE = "gtnh-modpack.json"
 BLACKLISTED_REPOS_FILE = "repo-blacklist.json"
 LOCAL_EXCLUDES_FILE = ".inplace_mod_exclusions"

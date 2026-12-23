@@ -13,7 +13,6 @@ except ImportError:
     from packaging_legacy.version import LegacyVersion
 
 from daxxl.defs import (
-    AVAILABLE_ASSETS_FILE,
     BLACKLISTED_REPOS_FILE,
     OTHER,
     ROOT_DIR,
@@ -28,8 +27,9 @@ from daxxl.models.available_assets import AvailableAssets
 from daxxl.models.gtnh_version import version_from_release
 from daxxl.models.mod_info import GTNHModInfo
 from daxxl.models.versionable import Versionable, full_version_refresh, version_is_newer, version_is_older, version_sort_key
+from daxxl.services.catalog_store import CatalogStore
 from daxxl.services.github_client import GitHubClient
-from daxxl.utils import AttributeDict, atomic_write_text
+from daxxl.utils import AttributeDict
 
 log = get_logger(__name__)
 
@@ -40,34 +40,25 @@ class AssetService:
         self.gh = gh
         self.org = org
         self.uri = GitHubURI(org)
+        self.store = CatalogStore(ROOT_DIR)
         self.assets = self.load_assets()
-
-    @property
-    def gtnh_asset_manifest_path(self) -> Path:
-        return ROOT_DIR / AVAILABLE_ASSETS_FILE
 
     @property
     def repo_blacklist_path(self) -> Path:
         return ROOT_DIR / BLACKLISTED_REPOS_FILE
 
     def load_assets(self) -> AvailableAssets:
-        """
-        Load the Available Mods manifest
-        """
-        log.debug(f"Loading mods from {self.gtnh_asset_manifest_path}")
-        with open(self.gtnh_asset_manifest_path, encoding="utf-8") as f:
-            return AvailableAssets.parse_raw(f.read())
+        return self.store.load()
 
     def save_assets(self) -> None:
-        """
-        Saves the Available Mods Manifest
-        """
-        log.debug(f"Saving assets to {self.gtnh_asset_manifest_path}")
-        dumped = self.assets.json(by_alias=True, exclude={"_modmap"}, exclude_unset=True, exclude_none=True)
-        if dumped:
-            atomic_write_text(self.gtnh_asset_manifest_path, dumped)
-        else:
-            log.error("Save aborted, empty save result")
+        self.store.save(self.assets)
+
+    def add_mod(self, mod: GTNHModInfo) -> None:
+        candidate = self.assets.copy(update={"mods": self.assets.mods.copy()}, exclude={"_modmap"})
+        candidate.add_mod(mod)
+        self.store.save(candidate)
+        self.assets.mods[:] = candidate.mods
+        self.assets.refresh_modmap()
 
     def load_blacklisted_repos(self) -> set[str]:
         with open(self.repo_blacklist_path) as f:
@@ -87,10 +78,9 @@ class AssetService:
             return None
 
         new_mod = await self.mod_from_repo(new_repo)
-        self.assets.add_mod(new_mod)
+        self.add_mod(new_mod)
 
         log.info(f"Successfully added {name}!")
-        self.save_assets()
         return new_mod
 
     async def delete_mod(self, name: str) -> bool:
@@ -120,37 +110,47 @@ class AssetService:
         log.info(f"Successfully deleted {name}!")
         return True
 
-    async def regen_github_assets(self, callback: Callable[[float, str], None] | None = None) -> None:
+    async def regen_github_assets(self, callback: Callable[[float, str], None] | None = None) -> list[str]:
         log.debug("refreshing all the github mods")
         repo_names = [mod.name for mod in self.assets.mods if mod.source == ModSource.github]
         if not repo_names:
             log.warn(f"{Fore.YELLOW}No github mods in the assets, nothing to refresh{Fore.RESET}")
-            return
+            return []
 
         delta_progress: float = 100 / len(repo_names)
+        skipped = []
         for repo_name in repo_names:
-            await self.regen_github_repo_asset(repo_name, callback=callback, delta_progress=delta_progress)
+            if not await self.regen_github_repo_asset(repo_name, callback=callback, delta_progress=delta_progress):
+                skipped.append(repo_name)
+        return skipped
 
     async def regen_github_repo_asset(
         self,
         repo_name: str,
         callback: Callable[[float, str], None] | None = None,
         delta_progress: float | None = None,
-    ) -> None:
+    ) -> bool:
 
         if callback is not None and delta_progress is not None:
             callback(delta_progress, f"regenerating assets for {repo_name}")
-        side: Side
-        try:
-            side = self.assets.get_mod(repo_name).side
-        except Exception:
-            side = Side.BOTH
-
-        await self.delete_mod(repo_name)
-        await self.add_github_mod(repo_name)
-        if side != Side.BOTH:  # by default the side is set to BOTH
-            self.set_mod_side(repo_name, side)
+        if not self.assets.has_mod(repo_name):
+            await self.add_github_mod(repo_name)
+            return True
+        current = self.assets._modmap[repo_name]
+        repo = await self.gh_client.get_repo(repo_name)
+        refreshed = current.copy(deep=True)
+        refreshed.versions = []
+        refreshed.latest_version = UNKNOWN_VERSION
+        refreshed.side = Side.BOTH
+        await self.update_github_mod_from_repo(refreshed, repo, refresh=True)
+        await self.update_versions_from_repo(refreshed, repo)
+        if not refreshed.versions and current.versions:
+            log.warn(f"No versions found for {repo_name}; existing history kept")
+            return False
+        refreshed.side = current.side
+        self.assets.update_mod(refreshed)
         self.save_assets()
+        return True
 
     async def regen_config_assets(self) -> None:
         with full_version_refresh(self.assets.config, latest_version_floor="0.0.0"):
@@ -163,25 +163,16 @@ class AssetService:
         self.save_assets()
 
     async def mod_from_repo(self, repo: AttributeDict, side: Side = Side.BOTH) -> GTNHModInfo:
-        try:
-            latest_release = await self.gh_client.get_latest_github_release(repo)
-            latest_version = latest_release.tag_name if latest_release else UNKNOWN_VERSION
-        except Exception:
-            latest_version = UNKNOWN_VERSION
-
         mod = GTNHModInfo(
             name=repo.name,
             license=await self.gh_client.get_license_from_repo(repo),
             repo_url=repo.html_url,
             maven=await self.gh_client.get_maven(repo.name),
             side=side,
-            latest_version=latest_version,
+            latest_version=UNKNOWN_VERSION,
             private=repo.private,
         )
 
-        # update_versions_from_repo settles latest_version from the tags it discovers, the same way
-        # the regular update path does. Forcing github's "latest release" back over it here used to
-        # undo that, and pinned the mod to "<unknown>" whenever the latest release lookup failed.
         await self.update_versions_from_repo(mod, repo)
 
         return mod
@@ -242,7 +233,7 @@ class AssetService:
 
         return versionable_updated or version_outdated  # If outdated we've flagged it and want to save the asset
 
-    async def update_github_mod_from_repo(self, mod: GTNHModInfo, repo: AttributeDict) -> bool:
+    async def update_github_mod_from_repo(self, mod: GTNHModInfo, repo: AttributeDict, *, refresh: bool = False) -> bool:
         """
         Additional updates only applicable to a mod
         :param mod: The mod to check for update
@@ -250,16 +241,16 @@ class AssetService:
         :return: True if the mod, or any releases were updated
         """
         mod_updated = False
-        if mod.license in [UNKNOWN, OTHER]:
+        if refresh or mod.license in [UNKNOWN, OTHER]:
             mod_license = await self.gh_client.get_license_from_repo(repo)
-            if mod_license is not None:
+            if mod_license is not None and mod.license != mod_license:
                 log.info(f"Updated License: {mod_license}")
                 mod.license = mod_license
                 mod_updated = True
 
-        if mod.repo_url is None:
+        if refresh or mod.repo_url is None:
             repo_url = repo.get("html_url")
-            if repo_url:
+            if repo_url and mod.repo_url != repo_url:
                 mod.repo_url = repo_url
                 log.info(f"Updated Repo URL: {mod.repo_url}")
                 mod_updated = True

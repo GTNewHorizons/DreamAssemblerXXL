@@ -28,7 +28,7 @@ class AppContext:
         self.assets = self.asset_service.assets
         self.mod_pack: GTNHModpack = self.persistence.load()
         self.blacklisted_repos = self.asset_service.load_blacklisted_repos()
-        self.counter = CounterService(self.assets, self.asset_service.save_assets)
+        self.counter = CounterService()
         self.downloader = DownloadService(self.client, self.assets)
         self.release_service = ReleaseService(self.mod_pack)
         self.comparison = ComparisonService(self.assets)

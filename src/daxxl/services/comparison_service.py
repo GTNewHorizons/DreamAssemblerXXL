@@ -125,11 +125,11 @@ class ComparisonService:
                 version_changes[mod_name] = (None, release.external_mods[mod_name])
 
         if new_mods:
-            changelog["new_mods"].append("# New Mods: ")
+            changelog["new_mods"].append("# New Mods:")
             changelog["new_mods"].extend([f"> * {mod_name}" for mod_name in sorted(new_mods)])
 
         if removed_mods:
-            changelog["removed_mods"].append("# Mods Removed: ")
+            changelog["removed_mods"].append("# Mods Removed:")
             changelog["removed_mods"].extend([f"> * {mod_name}" for mod_name in sorted(removed_mods)])
 
         # Changes

@@ -41,7 +41,10 @@ class Versionable(BaseModel):
 
         if idx is not None:
             del self.versions[idx]
-            self.reset_latest()
+            if self.versions:
+                self.reset_latest()
+            else:
+                self.latest_version = ""
             return True
 
         return False

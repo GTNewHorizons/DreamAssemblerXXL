@@ -2,21 +2,32 @@ name: Experimental modpack build
 
 on:
   workflow_dispatch:
+    inputs:
+      dry-run:
+        type: boolean
+        default: true
+
+concurrency:
+  group: rolling-catalog-${{ inputs.dry-run && github.ref || 'master' }}
+  cancel-in-progress: false
+  queue: max
 
 jobs:
   build:
+    if: ${{ inputs.dry-run || github.ref == 'refs/heads/master' }}
     runs-on: ubuntu-24.04
     outputs:
       today: ${{ steps.date.outputs.today }}
-      experimental_changelog_file: ${{ steps.release-info.outputs.experimental_changelog_file }}
-      changelog_name: ${{ steps.changelog-name.outputs.changelog_name }}
+      source-commit: ${{ steps.checkout.outputs.commit }}
+      bundle-id: ${{ steps.bundle.outputs.artifact-id }}
     steps:
       #  check-out repo and set-up python
       - name: Check out repository
+        id: checkout
         uses: actions/checkout@v5
         with:
           fetch-depth: 0
-          ref: master
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Install uv
@@ -60,7 +71,6 @@ jobs:
           key: daxxl-${{ runner.os }}-${{ steps.date.outputs.cachedate }}
 
       - name: Retrieve last non-experimental release name
-        id: release-info
         shell: bash
         run: |
           last_non_experimental_release_name=$(jq -r '
@@ -78,7 +88,6 @@ jobs:
           changelog_file="./releases/changelogs/changelog from ${last_non_experimental_release_name} to experimental.md"
           echo "experimental_changelog_file=${changelog_file}" >> "$GITHUB_ENV"
           echo "last_non_experimental_release_name=${last_non_experimental_release_name}" >> "$GITHUB_ENV"
-          echo "experimental_changelog_file=${changelog_file}" >> "$GITHUB_OUTPUT"
 
       - name: Generate changelog between experimental and last non-experimental release
         shell: bash
@@ -95,18 +104,14 @@ jobs:
           echo "# GTNH Experimental build ${{ steps.date.outputs.today }}" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
 
-          echo "## Github mods" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Mod | Version | Side |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| --- | ------- | ---- |" >> "$GITHUB_STEP_SUMMARY"
-          jq -r '.github_mods | keys[] as $k | ["", $k, .[$k].version, .[$k].side, ""] | join(" | ") | ltrimstr(" ")' releases/manifests/experimental.json | sort >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-
-          echo "## External mods" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Mod | Version | Side |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| --- | ------- | ---- |" >> "$GITHUB_STEP_SUMMARY"
-          jq -r '.external_mods | keys[] as $k | ["", $k, .[$k].version, .[$k].side, ""] | join(" | ") | ltrimstr(" ")' releases/manifests/experimental.json | sort >> "$GITHUB_STEP_SUMMARY"
+          for section in github_mods external_mods; do
+            echo "## $section" >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+            echo "| Mod | Version | Side |" >> "$GITHUB_STEP_SUMMARY"
+            echo "| --- | ------- | ---- |" >> "$GITHUB_STEP_SUMMARY"
+            jq -r --arg section "$section" '.[$section] | to_entries[] | "| \(.key) | \(.value.version) | \(.value.side) |"' releases/manifests/experimental.json | sort >> "$GITHUB_STEP_SUMMARY"
+            echo "" >> "$GITHUB_STEP_SUMMARY"
+          done
 
       - name: Relocate built zips
         shell: bash
@@ -117,17 +122,11 @@ jobs:
           mv releases/multi_poly/GT_New_Horizons_experimental_Java_17-26.zip "GTNH-experimental-${{ steps.date.outputs.today }}-mmcprism-java17-26.zip"
           mv releases/mobile/GT_New_Horizons_experimental.mrpack "GTNH-experimental-${{ steps.date.outputs.today }}-android-java17-26.mrpack"
 
-      # Pulls the newest changelog filename and stores it in an env variable
-      # so we can use it in the commit
-      - name: Retrieve Changelog Name
-        id: changelog-name
-        shell: bash
-        run: |
-          changelog_name=$(./scripts/newest_changelog.sh './releases/changelogs/experimental builds')
-          echo "changelog_name=${changelog_name}" >> "$GITHUB_OUTPUT"
+      - name: Capture build delta
+        run: python3 scripts/rolling_delta.py capture experimental build-delta
 
-      # Bundle everything the test/upload jobs need into a single internal artifact
       - name: Upload build bundle for downstream jobs
+        id: bundle
         uses: actions/upload-artifact@v7
         with:
           name: experimental-build-bundle
@@ -138,17 +137,16 @@ jobs:
             GTNH-experimental-${{ steps.date.outputs.today }}-mmcprism-java17-26.zip
             GTNH-experimental-${{ steps.date.outputs.today }}-android-java17-26.mrpack
             releases/manifests/experimental.json
-            releases/changelogs/
-            gtnh-assets.json
+            releases/manifests/previous_experimental.json
+            build-delta/
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 14
 
 
   test:
     needs: build
     permissions:
-      contents: write # publish release
-    secrets: inherit
+      contents: write # Upper bound required by the reusable workflow; publish-media is off.
     uses: ./.github/workflows/modpack-test.yml
     with:
       bundle-name: experimental-build-bundle
@@ -157,14 +155,19 @@ jobs:
       media-label: experimental
       media-tag: experimental-screenshots
       media-title: "Experimental test media (90-day rolling store)"
+      publish-media: false
+      source-ref: ${{ needs.build.outputs.source-commit }}
+      bundle-id: ${{ needs.build.outputs.bundle-id }}
 
 
-  upload:
+  accept:
     needs: [build, test]
+    if: ${{ !inputs.dry-run && github.ref == 'refs/heads/master' }}
     runs-on: ubuntu-24.04
-    env:
-      experimental_changelog_file: ${{ needs.build.outputs.experimental_changelog_file }}
-      changelog_name: ${{ needs.build.outputs.changelog_name }}
+    permissions: {}
+    outputs:
+      commit: ${{ steps.accept.outputs.commit }}
+      bundle-id: ${{ steps.accept.outputs.bundle-id }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
@@ -177,66 +180,102 @@ jobs:
       - name: Download build bundle
         uses: actions/download-artifact@v7
         with:
-          name: experimental-build-bundle
+          artifact-ids: ${{ needs.build.outputs.bundle-id }}
+          path: ${{ runner.temp }}/build-bundle
+
+      - name: Accept experimental delta
+        id: accept
+        env:
+          BUNDLE_ID: ${{ needs.build.outputs.bundle-id }}
+        run: |
+          set -euo pipefail
+          : "${BUNDLE_ID:?Missing build bundle ID}"
+          bundle="$RUNNER_TEMP/build-bundle"
+          python3 scripts/rolling_delta.py apply experimental "$bundle/build-delta"
+          for manifest in experimental previous_experimental; do
+            cmp "releases/manifests/$manifest.json" "$bundle/releases/manifests/$manifest.json"
+          done
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Accept experimental ${{ needs.build.outputs.today }}"
+          git push origin HEAD:master
+          printf 'commit=%s\nbundle-id=%s\n' "$(git rev-parse HEAD)" "$BUNDLE_ID" >> "$GITHUB_OUTPUT"
+
+  upload:
+    needs: [build, accept]
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Record accepted bundle
+        env:
+          BUNDLE_ID: ${{ needs.accept.outputs.bundle-id }}
+          ACCEPTED_COMMIT: ${{ needs.accept.outputs.commit }}
+        run: |
+          : "${BUNDLE_ID:?Missing accepted bundle ID}" "${ACCEPTED_COMMIT:?Missing accepted commit}"
+          printf 'Accepted commit `%s` · build bundle `%s`\n' "$ACCEPTED_COMMIT" "$BUNDLE_ID" >> "$GITHUB_STEP_SUMMARY"
+
+      - id: download-bundle
+        uses: actions/download-artifact@v7
+        with:
+          artifact-ids: ${{ needs.accept.outputs.bundle-id }}
 
       # Upload modpack
       - name: Upload manifest
         uses: actions/upload-artifact@v7
-        # Upload all archives even if one of the zips fails to upload
-        if: success() || failure()
         with:
           name: gtnh-experimental-${{ needs.build.outputs.today }}-manifest.json
           path: releases/manifests/experimental.json
+          overwrite: true
+          if-no-files-found: error
 
       - name: Upload server zip
         uses: actions/upload-artifact@v7
         # Upload even if one of the zips fails to upload
-        if: success() || failure()
+        if: ${{ (success() || failure()) && steps.download-bundle.outcome == 'success' }}
         with:
           path: GTNH-experimental-${{ needs.build.outputs.today }}-server-java8.zip
           archive: false
+          overwrite: true
+          if-no-files-found: error
 
       - name: Upload modern java server zip
         uses: actions/upload-artifact@v7
         # Upload even if one of the zips fails to upload
-        if: success() || failure()
+        if: ${{ (success() || failure()) && steps.download-bundle.outcome == 'success' }}
         with:
           path: GTNH-experimental-${{ needs.build.outputs.today }}-server-java17-26.zip
           archive: false
+          overwrite: true
+          if-no-files-found: error
 
       - name: Upload Prism zip
         uses: actions/upload-artifact@v7
         # Upload even if one of the zips fails to upload
-        if: success() || failure()
+        if: ${{ (success() || failure()) && steps.download-bundle.outcome == 'success' }}
         with:
           path: GTNH-experimental-${{ needs.build.outputs.today }}-mmcprism-java8.zip
           archive: false
+          overwrite: true
+          if-no-files-found: error
 
       - name: Upload modern java Prism zip
         uses: actions/upload-artifact@v7
         # Upload even if one of the zips fails to upload
-        if: success() || failure()
+        if: ${{ (success() || failure()) && steps.download-bundle.outcome == 'success' }}
         with:
           path: GTNH-experimental-${{ needs.build.outputs.today }}-mmcprism-java17-26.zip
           archive: false
+          overwrite: true
+          if-no-files-found: error
 
       - name: Upload android built mrpack
         uses: actions/upload-artifact@v7
         # Upload even if one of the zips fails to upload
-        if: success() || failure()
+        if: ${{ (success() || failure()) && steps.download-bundle.outcome == 'success' }}
         with:
           path: GTNH-experimental-${{ needs.build.outputs.today }}-android-java17-26.mrpack
           archive: false
+          overwrite: true
+          if-no-files-found: error
 
-      - name: Push experimental changelog in commit to master
-        shell: bash
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git config pull.rebase true
-          git add "$experimental_changelog_file"
-          git add "./releases/changelogs/experimental builds"
-          git add ./releases/manifests/experimental.json
-          git add ./gtnh-assets.json
-          git commit -m "Upload experimental $changelog_name"
-          git push origin master
+      - name: Explain publication recovery
+        if: ${{ failure() }}
+        run: echo 'Accepted at ${{ needs.accept.outputs.commit }}. Rerun failed jobs in this run to republish bundle ${{ needs.accept.outputs.bundle-id }}. If the bundle expired, publication cannot be resumed.' >> "$GITHUB_STEP_SUMMARY"
