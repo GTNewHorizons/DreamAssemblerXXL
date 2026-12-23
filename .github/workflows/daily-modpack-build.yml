@@ -428,11 +428,12 @@ jobs:
       # Both steps continue on error: ByteSearch must never fail the daily build.
       - name: Create ByteSearch index token
         id: bytesearch-token
+        if: vars.BYTESEARCH_INDEX_ENABLED == 'true'
         continue-on-error: true
         uses: actions/create-github-app-token@v3
         with:
-          client-id: ${{ vars.DAILY_RELEASES_APP_CLIENT_ID }}
-          private-key: ${{ secrets.DAILY_RELEASES_APP_PRIVATE_KEY }}
+          client-id: ${{ vars.BYTESEARCH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.BYTESEARCH_APP_KEY }}
           owner: GTNewHorizons
           repositories: ByteSearch-Index
           permission-actions: write
