@@ -8807,20 +8807,20 @@
         "version_tag": "de_DE-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-24T08:36:25+00:00",
-        "filename": "GTNH-de_DE-Translation-Daily-2026-12-24+561.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/933327240",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/de_DE-latest/GTNH-de_DE-Translation-Daily-2026-12-24%2B561.zip",
+        "tagged_at": "2026-12-25T08:54:34+00:00",
+        "filename": "GTNH-de_DE-Translation-Daily-2026-12-25+562.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/939590700",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/de_DE-latest/GTNH-de_DE-Translation-Daily-2026-12-25%2B562.zip",
         "extra_assets": []
       },
       {
         "version_tag": "es_ES-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-24T08:16:25+00:00",
-        "filename": "GTNH-es_ES-Translation-Daily-2026-12-24+561.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/933238242",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/es_ES-latest/GTNH-es_ES-Translation-Daily-2026-12-24%2B561.zip",
+        "tagged_at": "2026-12-25T08:34:37+00:00",
+        "filename": "GTNH-es_ES-Translation-Daily-2026-12-25+562.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/939507870",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/es_ES-latest/GTNH-es_ES-Translation-Daily-2026-12-25%2B562.zip",
         "extra_assets": []
       },
       {
@@ -8837,70 +8837,70 @@
         "version_tag": "ja_JP-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-24T07:46:03+00:00",
-        "filename": "GTNH-ja_JP-Translation-Daily-2026-12-24+561.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/933107509",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ja_JP-latest/GTNH-ja_JP-Translation-Daily-2026-12-24%2B561.zip",
+        "tagged_at": "2026-12-25T08:00:44+00:00",
+        "filename": "GTNH-ja_JP-Translation-Daily-2026-12-25+562.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/939363011",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ja_JP-latest/GTNH-ja_JP-Translation-Daily-2026-12-25%2B562.zip",
         "extra_assets": []
       },
       {
         "version_tag": "ko_KR-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-24T07:53:37+00:00",
-        "filename": "GTNH-ko_KR-Translation-Daily-2026-12-24+561.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/933138185",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ko_KR-latest/GTNH-ko_KR-Translation-Daily-2026-12-24%2B561.zip",
+        "tagged_at": "2026-12-25T08:10:31+00:00",
+        "filename": "GTNH-ko_KR-Translation-Daily-2026-12-25+562.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/939404550",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ko_KR-latest/GTNH-ko_KR-Translation-Daily-2026-12-25%2B562.zip",
         "extra_assets": []
       },
       {
         "version_tag": "pl_PL-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-24T08:45:22+00:00",
-        "filename": "GTNH-pl_PL-Translation-Daily-2026-12-24+561.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/933366243",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pl_PL-latest/GTNH-pl_PL-Translation-Daily-2026-12-24%2B561.zip",
+        "tagged_at": "2026-12-25T09:05:21+00:00",
+        "filename": "GTNH-pl_PL-Translation-Daily-2026-12-25+562.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/939635553",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pl_PL-latest/GTNH-pl_PL-Translation-Daily-2026-12-25%2B562.zip",
         "extra_assets": []
       },
       {
         "version_tag": "pt_BR-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-24T08:03:07+00:00",
-        "filename": "GTNH-pt_BR-Translation-Daily-2026-12-24+561.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/933177218",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pt_BR-latest/GTNH-pt_BR-Translation-Daily-2026-12-24%2B561.zip",
+        "tagged_at": "2026-12-25T08:21:16+00:00",
+        "filename": "GTNH-pt_BR-Translation-Daily-2026-12-25+562.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/939450098",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/pt_BR-latest/GTNH-pt_BR-Translation-Daily-2026-12-25%2B562.zip",
         "extra_assets": []
       },
       {
         "version_tag": "ru_RU-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-24T08:54:29+00:00",
-        "filename": "GTNH-ru_RU-Translation-Daily-2026-12-24+561.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/933410038",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ru_RU-latest/GTNH-ru_RU-Translation-Daily-2026-12-24%2B561.zip",
+        "tagged_at": "2026-12-25T09:14:32+00:00",
+        "filename": "GTNH-ru_RU-Translation-Daily-2026-12-25+562.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/939676234",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/ru_RU-latest/GTNH-ru_RU-Translation-Daily-2026-12-25%2B562.zip",
         "extra_assets": []
       },
       {
         "version_tag": "tr_TR-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-24T08:25:46+00:00",
-        "filename": "GTNH-tr_TR-Translation-Daily-2026-12-24+561.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/933280760",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/tr_TR-latest/GTNH-tr_TR-Translation-Daily-2026-12-24%2B561.zip",
+        "tagged_at": "2026-12-25T08:43:36+00:00",
+        "filename": "GTNH-tr_TR-Translation-Daily-2026-12-25+562.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/939545388",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/tr_TR-latest/GTNH-tr_TR-Translation-Daily-2026-12-25%2B562.zip",
         "extra_assets": []
       },
       {
         "version_tag": "zh_CN-latest",
         "changelog": "",
         "prerelease": false,
-        "tagged_at": "2026-12-23T07:28:48+00:00",
-        "filename": "GTNH-zh_CN-Translation-Daily-2026-12-23+560.zip",
-        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/926504343",
-        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/zh_CN-latest/GTNH-zh_CN-Translation-Daily-2026-12-23%2B560.zip",
+        "tagged_at": "2026-12-25T07:51:32+00:00",
+        "filename": "GTNH-zh_CN-Translation-Daily-2026-12-25+562.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GTNH-Translations/releases/assets/939324949",
+        "browser_download_url": "https://github.com/GTNewHorizons/GTNH-Translations/releases/download/zh_CN-latest/GTNH-zh_CN-Translation-Daily-2026-12-25%2B562.zip",
         "extra_assets": []
       }
     ],
@@ -54529,7 +54529,7 @@
     },
     {
       "name": "Dashboard",
-      "latest_version": "1.0.37",
+      "latest_version": "1.0.38",
       "private": false,
       "versions": [
         {
@@ -54760,6 +54760,16 @@
           "filename": "dashboard-1.0.37.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Dashboard/releases/assets/933586022",
           "browser_download_url": "https://github.com/GTNewHorizons/Dashboard/releases/download/1.0.37/dashboard-1.0.37.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.38",
+          "changelog": "## What's Changed\n* Info Text: remaining InGame Info XML tags by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/54\n* Info Text: copy values by clicking them in chat by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/55\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Dashboard/compare/1.0.37...1.0.38\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-25T10:37:32+00:00",
+          "filename": "dashboard-1.0.38.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Dashboard/releases/assets/940036025",
+          "browser_download_url": "https://github.com/GTNewHorizons/Dashboard/releases/download/1.0.38/dashboard-1.0.38.jar",
           "extra_assets": []
         }
       ],
@@ -65130,7 +65140,7 @@
     },
     {
       "name": "ForestryMC",
-      "latest_version": "4.12.3",
+      "latest_version": "4.12.4",
       "private": false,
       "versions": [
         {
@@ -66631,6 +66641,16 @@
           "filename": "Forestry-4.12.3.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ForestryMC/releases/assets/788153064",
           "browser_download_url": "https://github.com/GTNewHorizons/ForestryMC/releases/download/4.12.3/Forestry-4.12.3.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "4.12.4",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/ForestryMC/pull/149\n* Read network NBT the same way as vanilla by @Worive in https://github.com/GTNewHorizons/ForestryMC/pull/150\n* Prevent offspring duplication when reloading alvearies by @Worive in https://github.com/GTNewHorizons/ForestryMC/pull/142\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/ForestryMC/compare/4.12.3...4.12.4\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-24T12:23:15+00:00",
+          "filename": "Forestry-4.12.4.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ForestryMC/releases/assets/934368817",
+          "browser_download_url": "https://github.com/GTNewHorizons/ForestryMC/releases/download/4.12.4/Forestry-4.12.4.jar",
           "extra_assets": []
         }
       ],
@@ -74152,7 +74172,7 @@
     },
     {
       "name": "GT5-Unofficial",
-      "latest_version": "5.09.55.103",
+      "latest_version": "5.09.55.104",
       "needs_attention": false,
       "private": false,
       "versions": [
@@ -103035,6 +103055,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/930516242",
           "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.103/gregtech-5.09.55.103.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.104",
+          "changelog": "## What's Changed\n* Fix Debug fluid tank crash by @Yoshy2002 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9230\n* Change turbine spin-up calculations to conserve energy by @Brownshome in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9027\n* Make Multiamp Wireless Hatches not tick by @Armisael5 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9031\n\n## New Contributors\n* @Brownshome made their first contribution in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9027\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.103...5.09.55.104\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-24T19:03:07+00:00",
+          "filename": "gregtech-5.09.55.104.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/936254991",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.104/gregtech-5.09.55.104.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -106027,7 +106057,7 @@
     },
     {
       "name": "GTNHLib",
-      "latest_version": "0.12.23",
+      "latest_version": "0.12.25",
       "private": false,
       "versions": [
         {
@@ -109338,6 +109368,26 @@
           "filename": "gtnhlib-0.12.23.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/GTNHLib/releases/assets/930515455",
           "browser_download_url": "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.12.23/gtnhlib-0.12.23.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.12.24",
+          "changelog": "## What's Changed\n* Add new BlockStates API by @Armisael5 in https://github.com/GTNewHorizons/GTNHLib/pull/564\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GTNHLib/compare/0.12.23...0.12.24\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-24T17:52:47+00:00",
+          "filename": "gtnhlib-0.12.24.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GTNHLib/releases/assets/935941404",
+          "browser_download_url": "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.12.24/gtnhlib-0.12.24.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.12.25",
+          "changelog": "## What's Changed\n* Keep numeric strings as strings in NBTJson by @Connor-Colenso in https://github.com/GTNewHorizons/GTNHLib/pull/566\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GTNHLib/compare/0.12.24...0.12.25\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-24T19:02:44+00:00",
+          "filename": "gtnhlib-0.12.25.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GTNHLib/releases/assets/936253207",
+          "browser_download_url": "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.12.25/gtnhlib-0.12.25.jar",
           "extra_assets": []
         }
       ],
@@ -116127,7 +116177,7 @@
     },
     {
       "name": "Hodgepodge",
-      "latest_version": "2.8.31",
+      "latest_version": "2.8.32",
       "private": false,
       "versions": [
         {
@@ -122928,6 +122978,16 @@
           "filename": "hodgepodge-2.8.31.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Hodgepodge/releases/assets/917332866",
           "browser_download_url": "https://github.com/GTNewHorizons/Hodgepodge/releases/download/2.8.31/hodgepodge-2.8.31.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.8.32",
+          "changelog": "## What's Changed\n* Count the size of NBT arrays correctly by @Worive in https://github.com/GTNewHorizons/Hodgepodge/pull/1157\n* Improve handling of CoFH's friends list by @Worive in https://github.com/GTNewHorizons/Hodgepodge/pull/1159\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.8.31...2.8.32\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-24T19:02:55+00:00",
+          "filename": "hodgepodge-2.8.32.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Hodgepodge/releases/assets/936254078",
+          "browser_download_url": "https://github.com/GTNewHorizons/Hodgepodge/releases/download/2.8.32/hodgepodge-2.8.32.jar",
           "extra_assets": []
         }
       ],
@@ -170384,7 +170444,7 @@
     },
     {
       "name": "OpenBlocks",
-      "latest_version": "1.13.6-GTNH",
+      "latest_version": "1.13.7-GTNH",
       "private": false,
       "versions": [
         {
@@ -170976,6 +171036,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/OpenBlocks/releases/assets/796104522",
           "browser_download_url": "https://github.com/GTNewHorizons/OpenBlocks/releases/download/1.13.6-GTNH/OpenBlocks-1.13.6-GTNH.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "1.13.7-GTNH",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/OpenBlocks/pull/82\n* Fix glider speed bug by @Connor-Colenso in https://github.com/GTNewHorizons/OpenBlocks/pull/80\n* Store inventory dumps in their own data subfolder by @Eldrinn-Elantey in https://github.com/GTNewHorizons/OpenBlocks/pull/65\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/OpenBlocks/compare/1.13.6-GTNH...1.13.7-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-24T19:02:05+00:00",
+          "filename": "OpenBlocks-1.13.7-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/OpenBlocks/releases/assets/936250473",
+          "browser_download_url": "https://github.com/GTNewHorizons/OpenBlocks/releases/download/1.13.7-GTNH/OpenBlocks-1.13.7-GTNH.jar",
+          "extra_assets": []
         }
       ],
       "license": "MIT License",
@@ -170984,7 +171054,7 @@
     },
     {
       "name": "OpenComputers",
-      "latest_version": "1.13.8-GTNH",
+      "latest_version": "1.13.9-GTNH",
       "private": false,
       "versions": [
         {
@@ -172865,6 +172935,16 @@
           "filename": "OpenComputers-1.13.8-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/OpenComputers/releases/assets/930510093",
           "browser_download_url": "https://github.com/GTNewHorizons/OpenComputers/releases/download/1.13.8-GTNH/OpenComputers-1.13.8-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.13.9-GTNH",
+          "changelog": "## What's Changed\n* Fix remaining tank, internet card, NBT and save path edge cases by @Algent in https://github.com/GTNewHorizons/OpenComputers/pull/260\n* Use decrStackSize when taking items from inventories by @Algent in https://github.com/GTNewHorizons/OpenComputers/pull/262\n* Limit the length of text saved with the world by @Algent in https://github.com/GTNewHorizons/OpenComputers/pull/261\n* Fix tablet drive, suck, relay packet and getlocal edge cases by @Algent in https://github.com/GTNewHorizons/OpenComputers/pull/263\n* clean up upgrade amounts and state saving by @Pxx500 in https://github.com/GTNewHorizons/OpenComputers/pull/259\n* Update font.hex data to Unifont 17.0.05. by @asiekierka in https://github.com/GTNewHorizons/OpenComputers/pull/217\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/OpenComputers/compare/1.13.8-GTNH...1.13.9-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-24T12:24:09+00:00",
+          "filename": "OpenComputers-1.13.9-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/OpenComputers/releases/assets/934372934",
+          "browser_download_url": "https://github.com/GTNewHorizons/OpenComputers/releases/download/1.13.9-GTNH/OpenComputers-1.13.9-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -212501,6 +212581,6 @@
   ],
   "latest_experimental": 144,
   "latest_successful_experimental": 144,
-  "latest_daily": 915,
-  "latest_successful_daily": 915
+  "latest_daily": 918,
+  "latest_successful_daily": 918
 }
