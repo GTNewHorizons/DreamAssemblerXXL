@@ -1,7 +1,7 @@
 {
   "version": "previous_daily",
-  "last_version": "previous_daily",
-  "last_updated": "2026-12-26T10:10:19.556770+00:00",
+  "last_version": "2.9.3",
+  "last_updated": "2026-12-26T11:55:15.166395+00:00",
   "config": "2.10.0-nightly-2026-12-25",
   "github_mods": {
     "AdventureBackpack2": {
@@ -53,7 +53,7 @@
       "side": "CLIENT"
     },
     "BetterQuesting": {
-      "version": "3.10.2-GTNH",
+      "version": "3.10.3-GTNH",
       "side": "BOTH"
     },
     "Binnie": {
@@ -69,7 +69,7 @@
       "side": "BOTH"
     },
     "BloodMagic": {
-      "version": "1.10.7",
+      "version": "1.10.8",
       "side": "BOTH"
     },
     "Botania": {
@@ -189,7 +189,7 @@
       "side": "BOTH"
     },
     "Galacticraft": {
-      "version": "3.5.7-GTNH",
+      "version": "3.5.8-GTNH",
       "side": "BOTH"
     },
     "Galaxy-Space-GTNH": {
@@ -201,7 +201,7 @@
       "side": "BOTH"
     },
     "GT5-Unofficial": {
-      "version": "5.09.55.106",
+      "version": "5.09.55.107",
       "side": "BOTH"
     },
     "GTNH-TC-Wands": {
@@ -221,7 +221,7 @@
       "side": "BOTH"
     },
     "Hodgepodge": {
-      "version": "2.8.33",
+      "version": "2.8.34",
       "side": "BOTH"
     },
     "HoloInventory": {
@@ -385,11 +385,11 @@
       "side": "BOTH"
     },
     "ProjectRed": {
-      "version": "4.13.6-GTNH",
+      "version": "4.13.7-GTNH",
       "side": "BOTH"
     },
     "Railcraft": {
-      "version": "9.18.3",
+      "version": "9.18.4",
       "side": "BOTH"
     },
     "Realistic-World-Gen": {
@@ -596,10 +596,6 @@
       "version": "1.4.0",
       "side": "BOTH"
     },
-    "Player-API": {
-      "version": "1.6.0",
-      "side": "BOTH"
-    },
     "BetterAchievements": {
       "version": "0.4.0",
       "side": "CLIENT"
@@ -725,7 +721,7 @@
       "side": "BOTH"
     },
     "Battlegear2-for-Backhand": {
-      "version": "1.7.3-backhand",
+      "version": "1.7.4-backhand",
       "side": "BOTH"
     },
     "Backhand": {
@@ -821,7 +817,7 @@
       "side": "BOTH"
     },
     "ServerUtilities": {
-      "version": "2.5.13",
+      "version": "2.5.14",
       "side": "BOTH"
     },
     "SpiceOfLife": {
@@ -833,7 +829,7 @@
       "side": "BOTH"
     },
     "Applied-Energistics-2-NH": {
-      "version": "1.0.34",
+      "version": "1.0.35",
       "side": "BOTH"
     },
     "Dashboard": {
@@ -865,7 +861,7 @@
       "side": "BOTH"
     },
     "sparkNH": {
-      "version": "1.0.5",
+      "version": "1.0.6",
       "side": "BOTH"
     }
   },

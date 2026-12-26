@@ -15879,7 +15879,7 @@
     },
     {
       "name": "AlchemyGrate",
-      "latest_version": "1.4.2-GTNH",
+      "latest_version": "1.4.3-GTNH",
       "private": false,
       "versions": [
         {
@@ -16011,6 +16011,16 @@
           "filename": "alchgrate-1.4.2-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/AlchemyGrate/releases/assets/832124659",
           "browser_download_url": "https://github.com/GTNewHorizons/AlchemyGrate/releases/download/1.4.2-GTNH/alchgrate-1.4.2-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.4.3-GTNH",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/AlchemyGrate/pull/12\n* Improve Alchemical Grate inventory handling by @Worive in https://github.com/GTNewHorizons/AlchemyGrate/pull/13\n\n## New Contributors\n* @Worive made their first contribution in https://github.com/GTNewHorizons/AlchemyGrate/pull/13\n\n**Full Changelog**: https://github.com/GTNewHorizons/AlchemyGrate/compare/1.4.2-GTNH...1.4.3-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-26T11:54:05+00:00",
+          "filename": "alchgrate-1.4.3-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/AlchemyGrate/releases/assets/946190562",
+          "browser_download_url": "https://github.com/GTNewHorizons/AlchemyGrate/releases/download/1.4.3-GTNH/alchgrate-1.4.3-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -68711,7 +68721,7 @@
     },
     {
       "name": "Galacticraft",
-      "latest_version": "3.5.8-GTNH",
+      "latest_version": "3.5.9-GTNH",
       "private": false,
       "versions": [
         {
@@ -69982,6 +69992,16 @@
           "filename": "Galacticraft-3.5.8-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Galacticraft/releases/assets/945991230",
           "browser_download_url": "https://github.com/GTNewHorizons/Galacticraft/releases/download/3.5.8-GTNH/Galacticraft-3.5.8-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "3.5.9-GTNH",
+          "changelog": "## What's Changed\n* Remove player API dep and duplicate code by @Alexdoru in https://github.com/GTNewHorizons/Galacticraft/pull/163\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Galacticraft/compare/3.5.8-GTNH...3.5.9-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-26T11:48:01+00:00",
+          "filename": "Galacticraft-3.5.9-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Galacticraft/releases/assets/946165866",
+          "browser_download_url": "https://github.com/GTNewHorizons/Galacticraft/releases/download/3.5.9-GTNH/Galacticraft-3.5.9-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -211181,7 +211201,7 @@
     },
     {
       "name": "WitchingGadgets",
-      "latest_version": "1.9.7-GTNH",
+      "latest_version": "1.9.8-GTNH",
       "private": false,
       "versions": [
         {
@@ -212702,6 +212722,16 @@
           "filename": "WitchingGadgets-1.9.7-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/WitchingGadgets/releases/assets/881005957",
           "browser_download_url": "https://github.com/GTNewHorizons/WitchingGadgets/releases/download/1.9.7-GTNH/WitchingGadgets-1.9.7-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.9.8-GTNH",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/WitchingGadgets/pull/162\n* Validate Iconograph scan data by @Worive in https://github.com/GTNewHorizons/WitchingGadgets/pull/163\n* Fix storage Cloak and Kama contents not being saved properly by @Algent in https://github.com/GTNewHorizons/WitchingGadgets/pull/166\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/WitchingGadgets/compare/1.9.7-GTNH...1.9.8-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-26T11:47:03+00:00",
+          "filename": "WitchingGadgets-1.9.8-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/WitchingGadgets/releases/assets/946161960",
+          "browser_download_url": "https://github.com/GTNewHorizons/WitchingGadgets/releases/download/1.9.8-GTNH/WitchingGadgets-1.9.8-GTNH.jar",
           "extra_assets": []
         }
       ],

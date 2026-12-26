@@ -1,7 +1,7 @@
 {
   "version": "daily",
   "last_version": "previous_daily",
-  "last_updated": "2026-12-26T11:15:02.168087+00:00",
+  "last_updated": "2026-12-26T11:56:18.390014+00:00",
   "config": "2.10.0-nightly-2026-12-25",
   "github_mods": {
     "AdventureBackpack2": {
@@ -189,7 +189,7 @@
       "side": "BOTH"
     },
     "Galacticraft": {
-      "version": "3.5.8-GTNH",
+      "version": "3.5.9-GTNH",
       "side": "BOTH"
     },
     "Galaxy-Space-GTNH": {
@@ -557,7 +557,7 @@
       "side": "BOTH"
     },
     "WitchingGadgets": {
-      "version": "1.9.7-GTNH",
+      "version": "1.9.8-GTNH",
       "side": "BOTH"
     },
     "Yamcl": {
@@ -594,10 +594,6 @@
     },
     "HelpFixer": {
       "version": "1.4.0",
-      "side": "BOTH"
-    },
-    "Player-API": {
-      "version": "1.6.0",
       "side": "BOTH"
     },
     "BetterAchievements": {
@@ -653,7 +649,7 @@
       "side": "CLIENT"
     },
     "AlchemyGrate": {
-      "version": "1.4.2-GTNH",
+      "version": "1.4.3-GTNH",
       "side": "BOTH"
     },
     "Nutrition": {
