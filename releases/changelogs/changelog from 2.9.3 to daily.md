@@ -105,10 +105,14 @@ Mod is client-side only.
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# New Mod - Applied-Energistics-2-NH:1.0.32
-**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.0...1.0.32
+# New Mod - Applied-Energistics-2-NH:1.0.34
+**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.0...1.0.34
 
 ## What's Changed:
+>* Fire block break and explosion events for the Matter Cannon and Tiny TNT by @Luca-Guettinger in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/132 (1.0.34)
+>* Improve Magnet Card filter slot handling by @Worive in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/138 (1.0.34)
+>* Read BetterQuesting pattern output from NEI result stacks by @slprime in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/108 (1.0.33)
+>* Make packet checks consistent by @Connor-Colenso in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/128 (1.0.33)
 >* Fix Spatial Cell Bounds Test by @UltraProdigy in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/123 (1.0.32)
 >* Update GTNHGradle by @Kogepan229 in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/118 (1.0.31)
 >* Fix pattern renaming with conflicting Pick Block shortcuts by @Eldrinn-Elantey in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/119 (1.0.31)
@@ -382,10 +386,12 @@ Mod is client-side only.
 >* fix spark mana transfer check by @LooseEthics in https://github.com/GTNewHorizons/Botania/pull/130 (1.14.1-GTNH)
 >* Add missed lang item of key binding ringofLokiMirror by @Discreater in https://github.com/GTNewHorizons/Botania/pull/164 (1.14.0-GTNH)
 
-# Updated - Botanic-horizons - 1.12.10-GTNH --> 1.13.0-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/Botanic-horizons/compare/1.12.10-GTNH...1.13.0-GTNH
+# Updated - Botanic-horizons - 1.12.10-GTNH --> 1.13.1-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/Botanic-horizons/compare/1.12.10-GTNH...1.13.1-GTNH
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Botanic-horizons/pull/57 (1.13.1-GTNH)
+>* Make wrench block breaking consistent by @Connor-Colenso in https://github.com/GTNewHorizons/Botanic-horizons/pull/58 (1.13.1-GTNH)
 >* Fix wrenches always skipping the first block by @tiffit in https://github.com/GTNewHorizons/Botanic-horizons/pull/55 (1.13.0-GTNH)
 
 # Updated - BuildCraft - 7.1.66 --> 7.2.2
@@ -547,11 +553,12 @@ Mod is client-side only.
 ## What's Changed:
 >* Make mod client side-only and allow disabling entirely by @JL2210 in https://github.com/GTNewHorizons/Darkerer/pull/2 (1.2.0)
 
-# New Mod - Dashboard:1.0.38
+# New Mod - Dashboard:1.0.39
 Mod is client-side only.
-**Full Changelog**: https://github.com/GTNewHorizons/Dashboard/compare/1.0.15...1.0.38
+**Full Changelog**: https://github.com/GTNewHorizons/Dashboard/compare/1.0.15...1.0.39
 
 ## What's Changed:
+>* Open the HUD editor from the Esc menu by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/56 (1.0.39)
 >* Info Text: remaining InGame Info XML tags by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/54 (1.0.38)
 >* Info Text: copy values by clicking them in chat by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/55 (1.0.38)
 >* Thaumcraft warp tags by @Ranzuu in https://github.com/GTNewHorizons/Dashboard/pull/53 (1.0.37)
@@ -799,10 +806,13 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23 (1.1.0)
 >* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24 (1.1.0)
 
-# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.104
-**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.104
+# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.106
+**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.106
 
 ## What's Changed:
+>* Tidy up a few packet lookups by @Connor-Colenso in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9234 (5.09.55.106)
+>* Tidy up packet sizes and directions by @Connor-Colenso in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9236 (5.09.55.105)
+>* Only open cover windows for attached covers by @Worive in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9229 (5.09.55.105)
 >* Fix Debug fluid tank crash by @Yoshy2002 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9230 (5.09.55.104)
 >* Change turbine spin-up calculations to conserve energy by @Brownshome in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9027 (5.09.55.104)
 >* Make Multiamp Wireless Hatches not tick by @Armisael5 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9031 (5.09.55.104)
@@ -1148,10 +1158,11 @@ Mod is client-side only.
 >* add DFU by @0hwx in https://github.com/GTNewHorizons/GTNHExtLib/pull/7 (1.1.1)
 >* Delegate JVM to the child class loader by @mitchej123 in https://github.com/GTNewHorizons/GTNHExtLib/pull/9 (1.1.0)
 
-# Updated - GTNHLib - 0.11.60 --> 0.12.25
-**Full Changelog**: https://github.com/GTNewHorizons/GTNHLib/compare/0.11.60...0.12.25
+# Updated - GTNHLib - 0.11.60 --> 0.12.26
+**Full Changelog**: https://github.com/GTNewHorizons/GTNHLib/compare/0.11.60...0.12.26
 
 ## What's Changed:
+>* Add optional InteractionShape to IBlockWithOutlineShape by @Armisael5 in https://github.com/GTNewHorizons/GTNHLib/pull/559 (0.12.26)
 >* Keep numeric strings as strings in NBTJson by @Connor-Colenso in https://github.com/GTNewHorizons/GTNHLib/pull/566 (0.12.25)
 >* Add new BlockStates API by @Armisael5 in https://github.com/GTNewHorizons/GTNHLib/pull/564 (0.12.24)
 >* Make team window permission checks consistent by @Worive in https://github.com/GTNewHorizons/GTNHLib/pull/565 (0.12.23)
@@ -1203,10 +1214,12 @@ Mod is client-side only.
 >* Various exploit fixes by @Algent in https://github.com/GTNewHorizons/Galacticraft/pull/156 (3.5.1-GTNH)
 >* reduce player model rendering overhead by @Pxx500 in https://github.com/GTNewHorizons/Galacticraft/pull/153 (3.5.0-GTNH)
 
-# Updated - Galaxy-Space-GTNH - 1.1.144.4-GTNH --> 1.1.148-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/Galaxy-Space-GTNH/compare/1.1.144.4-GTNH...1.1.148-GTNH
+# Updated - Galaxy-Space-GTNH - 1.1.144.4-GTNH --> 1.1.149-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/Galaxy-Space-GTNH/compare/1.1.144.4-GTNH...1.1.149-GTNH
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Galaxy-Space-GTNH/pull/169 (1.1.149-GTNH)
+>* Fix leak in GSOreGenOtherMods by @Alexdoru in https://github.com/GTNewHorizons/Galaxy-Space-GTNH/pull/170 (1.1.149-GTNH)
 >* Fix crash with newer Galacticraft by @Ranzuu in https://github.com/GTNewHorizons/Galaxy-Space-GTNH/pull/168 (1.1.148-GTNH)
 >* Dashboard HUD support by @Ranzuu in https://github.com/GTNewHorizons/Galaxy-Space-GTNH/pull/159 (1.1.147-GTNH)
 >* Localize the NASA Workbench NEI recipe title by @shironakoushi in https://github.com/GTNewHorizons/Galaxy-Space-GTNH/pull/166 (1.1.147-GTNH)
@@ -1275,10 +1288,11 @@ Mod is client-side only.
 
 ## What's Changed:
 DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
-# Updated - Hodgepodge - 2.7.229 --> 2.8.32
-**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.7.229...2.8.32
+# Updated - Hodgepodge - 2.7.229 --> 2.8.33
+**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.7.229...2.8.33
 
 ## What's Changed:
+>* Make cauldron and hopper outline mixin place on side more intuitively by @Armisael5 in https://github.com/GTNewHorizons/Hodgepodge/pull/1137 (2.8.33)
 >* Count the size of NBT arrays correctly by @Worive in https://github.com/GTNewHorizons/Hodgepodge/pull/1157 (2.8.32)
 >* Improve handling of CoFH's friends list by @Worive in https://github.com/GTNewHorizons/Hodgepodge/pull/1159 (2.8.32)
 >* fix remapping issues by @Alexdoru in https://github.com/GTNewHorizons/Hodgepodge/pull/1145 (2.8.31)
@@ -1713,10 +1727,12 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* Revert BM Dep by @UltraProdigy in https://github.com/GTNewHorizons/Nodal-Mechanics/pull/14 (1.4.0-GTNH)
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Nodal-Mechanics/pull/15 (1.4.0-GTNH)
 
-# Updated - NotEnoughItems - 2.8.178-GTNH --> 2.9.37-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.178-GTNH...2.9.37-GTNH
+# Updated - NotEnoughItems - 2.8.178-GTNH --> 2.9.38-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.8.178-GTNH...2.9.38-GTNH
 
 ## What's Changed:
+>* clean up chat links and NBT parsing by @Pxx500 in https://github.com/GTNewHorizons/NotEnoughItems/pull/1238 (2.9.38-GTNH)
+>* Fix wrong item amounts in recipe chat links by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1239 (2.9.38-GTNH)
 >* Use Controlling conflict contexts for NEI hotkeys by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1236 (2.9.37-GTNH)
 >* Improve NEI permission checks by @Worive in https://github.com/GTNewHorizons/NotEnoughItems/pull/1237 (2.9.37-GTNH)
 >* Ignore fluid amount when cycling recipe group permutations by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1235 (2.9.36-GTNH)
@@ -1805,10 +1821,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* fix: use renderViewEntity for camera math by @Caedis in https://github.com/GTNewHorizons/OCGlasses/pull/26 (1.7.0-GTNH)
 
-# Updated - OpenBlocks - 1.12.26-GTNH --> 1.13.7-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/OpenBlocks/compare/1.12.26-GTNH...1.13.7-GTNH
+# Updated - OpenBlocks - 1.12.26-GTNH --> 1.13.8-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/OpenBlocks/compare/1.12.26-GTNH...1.13.8-GTNH
 
 ## What's Changed:
+>* feat : clear Journeymap deathpoint upon retriving your grave by @Alexdoru in https://github.com/GTNewHorizons/OpenBlocks/pull/79 (1.13.8-GTNH)
 >* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/OpenBlocks/pull/82 (1.13.7-GTNH)
 >* Fix glider speed bug by @Connor-Colenso in https://github.com/GTNewHorizons/OpenBlocks/pull/80 (1.13.7-GTNH)
 >* Store inventory dumps in their own data subfolder by @Eldrinn-Elantey in https://github.com/GTNewHorizons/OpenBlocks/pull/65 (1.13.7-GTNH)
@@ -2135,12 +2152,14 @@ Mod is client-side only.
 ## What's Changed:
 >* Full JourneyMap 6 support for node tracking overlay by @Algent in https://github.com/GTNewHorizons/TCNodeTracker/pull/17 (1.5.0)
 
-# Updated - TX-Loader - 1.9.2 --> 1.10.0
+# Updated - TX-Loader - 1.9.2 --> 1.10.2
 Mod is client-side only.
-**Full Changelog**: https://github.com/GTNewHorizons/TX-Loader/compare/1.9.2...1.10.0
+**Full Changelog**: https://github.com/GTNewHorizons/TX-Loader/compare/1.9.2...1.10.2
 
 ## What's Changed:
-DreamAssemblerXXL wasn't able to find the changelog related to this update. It is usually caused by updates done outside of pull-requests or if the mod is maintained by a 3rd party.
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/TX-Loader/pull/33 (1.10.2)
+>* clean up asset location and version handling by @Pxx500 in https://github.com/GTNewHorizons/TX-Loader/pull/34 (1.10.2)
+
 # Updated - Tainted-Magic - 7.7.9-GTNH --> 7.8.2-GTNH
 **Full Changelog**: https://github.com/GTNewHorizons/Tainted-Magic/compare/7.7.9-GTNH...7.8.2-GTNH
 
@@ -2395,10 +2414,11 @@ Mod is client-side only.
 ## What's Changed:
 >* Optimize Images & Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Yamcl/pull/9 (0.8.0)
 
-# Updated - amunra - 0.8.15 --> 0.9.2
-**Full Changelog**: https://github.com/GTNewHorizons/amunra/compare/0.8.15...0.9.2
+# Updated - amunra - 0.8.15 --> 0.9.3
+**Full Changelog**: https://github.com/GTNewHorizons/amunra/compare/0.8.15...0.9.3
 
 ## What's Changed:
+>* del unnecessary call to NetworkRenderer by @Alexdoru in https://github.com/GTNewHorizons/amunra/pull/57 (0.9.3)
 >* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/amunra/pull/54 (0.9.2)
 >* cleans up the connection packet handler by @Pxx500 in https://github.com/GTNewHorizons/amunra/pull/55 (0.9.2)
 >* Don't load chunks when grass spreads by @Algent in https://github.com/GTNewHorizons/amunra/pull/51 (0.9.1)
@@ -2411,10 +2431,12 @@ Mod is client-side only.
 ## What's Changed:
 >* Fix acceleration of gendustry machines by @CPFe1 in https://github.com/GTNewHorizons/bdlib/pull/6 (1.12.0-GTNH)
 
-# Updated - gendustry - 1.9.14-GTNH --> 1.10.0-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/gendustry/compare/1.9.14-GTNH...1.10.0-GTNH
+# Updated - gendustry - 1.9.14-GTNH --> 1.10.1-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/gendustry/compare/1.9.14-GTNH...1.10.1-GTNH
 
 ## What's Changed:
+>* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/gendustry/pull/30 (1.10.1-GTNH)
+>* Replace Fluids in NEI Handlers by @slprime in https://github.com/GTNewHorizons/gendustry/pull/26 (1.10.1-GTNH)
 >* Edit lifespan changes health too by @MarloGr in https://github.com/GTNewHorizons/gendustry/pull/27 (1.10.0-GTNH)
 
 # Updated - harvestcraft - 1.3.15-GTNH --> 1.4.0-GTNH
