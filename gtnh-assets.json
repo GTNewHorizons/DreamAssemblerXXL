@@ -20495,7 +20495,7 @@
     },
     {
       "name": "Applied-Energistics-2-NH",
-      "latest_version": "1.0.34",
+      "latest_version": "1.0.35",
       "needs_attention": false,
       "private": false,
       "versions": [
@@ -20847,6 +20847,16 @@
           "filename": "appliedenergistics2-1.0.34.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/941814985",
           "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.34/appliedenergistics2-1.0.34.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.35",
+          "changelog": "## What's Changed\n* Fix the color of the Level maintainer by @Ranzuu in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/139\n* Fix edge cases in container slots, fluid planes, essentia import and pattern loading by @Luca-Guettinger in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/133\n* Check the Level Terminal lists a maintainer before opening it by @Connor-Colenso in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/134\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.34...1.0.35\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-26T11:08:30+00:00",
+          "filename": "appliedenergistics2-1.0.35.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/945992201",
+          "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.35/appliedenergistics2-1.0.35.jar",
           "extra_assets": []
         }
       ],
@@ -34561,7 +34571,7 @@
     },
     {
       "name": "Battlegear2-for-Backhand",
-      "latest_version": "1.7.3-backhand",
+      "latest_version": "1.7.4-backhand",
       "private": false,
       "versions": [
         {
@@ -34812,6 +34822,16 @@
           "filename": "battlegear2-1.7.3-backhand.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Battlegear2-for-Backhand/releases/assets/885402563",
           "browser_download_url": "https://github.com/GTNewHorizons/Battlegear2-for-Backhand/releases/download/1.7.3-backhand/battlegear2-1.7.3-backhand.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.7.4-backhand",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Battlegear2-for-Backhand/pull/22\n* Improve heraldry data checks by @Worive in https://github.com/GTNewHorizons/Battlegear2-for-Backhand/pull/23\n* Fixes for the Bow Luck enchantment logic by @Alexdoru in https://github.com/GTNewHorizons/Battlegear2-for-Backhand/pull/19\n\n## New Contributors\n* @Worive made their first contribution in https://github.com/GTNewHorizons/Battlegear2-for-Backhand/pull/23\n\n**Full Changelog**: https://github.com/GTNewHorizons/Battlegear2-for-Backhand/compare/1.7.3-backhand...1.7.4-backhand\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-26T11:08:11+00:00",
+          "filename": "battlegear2-1.7.4-backhand.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Battlegear2-for-Backhand/releases/assets/945990972",
+          "browser_download_url": "https://github.com/GTNewHorizons/Battlegear2-for-Backhand/releases/download/1.7.4-backhand/battlegear2-1.7.4-backhand.jar",
           "extra_assets": []
         }
       ],
@@ -37348,7 +37368,7 @@
     },
     {
       "name": "BetterQuesting",
-      "latest_version": "3.10.2-GTNH",
+      "latest_version": "3.10.3-GTNH",
       "private": false,
       "versions": [
         {
@@ -39679,6 +39699,16 @@
           "filename": "BetterQuesting-3.10.2-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/BetterQuesting/releases/assets/926700028",
           "browser_download_url": "https://github.com/GTNewHorizons/BetterQuesting/releases/download/3.10.2-GTNH/BetterQuesting-3.10.2-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "3.10.3-GTNH",
+          "changelog": "## What's Changed\n* Validate quest backup names by @Worive in https://github.com/GTNewHorizons/BetterQuesting/pull/303\n* fix GL transformation being skipped in RenderUtils#RenderItemStack if the first draw call throws by @Alexdoru in https://github.com/GTNewHorizons/BetterQuesting/pull/300\n\n## New Contributors\n* @Worive made their first contribution in https://github.com/GTNewHorizons/BetterQuesting/pull/303\n\n**Full Changelog**: https://github.com/GTNewHorizons/BetterQuesting/compare/3.10.2-GTNH...3.10.3-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-26T11:08:27+00:00",
+          "filename": "BetterQuesting-3.10.3-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/BetterQuesting/releases/assets/945992018",
+          "browser_download_url": "https://github.com/GTNewHorizons/BetterQuesting/releases/download/3.10.3-GTNH/BetterQuesting-3.10.3-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -42510,7 +42540,7 @@
     },
     {
       "name": "BloodMagic",
-      "latest_version": "1.10.7",
+      "latest_version": "1.10.8",
       "private": false,
       "versions": [
         {
@@ -43981,6 +44011,16 @@
           "filename": "BloodMagic-1.10.7.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/BloodMagic/releases/assets/926693954",
           "browser_download_url": "https://github.com/GTNewHorizons/BloodMagic/releases/download/1.10.7/BloodMagic-1.10.7.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.10.8",
+          "changelog": "## What's Changed\n* Simplify spell effect loading by @Worive in https://github.com/GTNewHorizons/BloodMagic/pull/175\n* Make item pickup checks consistent by @Worive in https://github.com/GTNewHorizons/BloodMagic/pull/176\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/BloodMagic/compare/1.10.7...1.10.8\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-26T11:08:20+00:00",
+          "filename": "BloodMagic-1.10.8.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/BloodMagic/releases/assets/945991531",
+          "browser_download_url": "https://github.com/GTNewHorizons/BloodMagic/releases/download/1.10.8/BloodMagic-1.10.8.jar",
           "extra_assets": []
         }
       ],
@@ -68671,7 +68711,7 @@
     },
     {
       "name": "Galacticraft",
-      "latest_version": "3.5.7-GTNH",
+      "latest_version": "3.5.8-GTNH",
       "private": false,
       "versions": [
         {
@@ -69932,6 +69972,16 @@
           "filename": "Galacticraft-3.5.7-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Galacticraft/releases/assets/851483431",
           "browser_download_url": "https://github.com/GTNewHorizons/Galacticraft/releases/download/3.5.7-GTNH/Galacticraft-3.5.7-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "3.5.8-GTNH",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/Galacticraft/pull/166\n* Improve parachest and lander inventory sync by @Worive in https://github.com/GTNewHorizons/Galacticraft/pull/167\n* Improve dungeon spawner data loading by @Worive in https://github.com/GTNewHorizons/Galacticraft/pull/169\n* Improve Astro Miner Base inventory access by @Worive in https://github.com/GTNewHorizons/Galacticraft/pull/170\n* Fix multiple memory leaks by @Alexdoru in https://github.com/GTNewHorizons/Galacticraft/pull/171\n\n## New Contributors\n* @Worive made their first contribution in https://github.com/GTNewHorizons/Galacticraft/pull/167\n\n**Full Changelog**: https://github.com/GTNewHorizons/Galacticraft/compare/3.5.7-GTNH...3.5.8-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-26T11:08:15+00:00",
+          "filename": "Galacticraft-3.5.8-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Galacticraft/releases/assets/945991230",
+          "browser_download_url": "https://github.com/GTNewHorizons/Galacticraft/releases/download/3.5.8-GTNH/Galacticraft-3.5.8-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -74252,7 +74302,7 @@
     },
     {
       "name": "GT5-Unofficial",
-      "latest_version": "5.09.55.106",
+      "latest_version": "5.09.55.107",
       "needs_attention": false,
       "private": false,
       "versions": [
@@ -103165,6 +103215,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/941930138",
           "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.106/gregtech-5.09.55.106.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.107",
+          "changelog": "## What's Changed\n* Only stack flasks with the same fluid and amount by @Connor-Colenso in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9238\n* Add sorting the redstone sniffer advanced frequency tab by name by @pheonic in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9255\n* Remove Control Circuit by @Chitak985 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9167\n\n## New Contributors\n* @pheonic made their first contribution in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9255\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.106...5.09.55.107\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-26T11:09:20+00:00",
+          "filename": "gregtech-5.09.55.107.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/945995453",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.107/gregtech-5.09.55.107.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -116287,7 +116347,7 @@
     },
     {
       "name": "Hodgepodge",
-      "latest_version": "2.8.33",
+      "latest_version": "2.8.34",
       "private": false,
       "versions": [
         {
@@ -123108,6 +123168,16 @@
           "filename": "hodgepodge-2.8.33.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Hodgepodge/releases/assets/942115560",
           "browser_download_url": "https://github.com/GTNewHorizons/Hodgepodge/releases/download/2.8.33/hodgepodge-2.8.33.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.8.34",
+          "changelog": "## What's Changed\n* Post ChunkWatchEvent.Watch after ChunkGenScheduler resends a chunk by @shimotsuki113 in https://github.com/GTNewHorizons/Hodgepodge/pull/1165\n* Improve size checks for item data by @Worive in https://github.com/GTNewHorizons/Hodgepodge/pull/1167\n* Improve writable book validation by @Worive in https://github.com/GTNewHorizons/Hodgepodge/pull/1163\n* Read Extra Utilities network data with vanilla limits by @Worive in https://github.com/GTNewHorizons/Hodgepodge/pull/1158\n* Close windows before saving or dropping a player's items by @Algent in https://github.com/GTNewHorizons/Hodgepodge/pull/1160\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Hodgepodge/compare/2.8.33...2.8.34\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-26T11:08:12+00:00",
+          "filename": "hodgepodge-2.8.34.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Hodgepodge/releases/assets/945991029",
+          "browser_download_url": "https://github.com/GTNewHorizons/Hodgepodge/releases/download/2.8.34/hodgepodge-2.8.34.jar",
           "extra_assets": []
         }
       ],
@@ -175219,7 +175289,7 @@
     },
     {
       "name": "ProjectRed",
-      "latest_version": "4.13.6-GTNH",
+      "latest_version": "4.13.7-GTNH",
       "private": false,
       "versions": [
         {
@@ -176231,6 +176301,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/ProjectRed/releases/assets/836229867",
           "browser_download_url": "https://github.com/GTNewHorizons/ProjectRed/releases/download/4.13.6-GTNH/ProjRed-4.13.6-GTNH.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "4.13.7-GTNH",
+          "changelog": "## What's Changed\n* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/ProjectRed/pull/119\n* Improve Filtered Importer inventory handling by @Worive in https://github.com/GTNewHorizons/ProjectRed/pull/121\n* Improve Block Placer stack handling by @Worive in https://github.com/GTNewHorizons/ProjectRed/pull/122\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/ProjectRed/compare/4.13.6-GTNH...4.13.7-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-26T11:08:25+00:00",
+          "filename": "ProjRed-4.13.7-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ProjectRed/releases/assets/945991823",
+          "browser_download_url": "https://github.com/GTNewHorizons/ProjectRed/releases/download/4.13.7-GTNH/ProjRed-4.13.7-GTNH.jar",
+          "extra_assets": []
         }
       ],
       "license": "MIT License",
@@ -176319,7 +176399,7 @@
     },
     {
       "name": "Railcraft",
-      "latest_version": "9.18.3",
+      "latest_version": "9.18.4",
       "private": false,
       "versions": [
         {
@@ -177590,6 +177670,16 @@
           "filename": "Railcraft-9.18.3.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Railcraft/releases/assets/930509526",
           "browser_download_url": "https://github.com/GTNewHorizons/Railcraft/releases/download/9.18.3/Railcraft-9.18.3.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "9.18.4",
+          "changelog": "## What's Changed\n* Improve boiler firebox inventory handling by @Worive in https://github.com/GTNewHorizons/Railcraft/pull/144\n* Improve tank cart upgrade handling by @Worive in https://github.com/GTNewHorizons/Railcraft/pull/143\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Railcraft/compare/9.18.3...9.18.4\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-26T11:08:11+00:00",
+          "filename": "Railcraft-9.18.4.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Railcraft/releases/assets/945991002",
+          "browser_download_url": "https://github.com/GTNewHorizons/Railcraft/releases/download/9.18.4/Railcraft-9.18.4.jar",
           "extra_assets": []
         }
       ],
@@ -180342,7 +180432,7 @@
     },
     {
       "name": "ServerUtilities",
-      "latest_version": "2.5.13",
+      "latest_version": "2.5.14",
       "private": false,
       "versions": [
         {
@@ -182734,6 +182824,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/ServerUtilities/releases/assets/927799232",
           "browser_download_url": "https://github.com/GTNewHorizons/ServerUtilities/releases/download/2.5.13/ServerUtilities-2.5.13.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "2.5.14",
+          "changelog": "## What's Changed\n* Make team ID checks consistent by @Worive in https://github.com/GTNewHorizons/ServerUtilities/pull/391\n* Delay backup timer when the game is paused in SP by @Alexdoru in https://github.com/GTNewHorizons/ServerUtilities/pull/382\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/ServerUtilities/compare/2.5.13...2.5.14\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-26T11:07:49+00:00",
+          "filename": "ServerUtilities-2.5.14.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ServerUtilities/releases/assets/945989512",
+          "browser_download_url": "https://github.com/GTNewHorizons/ServerUtilities/releases/download/2.5.14/ServerUtilities-2.5.14.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -183423,7 +183523,7 @@
     },
     {
       "name": "sparkNH",
-      "latest_version": "1.0.5",
+      "latest_version": "1.0.6",
       "private": false,
       "versions": [
         {
@@ -183524,6 +183624,16 @@
           "filename": "sparkNH-1.0.5.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/sparkNH/releases/assets/847459740",
           "browser_download_url": "https://github.com/GTNewHorizons/sparkNH/releases/download/1.0.5/sparkNH-1.0.5.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.6",
+          "changelog": "**Full Changelog**: https://github.com/GTNewHorizons/sparkNH/compare/1.0.5...1.0.6\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-26T10:30:46+00:00",
+          "filename": "sparkNH-1.0.6.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/sparkNH/releases/assets/945834546",
+          "browser_download_url": "https://github.com/GTNewHorizons/sparkNH/releases/download/1.0.6/sparkNH-1.0.6.jar",
           "extra_assets": []
         }
       ],
@@ -212731,6 +212841,6 @@
   ],
   "latest_experimental": 144,
   "latest_successful_experimental": 144,
-  "latest_daily": 919,
-  "latest_successful_daily": 919
+  "latest_daily": 920,
+  "latest_successful_daily": 920
 }
