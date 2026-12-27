@@ -1,8 +1,8 @@
 {
   "version": "daily",
   "last_version": "previous_daily",
-  "last_updated": "2026-12-27T10:25:17.111883+00:00",
-  "config": "2.10.0-nightly-2026-12-26",
+  "last_updated": "2026-12-27T18:26:41.418271+00:00",
+  "config": "2.10.0-nightly-2026-12-27",
   "github_mods": {
     "AdventureBackpack2": {
       "version": "1.5.4-GTNH",
@@ -173,7 +173,7 @@
       "side": "BOTH"
     },
     "ForestryMC": {
-      "version": "4.12.4",
+      "version": "4.12.5",
       "side": "BOTH"
     },
     "Forgelin": {
@@ -201,7 +201,7 @@
       "side": "BOTH"
     },
     "GT5-Unofficial": {
-      "version": "5.09.55.109",
+      "version": "5.09.55.111",
       "side": "BOTH"
     },
     "GTNH-TC-Wands": {
@@ -209,11 +209,11 @@
       "side": "BOTH"
     },
     "GTNHLib": {
-      "version": "0.12.26",
+      "version": "0.12.27",
       "side": "BOTH"
     },
     "Hardcore-Ender-Expansion": {
-      "version": "1.14.7-GTNH",
+      "version": "1.14.8-GTNH",
       "side": "BOTH"
     },
     "harvestcraft": {
@@ -325,7 +325,7 @@
       "side": "BOTH"
     },
     "NewHorizonsCoreMod": {
-      "version": "2.10.33",
+      "version": "2.10.34",
       "side": "BOTH"
     },
     "Nodal-Mechanics": {
@@ -333,7 +333,7 @@
       "side": "BOTH"
     },
     "NotEnoughItems": {
-      "version": "2.9.38-GTNH",
+      "version": "2.9.39-GTNH",
       "side": "BOTH"
     },
     "Nuclear-Control": {
@@ -705,7 +705,7 @@
       "side": "BOTH"
     },
     "Et-Futurum-Requiem": {
-      "version": "2.7.12-GTNH",
+      "version": "2.7.13-GTNH",
       "side": "BOTH"
     },
     "IronTankMinecarts": {
@@ -829,7 +829,7 @@
       "side": "BOTH"
     },
     "Applied-Energistics-2-NH": {
-      "version": "1.0.35",
+      "version": "1.0.36",
       "side": "BOTH"
     },
     "Dashboard": {

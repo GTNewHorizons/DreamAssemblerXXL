@@ -1,7 +1,7 @@
 {
   "config": {
     "name": "GT-New-Horizons-Modpack",
-    "latest_version": "2.10.0-nightly-2026-12-26",
+    "latest_version": "2.10.0-nightly-2026-12-27",
     "needs_attention": false,
     "versions": [
       {
@@ -8812,6 +8812,16 @@
         "filename": "2.10.0-nightly-2026-12-26.zip",
         "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/947730438",
         "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-26/2.10.0-nightly-2026-12-26.zip",
+        "extra_assets": []
+      },
+      {
+        "version_tag": "2.10.0-nightly-2026-12-27",
+        "changelog": "",
+        "prerelease": false,
+        "tagged_at": "2026-12-27T18:17:02+00:00",
+        "filename": "2.10.0-nightly-2026-12-27.zip",
+        "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/953715944",
+        "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-27/2.10.0-nightly-2026-12-27.zip",
         "extra_assets": []
       }
     ],
@@ -20515,7 +20525,7 @@
     },
     {
       "name": "Applied-Energistics-2-NH",
-      "latest_version": "1.0.35",
+      "latest_version": "1.0.36",
       "needs_attention": false,
       "private": false,
       "versions": [
@@ -20877,6 +20887,16 @@
           "filename": "appliedenergistics2-1.0.35.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/945992201",
           "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.35/appliedenergistics2-1.0.35.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.0.36",
+          "changelog": "## What's Changed\n* Tidy up inventory adaptor item removal by @Connor-Colenso in https://github.com/GTNewHorizons/Applied-Energistics-2-NH/pull/137\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/Applied-Energistics-2-NH/compare/1.0.35...1.0.36\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-27T11:54:45+00:00",
+          "filename": "appliedenergistics2-1.0.36.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Applied-Energistics-2-NH/releases/assets/951991084",
+          "browser_download_url": "https://github.com/GTNewHorizons/Applied-Energistics-2-NH/releases/download/1.0.36/appliedenergistics2-1.0.36.jar",
           "extra_assets": []
         }
       ],
@@ -62123,7 +62143,7 @@
     },
     {
       "name": "Et-Futurum-Requiem",
-      "latest_version": "2.7.12-GTNH",
+      "latest_version": "2.7.13-GTNH",
       "private": false,
       "versions": [
         {
@@ -63194,6 +63214,16 @@
           "filename": "etfuturum-2.7.12-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Et-Futurum-Requiem/releases/assets/930509588",
           "browser_download_url": "https://github.com/GTNewHorizons/Et-Futurum-Requiem/releases/download/2.7.12-GTNH/etfuturum-2.7.12-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.7.13-GTNH",
+          "changelog": "## What's Changed\n* Add the newest music discs (Bounce and Flurry) from Minecraft 26.4 by @shironakoushi in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/159\n* Allow hanging lanterns under Carpenter's fences and panes by @suichanwa in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/170\n* Fix performance issue in EtFuturumWorldListener by @Alexdoru in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/169\n\n## New Contributors\n* @shironakoushi made their first contribution in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/159\n* @suichanwa made their first contribution in https://github.com/GTNewHorizons/Et-Futurum-Requiem/pull/170\n\n**Full Changelog**: https://github.com/GTNewHorizons/Et-Futurum-Requiem/compare/2.7.12-GTNH...2.7.13-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-27T18:17:38+00:00",
+          "filename": "etfuturum-2.7.13-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Et-Futurum-Requiem/releases/assets/953718452",
+          "browser_download_url": "https://github.com/GTNewHorizons/Et-Futurum-Requiem/releases/download/2.7.13-GTNH/etfuturum-2.7.13-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -65290,7 +65320,7 @@
     },
     {
       "name": "ForestryMC",
-      "latest_version": "4.12.4",
+      "latest_version": "4.12.5",
       "private": false,
       "versions": [
         {
@@ -66801,6 +66831,16 @@
           "filename": "Forestry-4.12.4.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/ForestryMC/releases/assets/934368817",
           "browser_download_url": "https://github.com/GTNewHorizons/ForestryMC/releases/download/4.12.4/Forestry-4.12.4.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "4.12.5",
+          "changelog": "## What's Changed\n* Correct the bee mutation chances displayed in nei with decimals by @shironakoushi in https://github.com/GTNewHorizons/ForestryMC/pull/140\n\n## New Contributors\n* @shironakoushi made their first contribution in https://github.com/GTNewHorizons/ForestryMC/pull/140\n\n**Full Changelog**: https://github.com/GTNewHorizons/ForestryMC/compare/4.12.4...4.12.5\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-27T12:55:01+00:00",
+          "filename": "Forestry-4.12.5.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/ForestryMC/releases/assets/952251405",
+          "browser_download_url": "https://github.com/GTNewHorizons/ForestryMC/releases/download/4.12.5/Forestry-4.12.5.jar",
           "extra_assets": []
         }
       ],
@@ -74372,7 +74412,7 @@
     },
     {
       "name": "GT5-Unofficial",
-      "latest_version": "5.09.55.109",
+      "latest_version": "5.09.55.111",
       "needs_attention": false,
       "private": false,
       "versions": [
@@ -103315,6 +103355,26 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/949316164",
           "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.109/gregtech-5.09.55.109.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.110",
+          "changelog": "## What's Changed\n* Add a structure update button to TecTech multiblock GUIs by @shironakoushi in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9196\n* Move 4A hatch limits to the main multiblock tooltip by @shironakoushi in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8585\n* Fix missed underscore in recipe def by @LazyFlesh in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9266\n* remove null metaID from default BW ross config list by @LazyFlesh in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9267\n* Remove redundant count and timestamp from live powerfail notifications by @shimotsuki113 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9265\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.109...5.09.55.110\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-27T11:55:48+00:00",
+          "filename": "gregtech-5.09.55.110.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/951995965",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.110/gregtech-5.09.55.110.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "5.09.55.111",
+          "changelog": "## What's Changed\n* fix tesla tower setting empty capacitor hatches on fire by @alppp in https://github.com/GTNewHorizons/GT5-Unofficial/pull/8937\n* Successful right click with item no longer trigger left hand by @NeutronSelector in https://github.com/GTNewHorizons/GT5-Unofficial/pull/7844\n* fix(GTBlockOre): Waila Compatibility by @leagris in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9170\n* Tidy up storage monitor cover filling by @Connor-Colenso in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9240\n* Render the Power Goggles HUD before Waila by @DreamYao520 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9253\n* Fix Circuit Assembly Line glass tier check bypass on reversed orientation by @shimotsuki113 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9212\n* Guard NetHandlerPlayServer cast in GTPacketClearPowerfail by @niklasstich in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9272\n* Only roll the flint and steel chance when lighting a fire by @Connor-Colenso in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9270\n\n## New Contributors\n* @niklasstich made their first contribution in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9272\n\n**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.55.110...5.09.55.111\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-27T18:19:27+00:00",
+          "filename": "gregtech-5.09.55.111.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GT5-Unofficial/releases/assets/953726518",
+          "browser_download_url": "https://github.com/GTNewHorizons/GT5-Unofficial/releases/download/5.09.55.111/gregtech-5.09.55.111.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU Lesser General Public License v3.0",
@@ -106307,7 +106367,7 @@
     },
     {
       "name": "GTNHLib",
-      "latest_version": "0.12.26",
+      "latest_version": "0.12.27",
       "private": false,
       "versions": [
         {
@@ -109648,6 +109708,16 @@
           "filename": "gtnhlib-0.12.26.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/GTNHLib/releases/assets/942052036",
           "browser_download_url": "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.12.26/gtnhlib-0.12.26.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "0.12.27",
+          "changelog": "## What's Changed\n* Small PalettizedArray optimizations by @Armisael5 in https://github.com/GTNewHorizons/GTNHLib/pull/568\n* Mark GTNHExtLib as a dependency for CF and MN publishing by @koolkrafter5 in https://github.com/GTNewHorizons/GTNHLib/pull/571\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/GTNHLib/compare/0.12.26...0.12.27\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-27T11:54:30+00:00",
+          "filename": "gtnhlib-0.12.27.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/GTNHLib/releases/assets/951990004",
+          "browser_download_url": "https://github.com/GTNewHorizons/GTNHLib/releases/download/0.12.27/gtnhlib-0.12.27.jar",
           "extra_assets": []
         }
       ],
@@ -115357,7 +115427,7 @@
     },
     {
       "name": "Hardcore-Ender-Expansion",
-      "latest_version": "1.14.7-GTNH",
+      "latest_version": "1.14.8-GTNH",
       "private": false,
       "versions": [
         {
@@ -115938,6 +116008,16 @@
           "filename": "HardcoreEnderExpansion-1.14.7-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/Hardcore-Ender-Expansion/releases/assets/930509266",
           "browser_download_url": "https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/releases/download/1.14.7-GTNH/HardcoreEnderExpansion-1.14.7-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "1.14.8-GTNH",
+          "changelog": "## What's Changed\n* Make flower pot checks consistent by @Connor-Colenso in https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/pull/69\n* clean up dead code by @MLGfruitshoot in https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/pull/70\n\n## New Contributors\n* @Connor-Colenso made their first contribution in https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/pull/69\n\n**Full Changelog**: https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/compare/1.14.7-GTNH...1.14.8-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-27T11:54:07+00:00",
+          "filename": "HardcoreEnderExpansion-1.14.8-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/Hardcore-Ender-Expansion/releases/assets/951988394",
+          "browser_download_url": "https://github.com/GTNewHorizons/Hardcore-Ender-Expansion/releases/download/1.14.8-GTNH/HardcoreEnderExpansion-1.14.8-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -149503,7 +149583,7 @@
     },
     {
       "name": "NewHorizonsCoreMod",
-      "latest_version": "2.10.33",
+      "latest_version": "2.10.34",
       "needs_attention": false,
       "private": false,
       "versions": [
@@ -162486,6 +162566,16 @@
           "download_url": "https://api.github.com/repos/GTNewHorizons/NewHorizonsCoreMod/releases/assets/949088189",
           "browser_download_url": "https://github.com/GTNewHorizons/NewHorizonsCoreMod/releases/download/2.10.33/GTNewHorizonsCoreMod-2.10.33.jar",
           "extra_assets": []
+        },
+        {
+          "version_tag": "2.10.34",
+          "changelog": "## What's Changed\n* Add recipes for the Bounce and Flurry music discs by @shironakoushi in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2104\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/NewHorizonsCoreMod/compare/2.10.33...2.10.34\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-27T12:55:45+00:00",
+          "filename": "GTNewHorizonsCoreMod-2.10.34.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/NewHorizonsCoreMod/releases/assets/952254367",
+          "browser_download_url": "https://github.com/GTNewHorizons/NewHorizonsCoreMod/releases/download/2.10.34/GTNewHorizonsCoreMod-2.10.34.jar",
+          "extra_assets": []
         }
       ],
       "license": "GNU General Public License v3.0",
@@ -163898,7 +163988,7 @@
     },
     {
       "name": "NotEnoughItems",
-      "latest_version": "2.9.38-GTNH",
+      "latest_version": "2.9.39-GTNH",
       "needs_attention": false,
       "private": false,
       "versions": [
@@ -169460,6 +169550,16 @@
           "filename": "NotEnoughItems-2.9.38-GTNH.jar",
           "download_url": "https://api.github.com/repos/GTNewHorizons/NotEnoughItems/releases/assets/940239054",
           "browser_download_url": "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/2.9.38-GTNH/NotEnoughItems-2.9.38-GTNH.jar",
+          "extra_assets": []
+        },
+        {
+          "version_tag": "2.9.39-GTNH",
+          "changelog": "## What's Changed\n* Fix quantity field width flicker when recipe window resizes by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1240\n* Fix crash on startup with old Controlling versions by @slprime in https://github.com/GTNewHorizons/NotEnoughItems/pull/1244\n\n\n**Full Changelog**: https://github.com/GTNewHorizons/NotEnoughItems/compare/2.9.38-GTNH...2.9.39-GTNH\n",
+          "prerelease": false,
+          "tagged_at": "2026-12-27T12:51:22+00:00",
+          "filename": "NotEnoughItems-2.9.39-GTNH.jar",
+          "download_url": "https://api.github.com/repos/GTNewHorizons/NotEnoughItems/releases/assets/952235406",
+          "browser_download_url": "https://github.com/GTNewHorizons/NotEnoughItems/releases/download/2.9.39-GTNH/NotEnoughItems-2.9.39-GTNH.jar",
           "extra_assets": []
         }
       ],
@@ -213071,6 +213171,6 @@
   ],
   "latest_experimental": 144,
   "latest_successful_experimental": 144,
-  "latest_daily": 921,
-  "latest_successful_daily": 921
+  "latest_daily": 922,
+  "latest_successful_daily": 922
 }
