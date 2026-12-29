@@ -1,7 +1,7 @@
 {
   "version": "previous_daily",
   "last_version": "previous_daily",
-  "last_updated": "2026-12-27T18:26:41.418271+00:00",
+  "last_updated": "2026-12-28T11:41:26.656184+00:00",
   "config": "2.10.0-nightly-2026-12-27",
   "github_mods": {
     "AdventureBackpack2": {
@@ -37,7 +37,7 @@
       "side": "BOTH"
     },
     "bdlib": {
-      "version": "1.12.0-GTNH",
+      "version": "1.12.1-GTNH",
       "side": "BOTH"
     },
     "BetterBuildersWands": {
@@ -133,7 +133,7 @@
       "side": "CLIENT"
     },
     "Draconic-Evolution": {
-      "version": "1.6.5-GTNH",
+      "version": "1.6.6-GTNH",
       "side": "BOTH"
     },
     "Electro-Magic-Tools": {
@@ -145,7 +145,7 @@
       "side": "BOTH"
     },
     "EnderIO": {
-      "version": "2.11.6",
+      "version": "2.11.7",
       "side": "BOTH"
     },
     "EnderStorage": {
@@ -201,7 +201,7 @@
       "side": "BOTH"
     },
     "GT5-Unofficial": {
-      "version": "5.09.55.111",
+      "version": "5.09.55.112",
       "side": "BOTH"
     },
     "GTNH-TC-Wands": {
@@ -213,7 +213,7 @@
       "side": "BOTH"
     },
     "Hardcore-Ender-Expansion": {
-      "version": "1.14.8-GTNH",
+      "version": "1.14.11-GTNH",
       "side": "BOTH"
     },
     "harvestcraft": {
@@ -221,7 +221,7 @@
       "side": "BOTH"
     },
     "Hodgepodge": {
-      "version": "2.8.36",
+      "version": "2.8.38",
       "side": "BOTH"
     },
     "HoloInventory": {
@@ -245,7 +245,7 @@
       "side": "BOTH"
     },
     "InGame-Info-XML": {
-      "version": "2.10.4",
+      "version": "2.10.5",
       "side": "BOTH"
     },
     "ironchest": {
@@ -269,7 +269,7 @@
       "side": "BOTH"
     },
     "LogisticsPipes": {
-      "version": "1.6.2-GTNH",
+      "version": "1.6.3-GTNH",
       "side": "BOTH"
     },
     "LootGames": {
@@ -333,7 +333,7 @@
       "side": "BOTH"
     },
     "NotEnoughItems": {
-      "version": "2.9.39-GTNH",
+      "version": "2.9.42-GTNH",
       "side": "BOTH"
     },
     "Nuclear-Control": {
@@ -677,7 +677,7 @@
       "side": "BOTH"
     },
     "Angelica": {
-      "version": "2.2.61",
+      "version": "2.2.62",
       "side": "CLIENT"
     },
     "AkashicTome": {
@@ -693,7 +693,7 @@
       "side": "BOTH"
     },
     "InventoryBogoSorter": {
-      "version": "1.4.2-GTNH",
+      "version": "1.4.3-GTNH",
       "side": "BOTH"
     },
     "MatterManipulator": {
@@ -705,7 +705,7 @@
       "side": "BOTH"
     },
     "Et-Futurum-Requiem": {
-      "version": "2.7.13-GTNH",
+      "version": "2.7.14-GTNH",
       "side": "BOTH"
     },
     "IronTankMinecarts": {
@@ -749,7 +749,7 @@
       "side": "BOTH"
     },
     "CropsNH": {
-      "version": "2.1.4",
+      "version": "2.1.5",
       "side": "BOTH"
     },
     "Fether": {
@@ -829,7 +829,7 @@
       "side": "BOTH"
     },
     "Applied-Energistics-2-NH": {
-      "version": "1.0.36",
+      "version": "1.0.37",
       "side": "BOTH"
     },
     "Dashboard": {
