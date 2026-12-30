@@ -7,12 +7,12 @@ To setup DreamAssemblerXXL do the following steps:
 
 To run DreamAssemblerXXL do type the following commands in a terminal/console at the root of the repository:
 - (only if you are on windows) `chcp 65001`
-- `uv run python -m daxxl.gui.gui`
+- `uv run --locked python -m daxxl.gui.gui2`
 
-To try the new Tkinter workspace alongside the existing GUI, install the V2 catalog first, then run
-`uv run --locked python -m daxxl.gui.gui2`. The old command is unchanged. In the new workspace,
+On Windows, `gui.bat` also starts GUI2, the default Tkinter workspace. This branch already
+contains the V2 catalog; no initial migration is needed. In the workspace,
 `Ctrl+F` searches the active Catalog or Releases tab and `Ctrl+S` saves the release draft.
-Releases has three sub-tabs: **Manual releases**, **Daily**, and **Experimental**.
+Releases has three views: **Manual releases**, **Daily**, and **Experimental**.
 They share one active draft and the Builds tab. Switching releases or channels
 offers Save, Discard, or Cancel when the draft has unsaved changes.
 In **Manual releases**, **Previous release** edits the draft's changelog baseline; Save
@@ -33,6 +33,11 @@ Java **25** is the default runtime because it is an LTS release, including for T
 The **Java 17–26** archive label indicates only the presumed compatibility range, not a
 different default runtime or validation of every Java version in that range.
 
+### Legacy interface
+
+The previous interface remains available with `uv run --locked python -m daxxl.gui.gui`.
+The following screenshots describe that interface.
+
 DreamAssemblerXXL can be split up in 3 categories: Modpack management (in green), Mod management (in red) and File exclusion management (in yellow)
 
 ![image](https://user-images.githubusercontent.com/12850933/187891144-e9cd9402-eaea-4a10-a658-a46094884f8b.png)
@@ -50,6 +55,10 @@ The file exclusion management section allows you to remove certains files from G
 ![image](https://user-images.githubusercontent.com/12850933/187896905-1bb63b0e-fad0-43fc-aa9f-21ebd37d7cd8.png)
 
 ## Catalog migration and rolling builds
+
+This branch already contains the committed V2 `catalog/` and the rolling counters in
+`automated-builds-metadata/`. The V0 monolith is retained only in Git history. The migration
+commands below apply to older checkouts and to staging fresh production data before cutover.
 
 - To install V2 in this checkout, close the GUI and run `uv run --locked python -m daxxl.cli.catalog migrate` from the repository root. It validates and installs only the catalog and counters, and removes the monolith when migrating from V0. It refuses a mixed V0/split checkout or modified tracked catalog inputs. It leaves manifests and the release index alone and does not commit or push.
 - Import V0 offline: `uv run python -m daxxl.cli.catalog v0-to-v1 OLD.json STAGE`. `STAGE` must not exist and will contain `catalog/` and `automated-builds-metadata/`.
@@ -117,15 +126,17 @@ Create a bearer token from the Solder
 user profile; the account needs `mods_create`, `mods_manage`, `modpacks_manage` and access
 to the target pack. The Technic Platform linking key is not a bearer token.
 
-1. Click **Technic update ZIP**. It creates
+1. In GUI2's **Builds** tab, select the Technic target and click **Assemble selected**.
+   The legacy GUI calls this **Technic update ZIP**. It creates
    `releases/technic/GT_New_Horizons_<release>_(updated mods).zip`.
 2. Extract and upload the individual ZIPs not already registered in Solder to the
    configured mirror. Keep `mods/{name}/{name}-{version}.zip` relative to the mirror
    root. The `technic-selection.json` file stays in the local update ZIP. Do not upload
    the outer ZIP, unpack the individual ZIPs, or overwrite existing versions.
    Keep the mirror URL's trailing slash.
-3. Once the upload is done, click **Publish Solder build**. The button does not upload
-   any files. It checks the loaded release against the selection saved in the update ZIP,
+3. Once the upload is done, click **Publish to Solder…** in GUI2 (**Publish Solder build**
+   in the legacy GUI). The button does not upload any files. GUI2 uses the saved release,
+   which it checks against the selection saved in the update ZIP,
    then checks the required ZIPs on the mirror before making any writes. It also checks
    each selected mod's packaged JAR against its catalog SHA-256, including versions
    already registered in Solder and omitted from the update ZIP. If the selection
@@ -135,19 +146,21 @@ to the target pack. The Technic Platform linking key is not a bearer token.
 
 ### GUI configuration file
 
-Start the GUI with `gui.bat`, then click **Publish Solder build**. If `solder.json` is
+With a saved release and its Technic archive ready, open GUI2's **Builds** tab and click
+**Publish to Solder…**. If `solder.json` is
 missing, it is automatically created in the DreamAssemblerXXL root folder (next to
 `gui.bat`) with three empty string fields: `url`, `pack`, `token`. Environment values are
 never written into the generated file. An existing file is never overwritten.
 
 Fill in the Solder installation URL, existing pack slug and complete bearer token in
-that file, then click **Publish Solder build** again. No settings form opens: publication
-uses the config, loaded release and its Technic update ZIP directly. The GUI
+that file, then click **Publish to Solder…** again. No settings form opens: publication
+uses the config, saved release and its Technic update ZIP directly. The GUI
 publishes publicly and updates `latest`, leaving `recommended` unchanged.
 Progress and completion are shown in the main window. Missing configuration or archive
 produces an error before publication. The file is reread on each click; no restart is needed.
 
-The global bar advances across seven phases: reading the archive, connecting, checking
+GUI2 reports publication stages and errors in its task area and live log.
+The legacy GUI's global bar advances across seven phases: reading the archive, connecting, checking
 packages, creating the build, registering new versions, assigning mods, and publishing.
 The task bar resets at each phase and advances by processed bytes/files or completed API
 operations. Existing versions also count as processed. Rate-limit waits do not add progress

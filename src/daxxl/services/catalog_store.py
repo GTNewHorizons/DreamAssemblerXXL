@@ -35,9 +35,10 @@ CHANNELS = (DevRelease.DAILY, DevRelease.EXPERIMENTAL)
 
 
 class CatalogWriteError(OSError):
-    def __init__(self, message: str, *, changes_saved: bool | None) -> None:
+    def __init__(self, message: str, *, changes_saved: bool | None, changed_paths: tuple[str, ...] = ()) -> None:
         super().__init__(message)
         self.changes_saved = changes_saved
+        self.changed_paths = changed_paths
 
 
 def checked_id(mod_id: str) -> str:
@@ -124,6 +125,8 @@ def parse_mod(data: JsonObject, recorded: JsonObject | None = None) -> GTNHModIn
         for issue in error.errors():
             path = issue["loc"]
             if len(path) != 4 or path[0] != "versions" or path[2:] != ("external_mirror", "url") or issue["type"] != "value_error":
+                raise
+            if not isinstance(path[1], int):
                 raise
             row = versions[path[1]]
             mirror = row["external_mirror"]
@@ -287,12 +290,15 @@ class CatalogStore:
             try:
                 self.write_document(document, {mod.name: mod._catalog_id for mod in assets.mods if mod._catalog_id is not None})
             except (ValueError, OSError) as error:
+                changed_paths = ()
                 try:
-                    changed = self._revisions() != current
+                    after = self._revisions()
+                    changed_paths = tuple(sorted(path for path in current.keys() | after.keys() if current.get(path) != after.get(path)))
+                    changed = bool(changed_paths)
                 except (ValueError, OSError):
                     changed = None
                 if changed is not False:
-                    raise CatalogWriteError(str(error), changes_saved=changed) from error
+                    raise CatalogWriteError(str(error), changes_saved=changed, changed_paths=changed_paths) from error
                 raise
             if v2:
                 assets._catalog_revision = self._revisions()

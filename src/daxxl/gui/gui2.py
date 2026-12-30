@@ -50,7 +50,7 @@ class Form(Dialog):
         fields: Mapping[str, str | tuple[str, ...] | bool],
         *,
         validators: Mapping[str, Callable[[str], object]] | None = None,
-        validate_values: Callable[[dict[str, str]], object] | None = None,
+        validate_values: Callable[[dict[str, str]], dict[str, str] | None] | None = None,
         submit: str = "OK",
         cancel: str = "Cancel",
         message: str = "",
@@ -127,10 +127,12 @@ class Form(Dialog):
                 return False
         if self.validate_values is not None:
             try:
-                self.validate_values({name: var.get().strip() for name, var in self.values.items()})
+                normalized = self.validate_values({name: var.get().strip() for name, var in self.values.items()})
             except ValueError as error:
                 showerror("Invalid values", str(error), parent=self)
                 return False
+            for name, value in (normalized or {}).items():
+                self.values[name].set(value)
         values = {name: var.get() for name, var in (self.values | self.checks).items()}
         conflicts = [f"{name}: current {current!r} → entered {values[name]!r}" for name, current in self.conflicts.items() if values[name] != current]
         if conflicts and not askyesno(
@@ -1197,6 +1199,7 @@ class GUI2(Tk):
 
         def validate(values):
             set_mirror(version.copy(deep=True), platform, values["Project ID"], values["File or version ID"], values.get("Modrinth filename"))
+            return {name: str(int(value)) for name, value in values.items()} if platform == "curseforge" else values
 
         if values := Form(
             self,
@@ -1443,6 +1446,11 @@ class GUI2(Tk):
         if write_error is not None:
             saved = "were saved" if write_error.changes_saved is True else "may have been saved"
             rows.append((None, f"Earlier catalog records {saved} before the failure."))
+            if reload_failed:
+                for path in write_error.changed_paths:
+                    record = Path(path)
+                    link = (record.stem, None) if record.parent.name in {"mods", "versions", "state"} and record.stem in displayed else None
+                    rows.append((link, f"Catalog file changed before failure: catalog/{path}"))
         if reload_failed:
             rows.append((None, "Displayed catalog values may be outdated."))
         for _, message in rows:

@@ -4,7 +4,7 @@ import hashlib
 import threading
 from http import HTTPStatus
 from io import BytesIO, TextIOWrapper
-from tkinter import TclError, Text, Tk, Toplevel, ttk
+from tkinter import StringVar, Tcl, TclError, Text, Tk, Toplevel, ttk
 from unittest.mock import AsyncMock, Mock
 from zipfile import ZipFile
 
@@ -1027,6 +1027,9 @@ def test_refresh_reconciles_write_and_reload_failures(refresh_host, monkeypatch,
     observed = write_failure in {"partial", "unconfirmed", "conflict"} and not reload_failed
     assert any("Changes observed on disk" in text for _, text in rows) == observed
     assert ((("example", "3"), "Example: 3") in rows) == (write_failure == "conflict" and not reload_failed)
+    written_files = {row for row in rows if row[1].startswith("Catalog file changed before failure:")}
+    expected_files = {(("alpha", None), f"Catalog file changed before failure: catalog/{path}") for path in ("state/alpha.json", "versions/alpha.jsonl")}
+    assert written_files == (expected_files if write_failure == "partial" and reload_failed else set())
 
 
 @pytest.mark.parametrize(
@@ -1694,14 +1697,28 @@ def test_catalog_form_retry_preserves_concurrent_changes(workspace, monkeypatch,
 
 
 @pytest.mark.parametrize("platform", ["curseforge", "modrinth"])
-@pytest.mark.parametrize("concurrent_change, keep_entered", [("reference", False), ("reference", True), ("unrelated", False), ("same", False)])
-def test_mirror_retry_keeps_reference_fields_together(workspace, monkeypatch, platform, concurrent_change, keep_entered):
-    app = workspace
+@pytest.mark.parametrize("entered_ids", [("7", "10"), (" 007 ", "0010")])
+@pytest.mark.parametrize(
+    "concurrent_change, keep_entered", [("reference", False), ("reference", True), ("unrelated", False), ("same", False), ("cancel", False)]
+)
+def test_mirror_retry_keeps_reference_fields_together(refresh_host, monkeypatch, platform, entered_ids, concurrent_change, keep_entered):
+    app = refresh_host
+    app.form_drafts = {}
+    app.closing = False
+    app.task_state = Mock()
+    app.note.side_effect = lambda text, **kwargs: app.log.append(text)
+    app.focus_get.return_value = None
+    app.catalog_mod.side_effect = lambda mod_id: (mod_id, app.data.assets.mods_by_id()[mod_id])
+    app.edited_version.side_effect = lambda target: GUI2.edited_version(app, target)
+    app.save_mod = lambda mod, **kwargs: GUI2.save_mod(app, mod, **kwargs)
+    app.load_releases = lambda **kwargs: GUI2.load_releases(app, **kwargs)
     store = app.data.asset_service.store
     original = {"Project ID": "7", "File or version ID": "9"}
     if platform == "modrinth":
         original["Modrinth filename"] = "a.jar"
     entered = original | {"File or version ID": "10"}
+    if platform == "modrinth":
+        entered.update(zip(("Project ID", "File or version ID"), (value.strip() for value in entered_ids), strict=True))
     concurrent = original | ({"Modrinth filename": "b.jar"} if platform == "modrinth" else {"Project ID": "8", "File or version ID": "11"})
     concurrent = concurrent if concurrent_change == "reference" else entered if concurrent_change == "same" else original
 
@@ -1713,50 +1730,69 @@ def test_mirror_retry_keeps_reference_fields_together(workspace, monkeypatch, pl
     set_reference(fresh.mods[0], original)
     store.save(fresh)
     app.show_catalog(store.load())
-    report, confirm = Mock(), Mock(return_value=keep_entered)
-    monkeypatch.setattr(app, "show_report", report)
+    confirm = Mock(return_value=keep_entered)
     monkeypatch.setattr(gui2, "askyesno", confirm)
     checked = []
+    interpreter = Tcl()
 
-    def conflict():
-        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
-        dialog.values["File or version ID"].set("10")
-        fresh = store.load()
-        fresh.mods[0].side = Side.SERVER
-        set_reference(fresh.mods[0], concurrent)
-        store.save(fresh)
-        dialog.ok()
+    def submit(dialog, parent, title):
+        # Exercise the real form lifecycle without opening a window for each reference combination.
+        dialog.initial_focus = None
+        dialog.values = {name: StringVar(interpreter, dialog.initial_values.get(name, value)) for name, value in dialog.fields.items()}
+        if not checked:
+            dialog.values["Project ID"].set(entered_ids[0])
+            dialog.values["File or version ID"].set(entered_ids[1])
+            fresh = store.load()
+            fresh.mods[0].side = Side.SERVER
+            set_reference(fresh.mods[0], concurrent)
+            store.save(fresh)
+        else:
+            restored = {name: var.get().strip() for name, var in dialog.values.items()}
+            if platform == "curseforge":
+                restored = {name: str(int(value)) for name, value in restored.items()}
+            assert restored == entered
+            if concurrent_change == "cancel":
+                dialog.cancel()
+                checked.append("cancelled")
+                return
+            if concurrent_change == "reference" and not keep_entered:
+                assert not dialog.validate() and dialog.result is None
+                assert getattr(store.load().mods[0].get_version("2").platform_files, platform) == getattr(
+                    app.data.assets.mods[0].get_version("2").platform_files, platform
+                )
+                for name, value in concurrent.items():
+                    dialog.values[name].set(value)
+        assert dialog.validate()
+        dialog.apply()
+        dialog.cancel()
+        checked.append("submitted")
 
-    def retry():
-        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
-        assert {name: var.get() for name, var in dialog.values.items()} == entered
-        dialog.ok()
-        if concurrent_change == "reference" and not keep_entered:
-            assert dialog.winfo_exists() and dialog.result is None
-            for name, value in concurrent.items():
-                dialog.values[name].set(value)
-            dialog.ok()
-        checked.append("retried")
+    monkeypatch.setattr(gui2.Dialog, "__init__", submit)
+    monkeypatch.setattr(gui2.Dialog, "cancel", lambda *args: None)
 
     async def edit():
-        app.after(100, conflict)
-        app.start("Set mirror", lambda: app.mirror(platform, target=("example", "2")))
-        await app.active_task
-        assert "changed on disk" in report.call_args.args[1][0][1]
-        app.start("Reload releases", app.reload_releases)
-        await app.active_task
-        app.after(100, retry)
-        app.start("Set mirror", lambda: app.mirror(platform, target=("example", "2")))
-        await app.active_task
+        await GUI2.perform(app, "Set mirror", GUI2.mirror(app, platform, target=("example", "2")))
+        app.task_state.set.assert_called_with("Failed · Set mirror")
+        assert "changed on disk" in app.show_report.call_args.args[1][0][1]
+        assert app.form_attempt is None and len(app.form_drafts) == 1
+        retained = {key: values.copy() for key, values in app.form_drafts.items()}
+        assert {name: value for name, (_, value) in next(iter(retained.values())).items()} == entered
 
-    timer = app.after(5000, lambda: [child.destroy() for child in app.winfo_children() if isinstance(child, gui2.Form)])
-    try:
-        asyncio.run(edit())
-    finally:
-        app.after_cancel(timer)
-    assert checked == ["retried"] and not app.form_drafts
+        await GUI2.perform(app, "Reload releases", GUI2.reload_releases(app))
+        app.task_state.set.assert_called_with("Finished · Reload releases")
+        assert app.data.assets.mods[0].side == Side.SERVER
+        assert app.form_attempt is None and app.form_drafts == retained
+
+        await GUI2.perform(app, "Set mirror", GUI2.mirror(app, platform, target=("example", "2")))
+        outcome = "Cancelled" if concurrent_change == "cancel" else "Finished"
+        app.task_state.set.assert_called_with(f"{outcome} · Set mirror")
+        assert app.form_attempt is None and not app.form_drafts
+        assert app.show_report.call_count == 1
+
+    asyncio.run(edit())
+    assert checked == ["submitted", "cancelled" if concurrent_change == "cancel" else "submitted"]
     saved = store.load().mods[0]
-    expected = concurrent if concurrent_change == "reference" and not keep_entered else entered
+    expected = concurrent if concurrent_change == "cancel" or concurrent_change == "reference" and not keep_entered else entered
     reference = getattr(saved.get_version("2").platform_files, platform)
     assert str(reference.project_id) == expected["Project ID"]
     assert str(reference.file_id if platform == "curseforge" else reference.version_id) == expected["File or version ID"]
@@ -1767,6 +1803,38 @@ def test_mirror_retry_keeps_reference_fields_together(workspace, monkeypatch, pl
     if confirm.called:
         assert "This reference changed" in confirm.call_args.args[1]
         assert confirm.call_args.kwargs["default"] == "no"
+
+
+def test_mirror_form_submits_to_the_catalog(workspace):
+    app = workspace
+    store = app.data.asset_service.store
+    fresh = store.load()
+    fresh.mods[0].get_version("2").origin = ExternalOrigin(type="external", download_url="https://example.test/mod.jar")
+    store.save(fresh)
+    app.show_catalog(store.load())
+    completed = []
+
+    def submit():
+        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
+        dialog.values["Project ID"].set(" 007 ")
+        dialog.values["File or version ID"].set("0010")
+        dialog.ok()
+        assert not dialog.winfo_exists()
+        completed.append(True)
+
+    async def edit():
+        app.after(100, submit)
+        app.start("Set mirror", lambda: app.mirror("curseforge", target=("example", "2")))
+        await app.active_task
+
+    timer = app.after(5000, lambda: [child.destroy() for child in app.winfo_children() if isinstance(child, gui2.Form)])
+    try:
+        asyncio.run(edit())
+    finally:
+        app.after_cancel(timer)
+    assert completed == [True] and not app.form_drafts
+    reference = store.load().mods[0].get_version("2").platform_files.curseforge
+    assert reference is not None and (reference.project_id, reference.file_id) == (7, 10)
 
 
 @pytest.mark.parametrize("cancel", [False, True])
