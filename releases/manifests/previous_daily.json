@@ -1,7 +1,7 @@
 {
   "version": "previous_daily",
   "last_version": "previous_daily",
-  "last_updated": "2026-12-28T11:41:26.656184+00:00",
+  "last_updated": "2026-12-29T11:10:28.099404+00:00",
   "config": "2.10.0-nightly-2026-12-27",
   "github_mods": {
     "AdventureBackpack2": {
@@ -97,7 +97,7 @@
       "side": "BOTH"
     },
     "Chisel": {
-      "version": "2.18.7-GTNH",
+      "version": "2.18.8-GTNH",
       "side": "BOTH"
     },
     "ChiselTones": {
@@ -181,7 +181,7 @@
       "side": "BOTH"
     },
     "ForgeMultipart": {
-      "version": "2.0.3",
+      "version": "2.1.0",
       "side": "BOTH"
     },
     "Gadomancy": {
@@ -201,7 +201,7 @@
       "side": "BOTH"
     },
     "GT5-Unofficial": {
-      "version": "5.09.55.112",
+      "version": "5.09.55.114",
       "side": "BOTH"
     },
     "GTNH-TC-Wands": {
@@ -209,11 +209,11 @@
       "side": "BOTH"
     },
     "GTNHLib": {
-      "version": "0.12.27",
+      "version": "0.12.28",
       "side": "BOTH"
     },
     "Hardcore-Ender-Expansion": {
-      "version": "1.14.11-GTNH",
+      "version": "1.14.12-GTNH",
       "side": "BOTH"
     },
     "harvestcraft": {
@@ -265,11 +265,11 @@
       "side": "BOTH"
     },
     "LittleTiles": {
-      "version": "1.7.16",
+      "version": "1.7.17",
       "side": "BOTH"
     },
     "LogisticsPipes": {
-      "version": "1.6.3-GTNH",
+      "version": "1.6.4-GTNH",
       "side": "BOTH"
     },
     "LootGames": {
@@ -333,7 +333,7 @@
       "side": "BOTH"
     },
     "NotEnoughItems": {
-      "version": "2.9.42-GTNH",
+      "version": "2.9.43-GTNH",
       "side": "BOTH"
     },
     "Nuclear-Control": {
@@ -485,7 +485,7 @@
       "side": "BOTH"
     },
     "ThaumicTinkerer": {
-      "version": "2.13.8",
+      "version": "2.13.9",
       "side": "BOTH"
     },
     "TiC-Tooltips": {
@@ -605,7 +605,7 @@
       "side": "BOTH"
     },
     "Controlling": {
-      "version": "2.2.6",
+      "version": "2.2.7",
       "side": "CLIENT"
     },
     "BuildCraftOilTweak": {
@@ -697,7 +697,7 @@
       "side": "BOTH"
     },
     "MatterManipulator": {
-      "version": "0.2.14-GTNH",
+      "version": "0.2.15-GTNH",
       "side": "BOTH"
     },
     "Darkerer": {
@@ -809,7 +809,7 @@
       "side": "BOTH"
     },
     "ModularUI2": {
-      "version": "2.4.9-1.7.10",
+      "version": "2.4.10-1.7.10",
       "side": "BOTH"
     },
     "Navigator": {
@@ -829,7 +829,7 @@
       "side": "BOTH"
     },
     "Applied-Energistics-2-NH": {
-      "version": "1.0.37",
+      "version": "1.0.38",
       "side": "BOTH"
     },
     "Dashboard": {
