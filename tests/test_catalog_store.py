@@ -439,6 +439,7 @@ def test_individual_refresh_cannot_leak_into_another_mod_edit(split, monkeypatch
 
 @pytest.mark.parametrize("timing", ["hash first", "refresh first", "before adoption", "origin changed", "save failed"])
 def test_individual_refresh_preserves_concurrent_download_hashes(split, monkeypatch, jar_bytes, timing):
+    monkeypatch.setattr("daxxl.services.artifact_service.get_github_token", lambda: "test-token")
     _, legacy, _ = split
     root = legacy.parent / "v2"
     v1_to_v2(legacy, root)
@@ -663,6 +664,7 @@ def test_translation_refresh_adopts_only_saved_candidates(split, monkeypatch, sc
 
 
 def test_config_refresh_preserves_history_and_failed_writes(split, monkeypatch, jar_bytes):
+    monkeypatch.setattr("daxxl.services.artifact_service.get_github_token", lambda: "test-token")
     _, root, _ = split
     monkeypatch.setattr(asset_service, "ROOT_DIR", root)
     github = Mock(spec=GitHubClient)

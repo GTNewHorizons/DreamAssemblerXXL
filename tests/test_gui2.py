@@ -1079,6 +1079,7 @@ def test_individual_refresh_links_saved_tags_and_errors_to_displayed_records(ref
 
 @pytest.mark.parametrize(("scope", "repository_missing"), [("catalog", False), ("config", False), ("catalog", True), ("config", True), ("translations", True)])
 def test_refresh_reports_auxiliary_asset_availability(refresh_host, monkeypatch, scope, repository_missing):
+    monkeypatch.setattr("daxxl.services.github_client.get_github_token", lambda: "test-token")
     app = refresh_host
     store = app.data.asset_service.store
     monkeypatch.setattr(asset_service, "ROOT_DIR", store.directory.parent)
