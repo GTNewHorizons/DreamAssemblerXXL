@@ -1,5 +1,5 @@
 {
-  "latest_version": "2.10.0-nightly-2026-12-23",
+  "latest_version": "2.10.0-nightly-2026-12-27",
   "name": "GT-New-Horizons-Modpack",
   "needs_attention": false,
   "repo_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack",
@@ -8794,6 +8794,36 @@
       "prerelease": false,
       "tagged_at": "2026-12-23T08:12:01+00:00",
       "version_tag": "2.10.0-nightly-2026-12-23"
+    },
+    {
+      "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-25/2.10.0-nightly-2026-12-25.zip",
+      "changelog": "",
+      "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/940237842",
+      "extra_assets": [],
+      "filename": "2.10.0-nightly-2026-12-25.zip",
+      "prerelease": false,
+      "tagged_at": "2026-12-25T11:24:12+00:00",
+      "version_tag": "2.10.0-nightly-2026-12-25"
+    },
+    {
+      "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-26/2.10.0-nightly-2026-12-26.zip",
+      "changelog": "",
+      "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/947730438",
+      "extra_assets": [],
+      "filename": "2.10.0-nightly-2026-12-26.zip",
+      "prerelease": false,
+      "tagged_at": "2026-12-26T17:33:20+00:00",
+      "version_tag": "2.10.0-nightly-2026-12-26"
+    },
+    {
+      "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-27/2.10.0-nightly-2026-12-27.zip",
+      "changelog": "",
+      "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/953715944",
+      "extra_assets": [],
+      "filename": "2.10.0-nightly-2026-12-27.zip",
+      "prerelease": false,
+      "tagged_at": "2026-12-27T18:17:02+00:00",
+      "version_tag": "2.10.0-nightly-2026-12-27"
     }
   ]
 }
