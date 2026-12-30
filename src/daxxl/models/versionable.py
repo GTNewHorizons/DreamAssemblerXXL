@@ -68,13 +68,7 @@ class Versionable(BaseModel):
         return None
 
     def get_version_idx(self, version: str) -> int | None:
-        comparable = LegacyVersion(version)
-        i = bisect.bisect_left(self.versions, comparable, key=version_sort_key)
-        while i < len(self.versions) and version_sort_key(self.versions[i]) == comparable:
-            if self.versions[i].version_tag == version:
-                return i
-            i += 1
-        return None
+        return next((i for i, candidate in enumerate(self.versions) if candidate.version_tag == version), None)
 
     def has_version(self, version: str) -> bool:
         return self.get_version_idx(version) is not None

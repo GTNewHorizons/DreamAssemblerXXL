@@ -18,9 +18,11 @@ from httpx import AsyncClient, HTTPError
 from daxxl.app_context import AppContext
 from daxxl.assembler.assembler_controller import write_release_changelog
 from daxxl.assembler.platforms.technic import TechnicAssembler
-from daxxl.defs import RELEASE_DIR, RELEASE_TECHNIC_DIR, Archive, DevRelease, Side, technic_archive_name
+from daxxl.defs import RELEASE_DIR, RELEASE_TECHNIC_DIR, DevRelease, Side, technic_archive_name
 from daxxl.exceptions import InvalidReleaseException, RepoNotFoundException
+from daxxl.gui.choice_dialog import search_choice
 from daxxl.gui.version_inspector import PLATFORMS, VersionInspector, follow_scroll_focus, protect_closed_selector
+from daxxl.gui.widgets import heading_font, set_scrollbar
 from daxxl.gui.workspace import PREPARE_CACHE_LABEL, PRESETS, TARGETS, ReleaseDraft, missing_platform_file, run_build, saved_release, target_label
 from daxxl.models.artifact import CurseForgeFile, ExternalMirror, GitHubTracking, ModrinthFileReference, Platform
 from daxxl.models.available_assets import AvailableAssets
@@ -37,7 +39,6 @@ from daxxl.services.update_orchestrator import AssetUpdateError, AssetUpdateFail
 
 SIDES = tuple(side.value for side in Side)
 WORKFLOWS = "https://github.com/GTNewHorizons/DreamAssemblerXXL/actions/workflows"
-PREPARE_TECHNIC_LABEL = "Prepare Technic ZIP"
 RELEASE_CHANNELS: dict[str, str] = {name: channel.value for channel in DevRelease for name in (channel.value, f"previous_{channel.value}")}
 
 
@@ -50,6 +51,12 @@ class Form(Dialog):
         *,
         validators: Mapping[str, Callable[[str], object]] | None = None,
         validate_values: Callable[[dict[str, str]], object] | None = None,
+        submit: str = "OK",
+        cancel: str = "Cancel",
+        message: str = "",
+        initial: dict[str, str | bool] | None = None,
+        draft_key: str | None = None,
+        merge_fields: bool = True,
     ) -> None:
         self.fields = fields
         self.validators = validators or {}
@@ -59,27 +66,52 @@ class Form(Dialog):
         self.checks: dict[str, BooleanVar] = {}
         self.checked: set[str] = set()
         self.result: dict[str, str] | None = None
+        self.submit_label, self.cancel_label, self.message = submit, cancel, message
+        self.initial_values = initial if initial is not None else {}
+        self.merge_fields = merge_fields
+        self.defaults = {name: value[0] if isinstance(value, tuple) else value for name, value in fields.items()}
+        self.originals = self.defaults.copy()
+        self.conflicts: dict[str, str | bool] = {}
+        self.form_key = draft_key or title, tuple(fields)
+        self.attempt = getattr(parent, "form_attempt", None)
+        if self.attempt is not None:
+            retained = self.attempt.get(self.form_key, getattr(parent, "form_drafts", {}).get(self.form_key, {}))
+            values = {name: value for name, (_, value) in retained.items()}
+            self.originals.update({name: original for name, (original, _) in retained.items()})
+            if merge_fields:
+                self.conflicts = {name: self.defaults[name] for name, (original, value) in retained.items() if self.defaults[name] not in (original, value)}
+            elif retained and self.defaults not in (self.originals, values):
+                self.conflicts = self.defaults.copy()
+            self.initial_values.update(values | self.initial_values)
+        self.return_focus = parent.focus_get()
         super().__init__(parent, title)
 
     def body(self, master):
         inputs = []
-        for i, (name, initial) in enumerate(self.fields.items()):
+        master.columnconfigure(1, weight=1)
+        if self.message:
+            ttk.Label(master, text=self.message, wraplength=520).grid(row=0, column=0, columnspan=3, sticky="w", pady=(0, 8))
+        for i, (name, initial) in enumerate(self.fields.items(), start=int(bool(self.message))):
             if isinstance(initial, bool):
-                check = self.checks[name] = BooleanVar(master, initial)
+                check = self.checks[name] = BooleanVar(master, cast(bool, self.initial_values.get(name, initial)))
                 widget = ttk.Checkbutton(master, text=name, variable=check)
                 widget.grid(row=i, column=1, sticky="w", pady=4)
                 inputs.append(widget)
                 continue
             ttk.Label(master, text=name).grid(row=i, column=0, sticky="w", padx=(4, 12), pady=4)
-            var = self.values[name] = StringVar(master, initial if isinstance(initial, str) else initial[0])
+            var = self.values[name] = StringVar(master, cast(str, self.initial_values.get(name, initial if isinstance(initial, str) else initial[0])))
             widget = (
                 ttk.Entry(master, textvariable=var, width=44)
                 if isinstance(initial, str)
-                else ttk.Combobox(master, textvariable=var, values=initial, state="readonly", width=41)
+                else ttk.Combobox(master, textvariable=var, values=initial, state="readonly", width=min(41, max(12, *(len(value) for value in initial))))
             )
             if isinstance(widget, ttk.Combobox):
                 protect_closed_selector(widget)
-            widget.grid(row=i, column=1, sticky="ew", pady=4)
+            widget.grid(row=i, column=1, sticky="ew" if isinstance(initial, str) or len(initial) > 20 else "w", pady=4)
+            if isinstance(widget, ttk.Combobox) and len(initial) > 20:
+                find = ttk.Button(master, text="Find…", command=lambda widget=widget, name=name: search_choice(widget, f"{self.title()} · {name}"))
+                find.grid(row=i, column=2, padx=(6, 0))
+                find.bind("<Return>", self.invoke_focused_button)
             self.inputs[name] = widget
             inputs.append(widget)
         return inputs[0]
@@ -99,11 +131,23 @@ class Form(Dialog):
             except ValueError as error:
                 showerror("Invalid values", str(error), parent=self)
                 return False
+        values = {name: var.get() for name, var in (self.values | self.checks).items()}
+        conflicts = [f"{name}: current {current!r} → entered {values[name]!r}" for name, current in self.conflicts.items() if values[name] != current]
+        if conflicts and not askyesno(
+            "Resolve changed values",
+            ("These fields" if self.merge_fields else "This reference")
+            + " changed since your previous attempt. Replace the current values with your entries?\n\n"
+            + "\n".join(conflicts),
+            parent=self,
+            default="no",
+        ):
+            return False
+        self.originals = self.defaults.copy()
         return True
 
     def buttonbox(self) -> None:
         buttons = ttk.Frame(self, padding=6)
-        for label, command in (("OK", self.ok), ("Cancel", self.cancel)):
+        for label, command in ((self.submit_label, self.ok), (self.cancel_label, self.cancel)):
             button = ttk.Button(buttons, text=label, command=command)
             button.pack(side="left", padx=4)
             button.bind("<Return>", self.invoke_focused_button)
@@ -120,15 +164,29 @@ class Form(Dialog):
         self.result = {name: var.get() if isinstance(self.fields[name], tuple) else var.get().strip() for name, var in self.values.items()}
         self.checked = {name for name, var in self.checks.items() if var.get()}
 
+    def cancel(self, event=None) -> None:
+        self.initial_values.update({name: var.get() for name, var in self.values.items()})
+        self.initial_values.update({name: var.get() for name, var in self.checks.items()})
+        if self.attempt is not None:
+            retained = {name: (self.originals[name], value) for name, value in self.initial_values.items() if value != self.originals[name]}
+            if not self.merge_fields and retained:
+                retained = {name: (self.originals[name], value) for name, value in self.initial_values.items()}
+            self.attempt[self.form_key] = retained
+        super().cancel(event)
+        if self.return_focus is not None and self.return_focus.winfo_exists():
+            self.return_focus.focus_set()
+
 
 def text_view(parent: ttk.Frame | Toplevel, height: int = 10, width: int = 80) -> Text:
     frame = ttk.Frame(parent)
     frame.pack(fill="both", expand=True)
-    text = Text(frame, height=height, width=width, wrap="word", relief="flat", padx=8, pady=8, state="disabled", takefocus=True)
+    frame.columnconfigure(0, weight=1)
+    frame.rowconfigure(0, weight=1)
+    text = Text(frame, height=height, width=width, wrap="word", font="TkTextFont", relief="flat", padx=8, pady=8, state="disabled", takefocus=True)
     scroll = ttk.Scrollbar(frame, orient="vertical", command=text.yview)
-    text.configure(yscrollcommand=scroll.set)
-    scroll.pack(side="right", fill="y")
-    text.pack(side="left", fill="both", expand=True)
+    text.configure(yscrollcommand=lambda first, last: set_scrollbar(scroll, first, last))
+    scroll.grid(row=0, column=1, sticky="ns")
+    text.grid(row=0, column=0, sticky="nsew")
 
     def traverse(event) -> str:
         target = text.tk_focusPrev() if event.state & 1 or event.keysym == "ISO_Left_Tab" else text.tk_focusNext()
@@ -157,15 +215,9 @@ def table(parent: ttk.Frame | ttk.LabelFrame, headings: tuple[str, ...], *, heig
     frame.rowconfigure(0, weight=1)
     style = ttk.Style(frame)
     tree_style = "Workspace.Treeview"
-
-    def size_rows(_) -> None:
-        height = nametofont("TkDefaultFont", root=parent).metrics("linespace") + 4
-        if int(style.lookup(tree_style, "rowheight") or 0) != height:
-            style.configure(tree_style, rowheight=height)
-
-    size_rows(None)
+    font = nametofont("TkDefaultFont", root=parent)
+    style.configure(tree_style, rowheight=font.metrics("linespace") + 6)
     tree = ttk.Treeview(frame, columns=headings, show="headings", selectmode="browse", height=height, style=tree_style)
-    tree.bind("<Configure>", size_rows)
 
     def navigate(event) -> str | None:
         rows = tree.get_children()
@@ -181,33 +233,43 @@ def table(parent: ttk.Frame | ttk.LabelFrame, headings: tuple[str, ...], *, heig
         tree.bind(f"<{key}>", navigate)
     for name in headings:
         tree.heading(name, text=name)
-        tree.column(name, width=195 if name == headings[0] else 95, minwidth=60)
+        minimum = font.measure(name) + 24
+        tree.column(name, width=max(minimum, font.measure("0" * (25 if name == headings[0] else 14))), minwidth=minimum)
     vertical = ttk.Scrollbar(frame, orient="vertical", command=tree.yview)
     horizontal = ttk.Scrollbar(frame, orient="horizontal", command=tree.xview)
-    tree.configure(yscrollcommand=vertical.set, xscrollcommand=horizontal.set)
+    tree.configure(
+        yscrollcommand=lambda first, last: set_scrollbar(vertical, first, last), xscrollcommand=lambda first, last: set_scrollbar(horizontal, first, last)
+    )
     tree.grid(row=0, column=0, sticky="nsew")
     vertical.grid(row=0, column=1, sticky="ns")
     horizontal.grid(row=1, column=0, sticky="ew")
     return tree
 
 
-class PackRules(Dialog):
+class FileExclusions(Dialog):
     scopes: dict[str, tuple[Side, str | None]] = {
         f"{side.value.title()} · {label}": (side, java)
         for side in (Side.CLIENT, Side.SERVER)
         for java, label in ((None, "all Java versions"), ("java8", "Java 8 only"), ("java9", "Java 17-26 only"))
     }
 
-    def __init__(self, parent: Tk, pack: GTNHModpack) -> None:
+    def __init__(self, parent: Tk, pack: GTNHModpack, *, scope: str = "", path: str = "", message: str = "", remove: bool = False) -> None:
         self.mod_pack = pack
+        self.initial_scope, self.initial_path, self.message = scope, path, message
+        self.initial_remove = remove
         self.result: tuple[Side, str | None, str, bool] | None = None
-        super().__init__(parent, "Pack Rules · separate from the release")
+        super().__init__(parent, "File exclusions")
 
     def body(self, master):
-        ttk.Label(master, text="Rules apply to every release. Common and Java-specific exclusions are combined.").pack(anchor="w")
+        ttk.Label(
+            master,
+            text="Exclusions apply to every release. Add/Remove saves immediately; Close keeps saved exclusions.\n"
+            "Common and Java-specific exclusions are combined.",
+            wraplength=560,
+        ).pack(anchor="w")
         self.scope = ttk.Combobox(master, values=tuple(self.scopes), state="readonly", width=38)
         protect_closed_selector(self.scope)
-        self.scope.current(0)
+        self.scope.set(self.initial_scope or next(iter(self.scopes)))
         self.scope.pack(anchor="w", pady=6)
         self.paths = table(master, ("Excluded path",), height=10)
         self.paths.column("Excluded path", width=560)
@@ -215,9 +277,16 @@ class PackRules(Dialog):
         self.show_paths()
         ttk.Label(master, text="New exclusion path").pack(anchor="w", pady=(8, 0))
         self.path = ttk.Entry(master)
+        if not self.initial_remove:
+            self.path.insert(0, self.initial_path)
         self.path.pack(fill="x")
-        self.path.bind("<Return>", lambda _: self.choose(False))
-        return self.scope
+        self.path.bind("<Return>", self.add_path)
+        ttk.Label(master, text=self.message, wraplength=560).pack(anchor="w", pady=4)
+        return self.path if self.message else self.scope
+
+    def add_path(self, _) -> str:
+        self.choose(False)
+        return "break"
 
     def show_paths(self) -> None:
         self.paths.delete(*self.paths.get_children())
@@ -236,13 +305,22 @@ class PackRules(Dialog):
                 self.remove_button = button
                 button.state(["disabled"])
         self.paths.bind("<<TreeviewSelect>>", lambda _: self.remove_button.state(["!disabled"] if self.paths.selection() else ["disabled"]))
+        if self.initial_remove:
+            for row in self.paths.get_children():
+                if self.paths.set(row, "Excluded path") == self.initial_path:
+                    self.paths.selection_set(row)
+                    self.paths.focus(row)
+                    self.paths.see(row)
+                    self.remove_button.state(["!disabled"])
+                    self.initial_focus = self.remove_button
+                    break
         self.bind("<Escape>", self.cancel)
 
     def choose(self, remove: bool) -> None:
         selected = self.paths.selection()
         path = self.paths.set(selected[0], "Excluded path") if remove and selected else "" if remove else self.path.get().strip()
         if not path:
-            showerror("Pack Rules", "Select an exclusion to remove" if remove else "Enter an exclusion path", parent=self)
+            showerror("File exclusions", "Select an exclusion to remove" if remove else "Enter an exclusion path", parent=self)
             return
         side, java = self.scopes[self.scope.get()]
         self.result = side, java, path, remove
@@ -271,12 +349,14 @@ def wrap_controls(parent: ttk.Frame) -> None:
 
 
 def scrollable_panel(parent: ttk.Frame) -> ttk.Frame:
+    parent.columnconfigure(0, weight=1)
+    parent.rowconfigure(0, weight=1)
     background = ttk.Style(parent).lookup("TFrame", "background")
     canvas = Canvas(parent, highlightthickness=0, background=background)
     scroll = ttk.Scrollbar(parent, orient="vertical", command=canvas.yview)
-    canvas.configure(yscrollcommand=scroll.set)
-    scroll.pack(side="right", fill="y")
-    canvas.pack(side="left", fill="both", expand=True)
+    canvas.configure(yscrollcommand=lambda first, last: set_scrollbar(scroll, first, last))
+    scroll.grid(row=0, column=1, sticky="ns")
+    canvas.grid(row=0, column=0, sticky="nsew")
     content = ttk.Frame(canvas)
     content.columnconfigure(0, weight=1)
     panel = ttk.Frame(content)
@@ -309,14 +389,24 @@ class GUI2(Tk):
         self.closing = False
         self.mutating: list[ttk.Widget] = []
         self.log: list[str] = []
-        self.build_rows: dict[str, Path | tuple[str, str]] = {}
+        self.log_window: Toplevel | None = None
+        self.log_text: Text | None = None
+        self.log_follow = BooleanVar(self, True)
+        self.task_state = StringVar(self, "Idle")
+        self.task_outcome = "Finished"
+        self.form_drafts: dict[tuple[str, tuple[str, ...]], dict[str, tuple[str | bool, str | bool]]] = {}
+        self.form_attempt: dict[tuple[str, tuple[str, ...]], dict[str, tuple[str | bool, str | bool]]] | None = None
+        self.build_rows: dict[str, Path | tuple[str, str] | str] = {}
         self.build_release: str | None = None
         self.catalog_sort = ("Mod", False)
         self.inspected_mod: str | None = None
         self.requested_version: tuple[str, str] | None = None
         self.banner = StringVar(self, "No release loaded")
         self.status = StringVar(self, "Starting…")
-        ttk.Label(self, textvariable=self.banner, font=("TkDefaultFont", 15, "bold"), padding=(14, 12)).pack(anchor="w")
+        self.heading_font = heading_font(self)
+        banner = ttk.Label(self, textvariable=self.banner, font=self.heading_font, padding=(12, 8))
+        banner.pack(fill="x")
+        banner.bind("<Configure>", lambda event: banner.configure(wraplength=event.width - 24))
         self.tabs = ttk.Notebook(self)
         self.tabs.pack(fill="both", expand=True, padx=12)
         self.catalog_tab, self.release_tab, self.build_tab = (ttk.Frame(self.tabs, padding=10) for _ in range(3))
@@ -329,8 +419,10 @@ class GUI2(Tk):
         self.tabs.bind("<<NotebookTabChanged>>", lambda _: self.update_actions())
         footer = ttk.Frame(self, padding=12)
         footer.pack(side="bottom", fill="x", before=self.tabs)
-        ttk.Button(footer, text="Task log", command=lambda: self.show_report("Task log", [(None, "\n".join(self.log))])).pack(side="right")
-        ttk.Label(footer, textvariable=self.status, wraplength=690).pack(side="left", fill="x", expand=True)
+        ttk.Button(footer, text="Task log", command=self.show_task_log).pack(side="right")
+        status = ttk.Label(footer, textvariable=self.status)
+        status.pack(side="left", fill="x", expand=True)
+        status.bind("<Configure>", lambda event: status.configure(wraplength=event.width))
         self.bind("<Control-f>", self.search_focus)
         self.bind("<Control-s>", lambda _: self.release_commands["Save"].invoke())
         self.protocol("WM_DELETE_WINDOW", lambda: self.start("Close", self.close))
@@ -378,45 +470,157 @@ class GUI2(Tk):
         self.log.append(text)
         if not background or self.active_task is None:
             self.status.set(text.partition("\n")[0][:180])
+        if self.log_text is not None and self.log_text.winfo_exists():
+            widget = self.log_text
+            follow = self.log_follow.get() and widget.yview()[1] >= 0.999
+            widget.configure(state="normal")
+            widget.insert("end", ("\n" if widget.index("end-1c") != "1.0" else "") + text)
+            widget.configure(state="disabled")
+            if follow:
+                widget.see("end")
 
     async def perform(self, title: str, operation: Awaitable[str | None], *, exclusive: bool = True) -> None:
+        if exclusive:
+            self.form_attempt = {}
+            self.task_outcome = "Finished"
+            self.task_state.set(f"Running · {title}")
         self.note(f"{title}…", background=not exclusive)
         try:
             result = await operation
+            if exclusive:
+                completed = {key[0] for key in self.form_attempt or {}}
+                # Clear skipped steps too when their workflow finishes or is abandoned.
+                for key in list(self.form_drafts):
+                    if key[0] in completed:
+                        self.form_drafts.pop(key)
             if not self.closing:
+                if exclusive:
+                    self.task_state.set(f"{self.task_outcome if result else 'Cancelled'} · {title}")
                 self.note(result or f"{title} cancelled", background=not exclusive)
         except Exception as error:
             message = str(error).strip() or type(error).__name__
+            if exclusive:
+                self.task_state.set(f"Failed · {title}")
+            if exclusive and self.form_attempt:
+                self.form_drafts.update(self.form_attempt)
+                message += "\nEntered values are kept for this session. Run the same action again to correct them or retry."
             self.note(f"{title} failed: {message}", background=not exclusive)
             self.show_report(f"{title} failed", [(None, message)])
         finally:
             if exclusive:
+                self.form_attempt = None
                 self.active_task = None
             if exclusive and not self.closing:
                 self.update_actions()
 
-    def show_report(self, title: str, rows: list[tuple[tuple[str, str | None] | None, str]]) -> None:
+    def report_window(self, title: str, *, focus: bool = True) -> tuple[Toplevel, ttk.Frame]:
+        previous = self.focus_get()
         window = Toplevel(self)
         window.title(title)
         window.geometry("840x480")
         body = ttk.Frame(window, padding=10)
         body.pack(fill="both", expand=True)
-        text = text_view(body)
-        show_text(text, "\n".join(message for _, message in rows) or "No changes")
+
+        def close(_=None) -> str:
+            focused = window.focus_get()
+            return_focus = focused is not None and focused.winfo_toplevel() is window
+            window.destroy()
+            if return_focus and previous is not None and previous.winfo_exists():
+                previous.focus_set()
+            return "break"
+
+        window.bind("<Escape>", close)
+        window.protocol("WM_DELETE_WINDOW", close)
+        if not focus and previous is not None:
+            window.after_idle(lambda: previous.focus_set() if previous.winfo_exists() else None)
+        return window, body
+
+    def show_task_log(self) -> None:
+        if self.log_window is not None and self.log_window.winfo_exists():
+            self.log_window.deiconify()
+            self.log_window.lift()
+            if self.log_text is not None:
+                self.log_text.focus_set()
+            return
+        window, body = self.report_window("Task log")
+        self.log_window = window
+        state = ttk.Label(body, textvariable=self.task_state)
+        state.pack(fill="x", pady=(0, 6))
+        state.bind("<Configure>", lambda event: state.configure(wraplength=event.width))
         buttons = ttk.Frame(body, padding=(0, 8))
-        buttons.pack(fill="x")
-        ttk.Button(buttons, text="Copy", command=lambda: self.copy(text.get("1.0", "end-1c"))).pack(side="left")
+        buttons.pack(side="bottom", fill="x")
+        text = self.log_text = text_view(body)
+        show_text(text, "\n".join(self.log))
+        ttk.Checkbutton(buttons, text="Follow new messages", variable=self.log_follow, command=lambda: text.see("end") if self.log_follow.get() else None).pack(
+            side="left"
+        )
+        ttk.Button(buttons, text="Copy all", command=lambda: self.copy(text.get("1.0", "end-1c"))).pack(side="left", padx=8)
+        ttk.Button(buttons, text="Close", command=lambda: window.event_generate("<Escape>")).pack(side="right")
+        text.focus_set()
+        if self.log_follow.get():
+            window.after_idle(lambda: text.see("end"))
+
+    def show_report(self, title: str, rows: list[tuple[tuple[str, str | None] | None, str]], *, focus: bool = True) -> None:
+        window, body = self.report_window(title, focus=focus)
+        buttons = ttk.Frame(body, padding=(0, 8))
+        buttons.pack(side="bottom", fill="x")
+        complete = "\n".join(message for _, message in rows) or "No changes"
+        ttk.Button(buttons, text="Copy all", command=lambda: self.copy(complete)).pack(side="left")
         mods = self.data.assets.mods_by_id() if self.context else {}
-        links = tuple(dict.fromkeys(ref for ref, _ in rows if ref is not None and ref[0] in mods))
-        if links:
-            labels = tuple(f"{mods[mod_id].name} · {tag}" if tag is not None else mods[mod_id].name for mod_id, tag in links)
-            navigation = ttk.Frame(body, padding=(0, 6))
-            navigation.pack(fill="x", before=buttons)
-            selected = ttk.Combobox(navigation, state="readonly", values=labels, width=1)
-            selected.current(0)
-            ttk.Button(navigation, text="Open mod", command=lambda: self.open_mod(*links[selected.current()])).pack(side="right")
-            selected.pack(side="left", fill="x", expand=True, padx=(0, 6))
-        ttk.Button(buttons, text="Close", command=window.destroy).pack(side="right")
+        if any(ref is not None for ref, _ in rows):
+            split = ttk.Panedwindow(body, orient="vertical")
+            split.pack(fill="both", expand=True)
+            listing, detail = ttk.Frame(split), ttk.Frame(split)
+            split.add(listing, weight=1)
+            split.add(detail, weight=1)
+            messages = table(listing, ("Record / tag", "Diagnostic"), height=5)
+            text = text_view(detail, height=6)
+            for index, (ref, message) in enumerate(rows):
+                name = (mods[ref[0]].name if ref[0] in mods else ref[0]) + (f" · {ref[1]}" if ref[1] else "") if ref else "General"
+                messages.insert("", "end", iid=str(index), values=(name, message.partition("\n")[0]))
+
+            def selected_ref():
+                return rows[int(messages.selection()[0])][0] if messages.selection() else None
+
+            def open_record() -> None:
+                ref = selected_ref()
+                if ref is not None and self.context and ref[0] in self.data.assets.mods_by_id():
+                    self.open_mod(*ref)
+                    window.lower(self)
+
+            open_mod = ttk.Button(buttons, text="Open selected mod", command=open_record)
+            open_mod.pack(side="left", padx=8)
+
+            def select(_) -> None:
+                if messages.selection():
+                    row = messages.selection()[0]
+                    ref, message = rows[int(row)]
+                    show_text(text, f"{messages.set(row, 'Record / tag')}\n\n{message}" if ref else message)
+                ref = selected_ref()
+                open_mod.state(["!disabled"] if ref is not None and ref[0] in mods else ["disabled"])
+
+            def activate(event) -> str:
+                row = messages.identify_row(event.y)
+                if row and messages.identify_region(event.x, event.y) in {"cell", "tree"}:
+                    messages.selection_set(row)
+                    select(None)
+                    open_record()
+                return "break"
+
+            messages.bind("<<TreeviewSelect>>", select)
+            messages.bind("<Return>", lambda _: open_record())
+            messages.bind("<Double-1>", activate)
+            messages.selection_set("0")
+            messages.focus("0")
+            select(None)
+            initial_focus = messages
+        else:
+            text = text_view(body)
+            show_text(text, complete)
+            initial_focus = text
+        ttk.Button(buttons, text="Close", command=lambda: window.event_generate("<Escape>")).pack(side="right")
+        if focus:
+            initial_focus.focus_set()
 
     def copy(self, text: str) -> None:
         self.clipboard_clear()
@@ -438,12 +642,17 @@ class GUI2(Tk):
                 self.open_release(latest.version)
         return "Workspace ready"
 
-    async def load_releases(self) -> None:
+    async def load_releases(self, *, switching: bool = False) -> None:
         context = self.data
+        loop = asyncio.get_running_loop()
 
         def snapshot():
             with context.asset_service.store._write_lock(), context.persistence.lock():
-                assets = context.asset_service.load_assets()
+                assets = context.assets
+                if not switching or assets._catalog_revision is None or assets._catalog_revision != context.asset_service.store._revisions():
+                    if switching:
+                        loop.call_soon_threadsafe(self.note, "Reloading catalog before opening the release…")
+                    assets = context.asset_service.load_assets()
                 current = context.persistence.load()
                 releases = {}
                 messages = []
@@ -463,8 +672,12 @@ class GUI2(Tk):
         self.data.mod_pack.client_exclusions = current.client_exclusions
         self.data.mod_pack.server_exclusions = current.server_exclusions
         self.releases = releases
-        self.show_catalog(assets)
-        self.release_choices()
+        if assets is not context.assets or self.catalog_error:
+            self.show_catalog(assets)
+        elif not switching:
+            self.render_draft()
+        if not switching:
+            self.release_choices()
         for message in messages:
             self.note(message)
 
@@ -493,7 +706,7 @@ class GUI2(Tk):
         panel = scrollable_panel(self.catalog_tab)
         toolbar = ttk.Frame(panel)
         toolbar.pack(fill="x")
-        ttk.Label(toolbar, text="Find a mod").pack(side="left", padx=(0, 5))
+        ttk.Label(toolbar, text="Find a mod (Ctrl+F)").pack(side="left", padx=(0, 5))
         self.query = StringVar(self)
         self.catalog_search = ttk.Entry(toolbar, textvariable=self.query, width=27)
         self.catalog_search.pack(side="left", padx=(0, 12))
@@ -748,13 +961,17 @@ class GUI2(Tk):
 
     @staticmethod
     def replace_rows(tree: ttk.Treeview, rows) -> None:
-        selection = tree.selection()
-        tree.delete(*tree.get_children())
-        for key, values in rows:
-            tree.insert("", "end", iid=key, values=values)
-        if selection and tree.exists(selection[0]):
-            tree.selection_set(selection[0])
-        elif items := tree.get_children():
+        remaining = set(tree.get_children())
+        for index, (key, values) in enumerate(rows):
+            if key in remaining:
+                tree.item(key, values=values)
+                tree.move(key, "", index)
+                remaining.remove(key)
+            else:
+                tree.insert("", index, iid=key, values=values)
+        if remaining:
+            tree.delete(*remaining)
+        if not tree.selection() and (items := tree.get_children()):
             tree.selection_set(items[0])
         tree.focus(next(iter(tree.selection()), ""))
         if tree.focus():
@@ -810,6 +1027,8 @@ class GUI2(Tk):
             f"Catalog settings · {mod.name}",
             fields,
             validators={"Tracked GitHub owner/repo (optional)": lambda repo: GitHubTracking(repo=repo) if repo else None},
+            submit="Save to catalog",
+            message="Saved immediately. Release Save and Discard Changes do not affect catalog settings.",
         )
         if values := form.result:
             candidate = mod.copy(deep=True)
@@ -821,7 +1040,7 @@ class GUI2(Tk):
             return f"Catalog settings saved for {mod.name}; release was not changed"
         return None
 
-    def manual_version(self, mod: GTNHModInfo) -> str | None:
+    def manual_version(self, mod: GTNHModInfo, *, cancel: str = "Cancel", draft_key: str | None = None) -> str | None:
         def required(value: str) -> None:
             if not value:
                 raise ValueError("Enter a value")
@@ -839,28 +1058,49 @@ class GUI2(Tk):
             if int(value) <= 0:
                 raise ValueError("Enter a positive integer")
 
-        values = Form(
-            self,
-            f"New version · {mod.name}",
-            {"Tag": "", "JAR filename": "", "Origin": ("External URL", "GitHub", "CurseForge", "Modrinth")},
-            validators={"Tag": tag, "JAR filename": filename},
-        ).result
-        if values is None:
-            return None
-        kind = values["Origin"]
-        fields = {
-            "External URL": {"Download URL": ""},
-            "GitHub": {"Owner/repo": "", "Asset ID": ""},
-            "CurseForge": {"Project ID": "", "File ID": ""},
-            "Modrinth": {"Project ID": "", "Version ID": ""},
-        }[kind]
-        validators = {
-            "External URL": {"Download URL": lambda value: declare_origin({"type": "external", "download_url": value})},
-            "GitHub": {"Owner/repo": lambda value: GitHubTracking(repo=value), "Asset ID": positive_id},
-            "CurseForge": {"Project ID": positive_id, "File ID": positive_id},
-            "Modrinth": {"Project ID": required, "Version ID": required},
-        }[kind]
-        if reference := Form(self, f"{kind} origin", fields, validators=validators).result:
+        entered: dict[str, str | bool] = {}
+        references: dict[str, dict[str, str | bool]] = {}
+        draft_key = draft_key or f"New version · {mod.name}"
+        while True:
+            values = Form(
+                self,
+                f"New version · {mod.name}",
+                {"Tag": "", "JAR filename": "", "Origin": ("External URL", "GitHub", "CurseForge", "Modrinth")},
+                validators={"Tag": tag, "JAR filename": filename},
+                submit="Next: origin",
+                cancel=cancel,
+                message="Declare a catalog JAR. The next step saves its origin; no release selection changes.",
+                initial=entered,
+                draft_key=draft_key,
+            ).result
+            if values is None:
+                return None
+            kind = values["Origin"]
+            fields = {
+                "External URL": {"Download URL": ""},
+                "GitHub": {"Owner/repo": "", "Asset ID": ""},
+                "CurseForge": {"Project ID": "", "File ID": ""},
+                "Modrinth": {"Project ID": "", "Version ID": ""},
+            }[kind]
+            validators = {
+                "External URL": {"Download URL": lambda value: declare_origin({"type": "external", "download_url": value})},
+                "GitHub": {"Owner/repo": lambda value: GitHubTracking(repo=value), "Asset ID": positive_id},
+                "CurseForge": {"Project ID": positive_id, "File ID": positive_id},
+                "Modrinth": {"Project ID": required, "Version ID": required},
+            }[kind]
+            reference = Form(
+                self,
+                f"{kind} origin · {mod.name} {values['Tag']}",
+                fields,
+                validators=validators,
+                submit="Save to catalog",
+                cancel="Back",
+                message="Saved immediately to the catalog. Back keeps the version and origin inputs.",
+                initial=references.setdefault(kind, {}),
+                draft_key=draft_key,
+            ).result
+            if reference is None:
+                continue
             match kind:
                 case "GitHub":
                     origin = declare_origin({"type": "github", "repo": reference["Owner/repo"], "asset_id": int(reference["Asset ID"])})
@@ -874,7 +1114,6 @@ class GUI2(Tk):
                     origin = declare_origin({"type": "external", "download_url": reference["Download URL"]})
             add_manual_version(mod, values["Tag"], values["JAR filename"], origin)
             return values["Tag"]
-        return None
 
     async def add_mod(self) -> str | None:
         def validate(values):
@@ -891,21 +1130,32 @@ class GUI2(Tk):
                 if self.data.assets.has_mod(name) or mod_id in self.data.assets.mods_by_id():
                     raise ValueError(f"Name or owner/repo: {name!r} conflicts with an existing catalog record (ID: {mod_id}). Choose another name.")
 
-        values = Form(self, "Add catalog record", {"Source": ("GitHub repository", "Manual"), "Name or owner/repo": ""}, validate_values=validate).result
-        if values is None:
-            return None
-        name = values["Name or owner/repo"]
-        if not name:
-            raise ValueError("Enter the mod name or repository")
-        if values["Source"] == "GitHub repository":
-            mod = await self.data.asset_service.add_github_mod(GitHubTracking(repo=name).repo)
-            if mod is None:
-                raise ValueError("This mod is already in the catalog")
-        else:
-            mod = GTNHModInfo(name=name, latest_version="", auto_update=None, legacy_section="external_mods")
-            if not self.manual_version(mod):
+        entered: dict[str, str | bool] = {}
+        while True:
+            values = Form(
+                self,
+                "Add catalog record",
+                {"Source": ("GitHub repository", "Manual"), "Name or owner/repo": ""},
+                validate_values=validate,
+                submit="Continue",
+                message="GitHub imports and saves the mod. Manual asks for a JAR and origin before saving. Release drafts are unchanged.",
+                initial=entered,
+            ).result
+            if values is None:
                 return None
-            await asyncio.to_thread(self.data.asset_service.add_mod, mod)
+            name = values["Name or owner/repo"]
+            if not name:
+                raise ValueError("Enter the mod name or repository")
+            if values["Source"] == "GitHub repository":
+                mod = await self.data.asset_service.add_github_mod(GitHubTracking(repo=name).repo)
+                if mod is None:
+                    raise ValueError("This mod is already in the catalog")
+            else:
+                mod = GTNHModInfo(name=name, latest_version="", auto_update=None, legacy_section="external_mods")
+                if not self.manual_version(mod, cancel="Back", draft_key="Add catalog record"):
+                    continue
+                await asyncio.to_thread(self.data.asset_service.add_mod, mod)
+            break
         self.render_catalog()
         self.open_mod(self.ids_by_name()[mod.name])
         self.render_draft()
@@ -948,7 +1198,15 @@ class GUI2(Tk):
         def validate(values):
             set_mirror(version.copy(deep=True), platform, values["Project ID"], values["File or version ID"], values.get("Modrinth filename"))
 
-        if values := Form(self, f"Set {PLATFORMS[platform]} mirror · {mod.name} {version.version_tag}", fields, validate_values=validate).result:
+        if values := Form(
+            self,
+            f"Set {PLATFORMS[platform]} mirror · {mod.name} {version.version_tag}",
+            fields,
+            validate_values=validate,
+            submit="Save to catalog",
+            message="Saved immediately. Changing the reference clears its previous approval.",
+            merge_fields=False,
+        ).result:
             set_mirror(version, platform, values["Project ID"], values["File or version ID"], values.get("Modrinth filename"))
             if mod == original:
                 return "Mirror unchanged"
@@ -1016,7 +1274,14 @@ class GUI2(Tk):
                 if not values["Approval reason"]:
                     raise ValueError("Enter a reason to approve a different file.")
 
-            values = Form(self, f"Approve difference · {label}", {"Approval reason": ""}, validate_values=validate).result
+            values = Form(
+                self,
+                f"Approve difference · {label}",
+                {"Approval reason": ""},
+                validate_values=validate,
+                submit="Verify and review",
+                message="Verify the file, then review the difference before approving it in the catalog.",
+            ).result
             if values is None:
                 return None
             reason = values["Approval reason"]
@@ -1034,20 +1299,20 @@ class GUI2(Tk):
         target = target if target is not None else self.catalog_target()
         original, mod, version = self.edited_version(target)
         previous = version.external_mirror.url if version.external_mirror else ""
-        field = "Direct HTTPS URL (empty to remove)"
+        field = "Direct HTTPS URL"
         values = Form(
             self,
             f"External mirror · {mod.name} {version.version_tag}",
             {field: previous},
-            validators={field: lambda value: ExternalMirror(url=value) if value else None},
+            validators={field: lambda value: ExternalMirror(url=value)},
+            submit="Save to catalog",
+            message="Saved immediately to the catalog.",
         ).result
         if values is None:
             return None
         url = values[field]
         if url == previous:
             return "External mirror unchanged"
-        if not url:
-            return await self.remove_mirror("external", target=target)
         version.external_mirror = ExternalMirror(url=url)
         await self.save_mod(mod, original=original)
         return "External mirror saved; not checked"
@@ -1135,12 +1400,13 @@ class GUI2(Tk):
             self.show_catalog(fresh)
             if interrupted:
                 reported_assets = fresh
-                blocked = write_error is None or write_error.changes_saved is not True
         except (ValueError, OSError) as error:
             self.catalog_error = str(error) or type(error).__name__
             errors.append((None, f"Catalog reload failed: {self.catalog_error}"))
             reload_failed = True
             self.render_draft()
+        if interrupted:
+            blocked = write_error is None or write_error.changes_saved is not True
         ids = self.ids_by_name()
         displayed = self.data.assets.mods_by_id()
         rows: list[tuple[tuple[str, str | None] | None, str]] = []
@@ -1175,7 +1441,8 @@ class GUI2(Tk):
         if interrupted and rows:
             rows.insert(0, (None, "Changes observed on disk after the failed refresh:"))
         if write_error is not None:
-            rows.append((None, "Earlier catalog records may have been saved before the failure."))
+            saved = "were saved" if write_error.changes_saved is True else "may have been saved"
+            rows.append((None, f"Earlier catalog records {saved} before the failure."))
         if reload_failed:
             rows.append((None, "Displayed catalog values may be outdated."))
         for _, message in rows:
@@ -1184,35 +1451,73 @@ class GUI2(Tk):
             rows.append(((ids[name], None) if name in ids else None, error))
             self.note(error)
         status = "failed" if blocked else "complete"
+        outcome = "Failed" if blocked else "Finished"
         if errors and not blocked:
-            status = "partially completed" if reported_assets is not None and revision != reported_assets._catalog_revision else "failed"
+            changed = (write_error is not None and write_error.changes_saved is True) or (
+                reported_assets is not None and revision != reported_assets._catalog_revision
+            )
+            status = "partially completed" if changed else "failed"
+            outcome = "Partially completed" if changed else "Failed"
         if reload_failed and not blocked:
             if len(errors) == 1 and reported_assets is not None:
                 status = "saved" if revision != reported_assets._catalog_revision else "checked"
+                outcome = "Partially completed"
             status += " · display update failed"
         result = f"Refresh {status} · {len(errors)} failure(s)"
         if warnings:
             result += f" · {len(warnings)} warning(s)"
-        self.show_report(result, rows or [(None, "No new versions")])
+        self.task_outcome = "Finished with warnings" if warnings and outcome == "Finished" else outcome
+        self.show_report(result, rows or [(None, "No new versions")], focus=False)
         return result
 
     def release_widgets(self) -> None:
-        panel = scrollable_panel(self.release_tab)
+        split = ttk.Panedwindow(scrollable_panel(self.release_tab), orient="horizontal")
+        split.pack(fill="both", expand=True)
+        browser = ttk.Frame(split, width=270)
+        editor = ttk.Frame(split, padding=(10, 0, 0, 0))
+        split.add(browser, weight=1)
+        split.add(editor, weight=4)
+        panel = browser
         self.release_scope = ""
         self.manual_release = ""
-        self.release_tabs = ttk.Notebook(panel)
-        self.release_tabs.pack(fill="x")
+        scopes = ttk.Frame(panel)
+        scopes.pack(fill="x")
+        self.release_scope_choice = StringVar(self, "")
+        self.release_scope_buttons = {}
+        for channel in ("", *(channel.value for channel in DevRelease)):
+            button = ttk.Radiobutton(
+                scopes,
+                text=channel.capitalize() if channel else "Manual releases",
+                value=channel,
+                variable=self.release_scope_choice,
+                command=self.release_scope_changed,
+                style="Toolbutton",
+            )
+            button.pack(side="left")
+            self.release_scope_buttons[channel] = button
+            self.mutating.append(button)
+        wrap_controls(scopes)
+        toolbar = ttk.Frame(panel)
+        toolbar.pack(fill="x")
         self.release_pages = {}
         self.release_commands = {}
         self.channel_links = {}
+        for label, action in (
+            ("Open release", lambda: self.switch_release(next(iter(self.manifest_list.selection()), ""))),
+            ("Reload releases", self.reload_releases),
+            ("File exclusions", self.file_exclusions),
+        ):
+            self.release_commands[label] = self.button(toolbar, label, action)
+        wrap_controls(toolbar)
+        self.release_scope_actions = ttk.Frame(panel)
+        self.release_scope_actions.pack(fill="x")
         self.show_hidden = BooleanVar(self)
         for channel in ("", *(channel.value for channel in DevRelease)):
-            page = ttk.Frame(self.release_tabs, padding=6)
+            page = ttk.Frame(self.release_scope_actions)
             self.release_pages[channel] = page
-            self.release_tabs.add(page, text=channel.capitalize() if channel else "Manual releases")
             if channel:
                 label = f"Trial {channel}"
-                self.release_commands[label] = self.button(page, label, lambda channel=channel: self.trial(DevRelease(channel)))
+                self.release_commands[label] = self.button(page, f"Local trial {channel}", lambda channel=channel: self.trial(DevRelease(channel)))
                 link = ttk.Button(
                     page, text=f"{channel.capitalize()} CI runs ↗", command=lambda channel=channel: webbrowser.open(f"{WORKFLOWS}/{channel}-modpack-build.yml")
                 )
@@ -1220,88 +1525,94 @@ class GUI2(Tk):
                 self.channel_links[channel] = link
             else:
                 self.release_commands["New from…"] = self.button(page, "New from…", self.new_release)
-                ttk.Checkbutton(page, text="Include hidden", variable=self.show_hidden, command=self.release_choices).pack(side="left")
+                ttk.Checkbutton(page, text="Show hidden releases", variable=self.show_hidden, command=self.release_choices).pack(side="left")
             wrap_controls(page)
-        self.release_tabs.enable_traversal()
-        self.release_tabs.bind("<<NotebookTabChanged>>", self.release_scope_changed)
-        toolbar = ttk.Frame(panel)
-        toolbar.pack(fill="x")
-        for label, action in (
-            ("Open release", lambda: self.switch_release(next(iter(self.manifest_list.selection()), ""))),
-            ("Reload releases", self.reload_releases),
-            ("Pack Rules", self.pack_rules),
-        ):
-            self.release_commands[label] = self.button(toolbar, label, action)
-        wrap_controls(toolbar)
+        self.release_pages[""].pack(fill="x")
         self.release_hint = VersionInspector.hint(panel)
-        self.manifest_list = table(panel, ("Manifest", "Config", "Visibility"), height=2, expand=False)
+        self.manifest_list = table(panel, ("Manifest",))
+        self.manifest_list.column("Manifest", width=250)
         self.manifest_list.bind("<<TreeviewSelect>>", lambda _: self.release_action_state())
         self.manifest_list.bind("<Return>", lambda _: self.release_commands["Open release"].invoke())
         self.manifest_list.bind("<Double-1>", lambda event: self.invoke_row(self.manifest_list, event, self.release_commands["Open release"]))
 
-        self.draft_panel = ttk.LabelFrame(panel, text="Release draft", padding=8)
-        self.draft_panel.pack(fill="both", expand=True, pady=(8, 0))
+        self.draft_panel = ttk.LabelFrame(editor, text="Release draft", padding=8)
+        self.draft_panel.pack(fill="both", expand=True)
         panel = self.draft_panel
         header = ttk.Frame(panel)
         header.pack(fill="x")
         for label, action in (("View Changes", self.preview_changes), ("Save", self.save_draft), ("Discard Changes", self.discard_draft)):
             self.release_commands[label] = self.button(header, label, action)
+        self.release_commands["Save"].configure(text="Save (Ctrl+S)")
         self.release_menu = ttk.Menubutton(header, text="Release actions")
         self.release_actions = Menu(self.release_menu, tearoff=False)
         for index, (label, action) in enumerate((("Hide", self.toggle_visibility), ("Delete…", self.delete_release), ("Changelog", self.changelog))):
             self.release_actions.add_command(
                 label=label, command=lambda index=index, action=action: self.start(self.release_actions.entrycget(index, "label"), action)
             )
+        self.release_actions.add_command(label="Release status…", command=lambda: self.show_report("Release status", [(None, self.draft_details)]))
         self.release_menu.configure(menu=self.release_actions)
         self.release_menu.pack(side="left")
         self.mutating.append(self.release_menu)
         wrap_controls(header)
         self.draft_hint = VersionInspector.hint(panel)
-        toolbar = ttk.Frame(panel)
-        toolbar.pack(fill="x")
-        self.compare_button = ttk.Button(
-            toolbar, text="Compare", command=lambda: self.start("Compare releases", lambda: self.compare(self.compare_picker.get()), exclusive=False)
+        self.draft_details = ""
+        self.settings_summary = VersionInspector.hint(panel)
+        self.release_settings_open = BooleanVar(self)
+        self.release_settings_toggle = ttk.Checkbutton(
+            panel, text="Show release settings and comparison", variable=self.release_settings_open, command=self.toggle_release_settings
         )
-        self.compare_button.pack(side="right")
-        ttk.Label(toolbar, text="Compare:").pack(side="left", padx=(6, 4))
-        self.compare_picker = ttk.Combobox(toolbar, state="readonly", width=22)
-        self.compare_picker.pack(side="left", fill="x", expand=True, padx=(0, 6))
-        self.compare_picker.bind("<<ComboboxSelected>>", lambda _: self.release_action_state())
-
-        baseline = ttk.Frame(panel)
-        baseline.pack(fill="x", pady=4)
-        ttk.Label(baseline, text="Previous release").pack(side="left", padx=(0, 8))
-        self.previous_picker = ttk.Combobox(baseline, state="readonly", width=22)
+        self.release_settings_toggle.pack(anchor="w", pady=(0, 6))
+        self.release_settings = ttk.Frame(panel)
+        metadata = ttk.Frame(self.release_settings)
+        metadata.pack(anchor="w", pady=(2, 6))
+        metadata.columnconfigure(1, weight=1)
+        ttk.Label(metadata, text="Config").grid(row=0, column=0, sticky="w", padx=(0, 8), pady=3)
+        self.config_picker = ttk.Combobox(metadata, state="readonly", width=28)
+        self.config_picker.grid(row=0, column=1, sticky="ew", pady=3)
+        self.config_find = ttk.Button(metadata, text="Find…", command=lambda: search_choice(self.config_picker, "Choose release configuration"))
+        self.config_find.grid(row=0, column=2, padx=6)
+        self.mutating.append(self.config_picker)
+        self.config_picker.bind("<<ComboboxSelected>>", self.set_config)
+        ttk.Label(metadata, text="Previous release").grid(row=1, column=0, sticky="w", padx=(0, 8), pady=3)
+        baseline = ttk.Frame(metadata)
+        baseline.grid(row=1, column=1, columnspan=2, sticky="ew")
+        self.previous_picker = ttk.Combobox(baseline, state="readonly", width=28)
         self.previous_picker.pack(side="left", fill="x", expand=True)
         self.previous_picker.bind("<<ComboboxSelected>>", self.set_previous_release)
         self.mutating.append(self.previous_picker)
         self.fixed_previous = ttk.Label(baseline)
-
-        editor = ttk.Frame(panel)
-        editor.pack(fill="x", pady=4)
-        ttk.Label(editor, text="Find mod").pack(side="left", padx=(0, 5))
-        self.release_query = StringVar(self)
-        self.release_search = ttk.Entry(editor, textvariable=self.release_query, width=16)
-        self.release_search.pack(side="left", padx=(0, 12))
-        editor = ttk.Frame(panel)
-        editor.pack(fill="x", pady=4)
-        ttk.Label(editor, text="Config").pack(side="left", padx=(0, 5))
-        self.config_picker = ttk.Combobox(editor, state="readonly", width=34)
-        self.config_picker.pack(side="left", fill="x", expand=True, padx=(0, 8))
-        self.mutating.append(self.config_picker)
-        self.config_picker.bind("<<ComboboxSelected>>", self.set_config)
         self.config_status = StringVar(self)
         config_status = ttk.Label(panel, textvariable=self.config_status)
         config_status.pack(fill="x")
         config_status.bind("<Configure>", lambda event: config_status.configure(wraplength=event.width))
+        toolbar = ttk.Frame(self.release_settings)
+        toolbar.pack(fill="x", pady=(0, 6))
+        ttk.Label(toolbar, text="Compare with").pack(side="left", padx=(0, 8))
+        self.compare_picker = ttk.Combobox(toolbar, state="readonly", width=22)
+        self.compare_picker.pack(side="left", padx=(0, 6))
+        self.compare_button = ttk.Button(
+            toolbar, text="Compare", command=lambda: self.start("Compare releases", lambda: self.compare(self.compare_picker.get()), exclusive=False)
+        )
+        self.compare_button.pack(side="left")
+        wrap_controls(toolbar)
+        self.compare_picker.bind("<<ComboboxSelected>>", lambda _: self.release_action_state())
+
+        editor = ttk.Frame(panel)
+        editor.pack(fill="x", pady=(0, 6))
+        ttk.Label(editor, text="Find mod (Ctrl+F)").pack(side="left", padx=(0, 5))
+        self.release_query = StringVar(self)
+        self.release_search = ttk.Entry(editor, textvariable=self.release_query, width=22)
+        self.release_search.pack(side="left", padx=(0, 8))
+        self.release_commands["Add mod"] = self.button(editor, "Add mod", self.add_to_release)
+        wrap_controls(editor)
         self.selection_heading = StringVar(self, "No release open")
         ttk.Label(panel, textvariable=self.selection_heading).pack(anchor="w")
-        self.release_commands["Add mod"] = self.button(panel, "Add mod", self.add_to_release)
-        self.release_commands["Add mod"].pack_configure(side="top", anchor="w")
-        self.release_table = table(panel, ("Mod", "Version", "Side", "Reference"), height=4)
+        for selector in (self.config_picker, self.previous_picker, self.compare_picker):
+            protect_closed_selector(selector)
+        self.release_table = table(panel, ("Mod", "Version", "Side", "Reference"), height=10)
         self.removed_release_row: int | None = None
         selection_panel = ttk.LabelFrame(panel, text="Selected mod", padding=6)
-        selection_panel.pack(fill="x", pady=(6, 0))
+        selection_panel.pack(side="bottom", fill="x", pady=(6, 0), before=self.release_table.master)
         self.selection_hint = VersionInspector.hint(selection_panel)
         selection_actions = ttk.Frame(selection_panel)
         selection_actions.pack(fill="x")
@@ -1323,8 +1634,15 @@ class GUI2(Tk):
         self.release_query.trace_add("write", lambda *_: self.render_release())
         self.release_action_state()
 
+    def toggle_release_settings(self) -> None:
+        if self.release_settings_open.get():
+            self.release_settings.pack(fill="x", after=self.release_settings_toggle)
+        else:
+            self.release_settings.pack_forget()
+
     def release_action_state(self) -> None:
         draft = self.draft
+        dirty = draft is not None and draft.dirty
         idle = self.active_task is None
         problem = self.release_problem(previous=True)
         trials = {channel.value: self.trial_problem(channel.value) for channel in DevRelease}
@@ -1338,10 +1656,10 @@ class GUI2(Tk):
             "New from…": bool(self.releases),
             "Trial daily": not trials["daily"],
             "Trial experimental": not trials["experimental"],
-            "Pack Rules": self.context is not None,
+            "File exclusions": self.context is not None,
             "View Changes": draft is not None,
-            "Save": draft is not None and draft.dirty,
-            "Discard Changes": draft is not None and draft.dirty,
+            "Save": dirty,
+            "Discard Changes": dirty,
             "Add mod": draft is not None and can_add,
         }
         for name, button in self.release_commands.items():
@@ -1353,22 +1671,25 @@ class GUI2(Tk):
             hints.append("Reload releases before creating a copy.")
         if self.release_scope and trials[self.release_scope]:
             hints.append(trials[self.release_scope])
+        elif self.release_scope:
+            hints.append("Local trial updates the draft only. Review changes, then Save. CI runs opens GitHub.")
         if draft and draft.saved and not self.release_scope and not self.show_hidden.get():
             active = self.releases.get(draft.value.version)
             if active is not None and not active.visible:
-                hints.append(f"Active release {active.version!r} is filtered out. Enable Include hidden to show it; its draft remains active.")
+                hints.append(f"Active release {active.version!r} is filtered out. Enable Show hidden releases to show it; its draft remains active.")
         self.release_hint.configure(text=" ".join(hints))
         visibility = "Visible" if draft and draft.value.visible else "Hidden"
         self.draft_panel.configure(text=f"Release draft · {draft.value.version} · {visibility}" if draft else "Release draft")
         self.release_actions.entryconfigure(0, label="Hide" if draft and draft.value.visible else "Show")
-        for control in (self.config_picker, self.previous_picker, self.release_menu):
+        for control in (self.config_picker, self.config_find, self.previous_picker):
             control.state(["!disabled"] if idle and draft is not None else ["disabled"])
+        self.release_menu.state(["!disabled"] if draft is not None else ["disabled"])
         if draft and draft.value.is_dev_version:
             self.previous_picker.state(["disabled"])
         for label, enabled in (
             (0, draft is not None),
             ("Delete…", draft is not None and draft.saved and not draft.value.is_dev_version and not dependants),
-            ("Changelog", draft is not None and draft.saved and not draft.dirty and not problem),
+            ("Changelog", draft is not None and draft.saved and not dirty and not problem),
         ):
             self.release_actions.entryconfigure(label, state="normal" if idle and enabled else "disabled")
         comparison = draft is not None and self.compare_picker.get() in self.releases
@@ -1381,11 +1702,12 @@ class GUI2(Tk):
             else "New draft; Save before deleting or generating a changelog."
             if not draft.saved
             else "Unsaved changes; Save before generating a changelog."
-            if draft.dirty
+            if dirty
             else "Saved; no draft changes."
         )
+        summary = hint
         if draft and not comparison:
-            hint += " Choose a release in Compare to compare drafts."
+            hint += " Choose a saved release in Compare to compare it with this draft."
         if draft and not can_add:
             unselected = any(key not in selected or selected[key][1].side == Side.NONE for key in mods)
             hint += " Unselected catalog mods have no versions yet." if unselected else " All catalog mods are already selected."
@@ -1396,7 +1718,12 @@ class GUI2(Tk):
                 hint += f" Invalid saved baseline: {draft.value.last_version or '(none)'}."
         if dependants:
             hint += f" Baseline for {', '.join(dependants)}; hide this release instead of deleting it."
-        self.draft_hint.configure(text=busy or f"{hint} {problem}".strip())
+        self.draft_details = f"{hint}\n{problem}".strip()
+        if problem:
+            summary += f" {problem.splitlines()[0]} See Release actions → Release status."
+        elif not can_add and draft:
+            summary = hint
+        self.draft_hint.configure(text=busy or summary)
         item = next(iter(self.release_table.selection()), "")
         resolved = selected.get(item)
         missing = self.unresolved_rows.get(item)
@@ -1419,7 +1746,7 @@ class GUI2(Tk):
 
     def release_choices(self) -> None:
         rows = [
-            (name, (name, release.config, "Visible" if release.visible else "Hidden"))
+            (name, (name if release.visible else f"{name} (hidden)",))
             for name, release in self.releases.items()
             if RELEASE_CHANNELS.get(name, "") == self.release_scope and (self.release_scope or release.visible or self.show_hidden.get())
         ]
@@ -1429,27 +1756,32 @@ class GUI2(Tk):
 
     def show_release_scope(self, scope: str) -> None:
         self.release_scope = scope
-        self.release_tabs.select(self.release_pages[scope])
+        self.release_scope_choice.set(scope)
+        for name, page in self.release_pages.items():
+            if name == scope:
+                page.pack(fill="x")
+            else:
+                page.pack_forget()
         self.release_choices()
 
-    def release_scope_changed(self, _) -> None:
-        scope = next(name for name, page in self.release_pages.items() if str(page) == self.release_tabs.select())
+    def release_scope_changed(self) -> None:
+        scope = self.release_scope_choice.get()
         if scope == self.release_scope:
             return
-        self.release_tabs.select(self.release_pages[self.release_scope])
+        self.release_scope_choice.set(self.release_scope)
         self.start("Switch release workspace", lambda: self.switch_release_scope(scope))
 
     async def switch_release_scope(self, scope: str) -> str | None:
         if not await self.leave_draft():
             return None
-        await self.load_releases()
+        await self.load_releases(switching=True)
         name = scope or self.manual_release
         if not scope and name not in self.releases:
             name = next((name for name, release in self.releases.items() if name not in RELEASE_CHANNELS and release.visible), "")
-        self.show_release_scope(scope)
         if name in self.releases:
             self.open_release(name)
             return f"Opened {name}"
+        self.show_release_scope(scope)
         self.draft = None
         self.select_manifest_row()
         self.compare_picker.set("")
@@ -1509,7 +1841,7 @@ class GUI2(Tk):
     def render_draft(self) -> None:
         release = self.draft.value if self.draft else None
         title = release.version if release else "No release loaded"
-        self.banner.set(f"{title}  ·  {'Unsaved changes' if self.draft and self.draft.dirty else 'Saved' if release else 'Workspace'}")
+        self.banner.set(f"Release: {title}  ·  {'Unsaved changes' if self.draft and self.draft.dirty else 'Saved' if release else 'Workspace'}")
         if self.catalog_error:
             self.banner.set(f"{self.banner.get()} · Catalog not checked")
         elif release is not None:
@@ -1519,6 +1851,9 @@ class GUI2(Tk):
                 self.banner.set(f"{self.banner.get()} · Invalid references")
         self.config_picker.configure(values=tuple(v.version_tag for v in reversed(self.data.assets.config.versions)))
         self.config_picker.set(release.config if release else "")
+        self.settings_summary.configure(
+            text=f"Config: {release.config} · Previous release: {release.last_version or 'not set'}" if release else "No release settings"
+        )
         self.config_status.set(
             "Configuration availability not checked."
             if release is not None and self.catalog_error
@@ -1603,7 +1938,14 @@ class GUI2(Tk):
 
         source = self.draft.value.version if self.draft and self.draft.saved else next(iter(self.releases))
         sources = (source, *(name for name in self.releases if name != source))
-        values = Form(self, "New release draft", {"Release name": "", "Copy from release": sources}, validators={"Release name": validate_name}).result
+        values = Form(
+            self,
+            "New release draft",
+            {"Release name": "", "Copy from release": sources},
+            validators={"Release name": validate_name},
+            submit="Create draft",
+            message="Creates an unsaved draft. Use Save in Releases to write its manifest.",
+        ).result
         if values is None:
             return None
         name = values["Release name"]
@@ -1645,8 +1987,21 @@ class GUI2(Tk):
             if name not in ids:
                 raise ValueError("Choose an unselected catalog mod with a version")
 
-        values = Form(self, "Select catalog mod", {"Mod": tuple(sorted(ids, key=str.casefold))}, validators={"Mod": validate_mod}).result
-        return self.choose_selection(ids[values["Mod"]]) if values is not None else None
+        entered: dict[str, str | bool] = {}
+        while True:
+            values = Form(
+                self,
+                "Select catalog mod",
+                {"Mod": tuple(sorted(ids, key=str.casefold))},
+                validators={"Mod": validate_mod},
+                submit="Next: version and side",
+                initial=entered,
+            ).result
+            if values is None:
+                return None
+            result = self.choose_selection(ids[values["Mod"]], back=True)
+            if result is not None:
+                return result
 
     def selection_candidates(self, *, replacement: bool = False) -> dict[str, str]:
         selected, _ = self.selections()
@@ -1679,18 +2034,27 @@ class GUI2(Tk):
                 if name not in ids:
                     raise ValueError("Choose a catalog mod to replace this reference")
 
-            values = Form(
-                self, f"Replace unresolved selection · {reference[1]}", {"Mod": ("", *sorted(ids, key=str.casefold))}, validators={"Mod": validate_mod}
-            ).result
-            if values is None:
-                return None
-            mod_id = ids.get(values["Mod"])
-            if mod_id is None:
-                raise ValueError("Choose a catalog mod to replace this reference")
-            return self.choose_selection(mod_id, replace=replacement)
+            entered: dict[str, str | bool] = {}
+            while True:
+                values = Form(
+                    self,
+                    f"Replace unresolved selection · {reference[1]}",
+                    {"Mod": ("", *sorted(ids, key=str.casefold))},
+                    validators={"Mod": validate_mod},
+                    submit="Next: version and side",
+                    initial=entered,
+                ).result
+                if values is None:
+                    return None
+                mod_id = ids.get(values["Mod"])
+                if mod_id is None:
+                    raise ValueError("Choose a catalog mod to replace this reference")
+                result = self.choose_selection(mod_id, replace=replacement, back=True)
+                if result is not None:
+                    return result
         return self.choose_selection(item)
 
-    def choose_selection(self, mod_id: str, *, replace: tuple[SelectionRef, ModVersionInfo] | None = None) -> str | None:
+    def choose_selection(self, mod_id: str, *, replace: tuple[SelectionRef, ModVersionInfo] | None = None, back: bool = False) -> str | None:
         draft = self.need_draft()
         mod = self.data.assets.mods_by_id()[mod_id]
         if not mod.versions:
@@ -1721,6 +2085,9 @@ class GUI2(Tk):
             {"Tag": tags, "Side for this release": options},
             validators={"Side for this release": validate_side},
             validate_values=validate_tag,
+            submit="Apply to draft",
+            cancel="Back" if back else "Cancel",
+            message="Changes only this release draft. Save writes the manifest; Discard Changes restores the saved selection.",
         ).result:
             validate_side(values["Side for this release"])
             validate_tag(values)
@@ -1877,43 +2244,72 @@ class GUI2(Tk):
         path = await asyncio.to_thread(write_release_changelog, context, release, previous_revision=previous_revision)
         return f"Wrote changelog: {path}"
 
-    async def pack_rules(self) -> str | None:
+    async def file_exclusions(self) -> str | None:
         pack = self.data.mod_pack
         current = await asyncio.to_thread(self.data.persistence.load)
         for field in current.__fields__:
             if field.endswith("_exclusions"):
                 setattr(pack, field, getattr(current, field))
-        result = PackRules(self, current).result
-        if result is None:
-            return None
-        side, java, path, remove = result
-        changed = await asyncio.to_thread(self.data.persistence.update_exclusion, pack, side, path, remove=remove, java=java)
-        return "Pack Rules saved" if changed else "No change to Pack Rules"
+        scope, path, message = "", "", ""
+        remove = False
+        outcome = None
+        failures: set[tuple[Side, str | None, str, bool]] = set()
+        while True:
+            result = FileExclusions(self, current, scope=scope, path=path, message=message, remove=remove).result
+            if result is None:
+                if failures:
+                    self.task_outcome = "Partially completed" if outcome == "File exclusions saved" else "Failed"
+                    return f"File exclusions {self.task_outcome.lower()} · {len(failures)} unresolved change(s)"
+                return outcome
+            side, java, path, remove = result
+            scope = next(name for name, pair in FileExclusions.scopes.items() if pair == (side, java))
+            target = side, java, path.replace("\\", "/"), remove
+            try:
+                changed = await asyncio.to_thread(self.data.persistence.update_exclusion, pack, side, path, remove=remove, java=java)
+            except (ValueError, OSError) as error:
+                failures.add(target)
+                message = f"Not saved: {error}. Correct the path or retry; earlier saved exclusions are kept."
+                self.note(f"File exclusions · {scope} · {'Remove' if remove else 'Add'} {path}: {message}")
+                showerror("File exclusions not saved", message, parent=self)
+                continue
+            failures.discard(target)
+            current = pack.copy(deep=True)
+            outcome = "File exclusions saved" if changed else outcome or "No change to file exclusions"
+            message = f"{'Removed' if remove else 'Added'}: {path}" if changed else f"Already {'absent' if remove else 'excluded'}: {path}"
+            path, remove = "", False
 
     def build_widgets(self) -> None:
-        panel = scrollable_panel(self.build_tab)
+        split = ttk.Panedwindow(self.build_tab, orient="horizontal")
+        split.pack(fill="both", expand=True)
+        settings, results = ttk.Frame(split, width=420), ttk.Frame(split, padding=(10, 0, 0, 0))
+        split.add(settings, weight=1)
+        split.add(results, weight=2)
+        panel = scrollable_panel(settings)
         self.target_panel = ttk.LabelFrame(panel, text="Assembly · saved release", padding=8)
         self.target_panel.pack(fill="x")
         actions = ttk.Frame(self.target_panel)
         actions.pack(fill="x", pady=(0, 8))
-        manual_selection = "Manual selection"
-        ttk.Label(actions, text="Selection").pack(side="left", padx=(0, 5))
-        self.preset = ttk.Combobox(actions, state="readonly", values=(*PRESETS, manual_selection), width=17)
-        self.preset.current(0)
-        self.preset.pack(side="left", padx=(0, 8))
-        self.preset.bind("<<ComboboxSelected>>", lambda _: self.select_preset())
-        self.mutating.append(self.preset)
-        targets = ttk.LabelFrame(self.target_panel, text="Selected targets · Java versions", padding=8)
+        self.preset = StringVar(self, "Stable release")
+        self.preset_buttons = {}
+        for label in (*PRESETS, "Manual release"):
+            button = ttk.Radiobutton(actions, text=label, value=label, variable=self.preset, command=self.select_preset)
+            button.pack(side="left")
+            self.preset_buttons[label] = button
+            self.mutating.append(button)
+        wrap_controls(actions)
+        targets = ttk.Frame(self.target_panel)
         targets.pack(fill="x")
-        checks = ttk.Frame(targets)
-        checks.pack(fill="x")
-        self.target_vars = {}
-        for target in TARGETS:
-            flag = self.target_vars[target] = BooleanVar(self, value=target in PRESETS["Stable"])
-            checkbox = ttk.Checkbutton(checks, text=target_label(target, compact=True), variable=flag, command=lambda: self.preset.set(manual_selection))
-            checkbox.pack(side="left")
-            self.mutating.append(checkbox)
-        wrap_controls(checks)
+        self.target_vars = {target: BooleanVar(self, value=target in PRESETS["Stable release"]) for target in TARGETS}
+        for server, label in ((False, "Client targets"), (True, "Server targets")):
+            checks = ttk.LabelFrame(targets, text=label, padding=6)
+            checks.pack(fill="x", pady=(0, 4))
+            for target in TARGETS:
+                if target[0].is_server() != server:
+                    continue
+                flag = self.target_vars[target]
+                checkbox = ttk.Checkbutton(checks, text=target_label(target, compact=True), variable=flag, command=lambda: self.preset.set("Manual release"))
+                checkbox.pack(anchor="w")
+                self.mutating.append(checkbox)
         commands = ttk.Frame(self.target_panel)
         commands.pack(fill="x", pady=(6, 0))
         self.cache_button = self.button(commands, PREPARE_CACHE_LABEL, lambda: self.build(cache_only=True))
@@ -1921,14 +2317,16 @@ class GUI2(Tk):
         wrap_controls(commands)
         self.build_hint = VersionInspector.hint(self.target_panel)
         self.output_heading = StringVar(self, "No build or cache preparation run")
-        ttk.Label(panel, textvariable=self.output_heading).pack(anchor="w", pady=(6, 0))
-        self.outputs = table(panel, ("Result", "Output / diagnostic"), height=4)
+        output_title = ttk.Label(results, textvariable=self.output_heading)
+        output_title.pack(fill="x", pady=(0, 6))
+        output_title.bind("<Configure>", lambda event: output_title.configure(wraplength=event.width))
+        self.outputs = table(results, ("Result", "Output / diagnostic"), height=10)
         self.outputs.column("Result", width=110, stretch=False)
         self.outputs.column("Output / diagnostic", width=660)
-        output_actions = ttk.Frame(panel)
-        output_actions.pack(fill="x")
+        output_actions = ttk.Frame(results)
+        output_actions.pack(side="bottom", fill="x", before=self.outputs.master)
         self.open_output_button = self.button(
-            output_actions, "Open selected output / mod", lambda: self.open_build_row(next(iter(self.outputs.selection()), "")), exclusive=False
+            output_actions, "Open selected result", lambda: self.open_build_row(next(iter(self.outputs.selection()), "")), exclusive=False
         )
         self.outputs_folder_button = self.button(output_actions, "Open outputs folder", lambda: self.open_path(RELEASE_DIR), exclusive=False)
         links = ttk.Menubutton(output_actions, text="CI runs ↗")
@@ -1938,15 +2336,16 @@ class GUI2(Tk):
         links.configure(menu=workflow_menu)
         links.pack(side="left")
         wrap_controls(output_actions)
-        self.output_hint = VersionInspector.hint(panel)
-        solder = ttk.LabelFrame(panel, text="Technic Solder · separate publication", padding=8)
+        self.output_hint = VersionInspector.hint(results)
+        self.output_hint.pack_configure(side="bottom", before=self.outputs.master)
+        solder = ttk.LabelFrame(panel, text="Technic Solder", padding=8)
         solder.pack(fill="x", pady=(4, 0))
         solder_actions = ttk.Frame(solder)
         solder_actions.pack(fill="x")
-        self.technic_button = self.button(solder_actions, PREPARE_TECHNIC_LABEL, lambda: self.build(technic=True))
         self.publish_button = self.button(solder_actions, "Publish to Solder…", self.publish)
         wrap_controls(solder_actions)
-        self.solder_hint = VersionInspector.hint(solder)
+        steps = VersionInspector.hint(solder)
+        steps.configure(text="1. Assemble technic archive\n2. Manually transfer the files to the mirror\n3. Publish the release to solder")
         self.outputs.bind("<<TreeviewSelect>>", lambda _: self.build_action_state())
         self.outputs.bind("<Double-1>", lambda event: self.invoke_row(self.outputs, event, self.open_output_button))
         self.outputs.bind("<Return>", lambda _: self.open_output_button.invoke())
@@ -1965,31 +2364,28 @@ class GUI2(Tk):
         self.target_panel.configure(text=f"Assembly · {draft.value.version}" if draft else "Assembly · no release open")
         self.cache_button.state(["!disabled"] if idle and ready else ["disabled"])
         self.assemble_button.state(["!disabled"] if idle and ready and not previous_problem and targets else ["disabled"])
-        self.technic_button.state(["!disabled"] if idle and ready and not previous_problem else ["disabled"])
         archive = RELEASE_TECHNIC_DIR / technic_archive_name(draft.value.version) if draft else None
         self.publish_button.state(["!disabled"] if idle and ready and archive is not None and archive.is_file() else ["disabled"])
         reason = "Open or create a release first." if draft is None else "Save or discard the draft before using the saved release." if not saved else problem
         if self.active_task:
             reason = f"{self.active_task.get_name()} is running; assembly and publication are unavailable."
         self.build_hint.configure(
-            text=reason or previous_problem or ("Choose at least one target to assemble." if not targets else "Builds use the saved manifest.")
-        )
-        self.solder_hint.configure(
             text=reason
+            or previous_problem
             or (
-                previous_problem or f"{draft.value.version} · Prepare the Technic ZIP before publication."
-                if draft and (archive is None or not archive.is_file())
-                else f"{draft.value.version} · Transfer the ZIPs to the mirror before publishing."
-                if draft
-                else ""
+                "No Previous release. Choose it in Releases → settings and Save before assembly. Cache preparation remains available."
+                if draft and not draft.value.last_version
+                else "Choose at least one target to assemble."
+                if not targets
+                else "Builds use the saved manifest."
             )
         )
         selected = self.outputs.selection()
         item = self.build_rows.get(selected[0]) if selected else None
-        available = isinstance(item, Path) or (item is not None and self.context is not None and item[0] in self.data.assets.mods_by_id())
+        available = isinstance(item, (Path, str)) or (item is not None and self.context is not None and item[0] in self.data.assets.mods_by_id())
         self.open_output_button.state(["!disabled"] if available else ["disabled"])
         self.outputs_folder_button.state(["!disabled"] if RELEASE_DIR.is_dir() else ["disabled"])
-        hint = "" if available else "Select a generated file or an available mod diagnostic to open."
+        hint = "" if available else "Select an output, failure, warning, or mod diagnostic to open."
         if not RELEASE_DIR.is_dir():
             hint += " The outputs folder has not been created yet."
         self.output_hint.configure(text=hint.strip())
@@ -2028,7 +2424,7 @@ class GUI2(Tk):
         previous = self.releases.get(release.last_version or "")
         return previous._revision if previous is not None else b""
 
-    async def build(self, *, cache_only: bool = False, technic: bool = False) -> str | None:
+    async def build(self, *, cache_only: bool = False) -> str | None:
         draft = self.saved_draft()
         if not cache_only:
             draft.value.validate_rolling_baseline()
@@ -2037,7 +2433,7 @@ class GUI2(Tk):
         name, revision = draft.value.version, draft.revision
         expected_selections = draft.value.as_v2(self.data.assets)[0].mods
         previous_revision = self.comparison_revision(draft.value)
-        targets = ((Side.CLIENT, Archive.TECHNIC),) if technic else tuple(target for target, flag in self.target_vars.items() if flag.get())
+        targets = tuple(target for target, flag in self.target_vars.items() if flag.get())
         if not cache_only and not targets:
             raise ValueError("Choose at least one target")
         if not cache_only and not askyesno(
@@ -2090,24 +2486,27 @@ class GUI2(Tk):
                 self.catalog_error = str(error) or type(error).__name__
                 self.render_draft()
                 warning = f"Catalog reload failed: {self.catalog_error}"
-                self.outputs.insert("", "end", values=("Warning", warning), tags=tags)
+                item = self.outputs.insert("", "end", values=("Warning", warning), tags=tags)
+                self.build_rows[item] = warning
                 self.note(warning)
         for path in result.files:
             item = self.outputs.insert("", "end", values=("Created", str(path)))
             self.build_rows[item] = path
         for message in result.failures:
-            self.outputs.insert("", "end", values=("Failed", message.splitlines()[0]), tags=tags)
+            item = self.outputs.insert("", "end", values=("Failed", message.splitlines()[0]), tags=tags)
+            self.build_rows[item] = message
         for warning in result.warnings:
-            self.outputs.insert("", "end", values=("Warning", warning), tags=tags)
+            item = self.outputs.insert("", "end", values=("Warning", warning), tags=tags)
+            self.build_rows[item] = warning
         for selection, message in result.blockers:
             item = self.outputs.insert("", "end", values=("Mod diagnostic", message), tags=tags)
             self.build_rows[item] = selection
         if result.failures:
             rows: list[tuple[tuple[str, str | None] | None, str]] = [(None, message) for message in result.failures]
             rows.extend(result.blockers)
-            action = PREPARE_CACHE_LABEL if cache_only else PREPARE_TECHNIC_LABEL if technic else "Assemble selected"
+            action = PREPARE_CACHE_LABEL if cache_only else "Assemble selected"
             rows.append((None, f"Resolve the reported issue, then use {action} to retry."))
-            self.show_report(f"Build diagnostics · {name}", rows)
+            self.show_report(f"Build diagnostics · {name}", rows, focus=False)
         warning_count = len(result.warnings) + int(reload_failed)
         warnings = f", {warning_count} warning(s)" if warning_count else ""
         if reload_failed:
@@ -2116,6 +2515,12 @@ class GUI2(Tk):
             summary = f"Cache preparation failed for {name}" if result.failures else f"Cache prepared for {name}"
         else:
             summary = f"{name} · {len(result.files)} created, {len(result.failures)} failed"
+        if result.failures:
+            self.task_outcome = "Partially completed" if result.files else "Failed"
+        elif reload_failed:
+            self.task_outcome = "Partially completed"
+        else:
+            self.task_outcome = "Finished with warnings" if result.warnings else "Finished"
         return summary + warnings
 
     async def open_path(self, path: Path) -> str:
@@ -2132,6 +2537,9 @@ class GUI2(Tk):
         item = self.build_rows.get(row)
         if isinstance(item, Path):
             return await self.open_path(item.parent)
+        if isinstance(item, str):
+            self.show_report(f"Build diagnostic · {self.build_release}", [(None, item)])
+            return "Opened build diagnostic"
         if item is not None:
             mod_id, tag = item
             if mod_id not in self.data.assets.mods_by_id():

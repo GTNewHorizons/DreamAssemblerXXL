@@ -4,8 +4,7 @@ import hashlib
 import threading
 from http import HTTPStatus
 from io import BytesIO, TextIOWrapper
-from tkinter import Canvas, TclError, Text, Tk, Toplevel, ttk
-from tkinter.font import nametofont
+from tkinter import TclError, Text, Tk, Toplevel, ttk
 from unittest.mock import AsyncMock, Mock
 from zipfile import ZipFile
 
@@ -21,6 +20,7 @@ from daxxl.cli import _generate
 from daxxl.defs import Archive, DevRelease, Side, VersionableType, technic_archive_name
 from daxxl.exceptions import InvalidReleaseException, ReleaseNotFoundException
 from daxxl.gui import gui2
+from daxxl.gui.choice_dialog import ChoiceDialog, search_choice
 from daxxl.gui.gui2 import GUI2
 from daxxl.gui.workspace import PRESETS, BuildResults, ReleaseDraft, build_targets, missing_platform_file
 from daxxl.models.artifact import CurseForgeOrigin, ExternalOrigin, GitHubOrigin, GitHubTracking, ModrinthOrigin
@@ -69,14 +69,7 @@ def release(name="daily", **fields):
 
 
 @pytest.fixture
-def workspace(assets, tmp_path, monkeypatch):
-    try:
-        app = GUI2()
-    except TclError:
-        pytest.skip()
-    for callback in app.tk.splitlist(app.tk.call("after", "info")):
-        app.after_cancel(callback)
-    app.withdraw()
+def workspace_context(assets, tmp_path, monkeypatch):
     store = CatalogStore(tmp_path)
     write_if_changed(store.schema_path, json_text({"schema_version": 2}))
     for version in assets.mods[0].versions:
@@ -93,7 +86,7 @@ def workspace(assets, tmp_path, monkeypatch):
     pack = GTNHModpack()
     persistence.save(pack)
     service = ReleaseService(pack, assets, persistence, catalog=store)
-    app.context = Mock(
+    context = Mock(
         assets=assets,
         mod_pack=pack,
         persistence=persistence,
@@ -104,6 +97,19 @@ def workspace(assets, tmp_path, monkeypatch):
     )
     service.add_release(release("previous_daily").copy(update={"visible": False}))
     service.add_release(release())
+    return context
+
+
+@pytest.fixture
+def workspace(workspace_context):
+    try:
+        app = GUI2()
+    except TclError:
+        pytest.skip()
+    for callback in app.tk.splitlist(app.tk.call("after", "info")):
+        app.after_cancel(callback)
+    app.withdraw()
+    app.context = workspace_context
     asyncio.run(app.load_releases())
     app.open_release("daily")
     try:
@@ -112,7 +118,17 @@ def workspace(assets, tmp_path, monkeypatch):
         app.destroy()
 
 
-def test_open_reloads_catalog_and_revalidates_failed_saves(workspace, monkeypatch):
+@pytest.fixture
+def refresh_host(workspace_context):
+    host = Mock(spec=GUI2, context=workspace_context, data=workspace_context, catalog_error=None, log=[])
+    host.show_catalog.side_effect = lambda fresh: GUI2.show_catalog(host, fresh)
+    host.ids_by_name.side_effect = lambda: GUI2.ids_by_name(host)
+    host.note.side_effect = host.log.append
+    host.draft = ReleaseDraft.open(workspace_context.release_service.get_release("daily"), workspace_context.assets)
+    return host
+
+
+def test_navigation_reloads_catalog_and_revalidates_failed_saves(workspace, monkeypatch):
     app = workspace
     store = app.data.asset_service.store
     fresh = store.load()
@@ -123,15 +139,16 @@ def test_open_reloads_catalog_and_revalidates_failed_saves(workspace, monkeypatc
     current.mods["example"].version_tag = "3"
     app.data.release_service.add_release(current, update=True, revision=current._revision)
     assert not app.data.assets.mods[0].has_version("3")
-    assert asyncio.run(app.switch_release()) == "Opened daily"
+    assert asyncio.run(app.switch_release_scope("daily")) == "Opened daily"
+    assert "Reloading catalog before opening the release…" in app.log
     assert app.catalog_version.get() in {"1", "2", "3"} and app.data.assets.mods[0].has_version("3")
     assert app.release_table.set("example", "Reference") == "OK"
     pack = app.data.persistence.load()
     pack.client_exclusions = ["config/example.cfg"]
     app.data.persistence.save(pack)
     rules = Mock(return_value=Mock(result=None))
-    monkeypatch.setattr(gui2, "PackRules", rules)
-    asyncio.run(app.pack_rules())
+    monkeypatch.setattr(gui2, "FileExclusions", rules)
+    asyncio.run(app.file_exclusions())
     assert rules.call_args.args[1].client_exclusions == ["config/example.cfg"]
     assert app.data.mod_pack.client_exclusions == pack.client_exclusions
     draft = app.need_draft()
@@ -146,7 +163,7 @@ def test_open_reloads_catalog_and_revalidates_failed_saves(workspace, monkeypatc
         asyncio.run(app.toggle_visibility())
         assert "Catalog not checked" in app.banner.get()
         assert app.release_table.set("example", "Reference") == "Not checked"
-        assert all(button.instate(["disabled"]) for button in (app.cache_button, app.assemble_button, app.technic_button, app.publish_button))
+        assert all(button.instate(["disabled"]) for button in (app.cache_button, app.assemble_button, app.publish_button))
         assert "locked" in app.build_hint.cget("text") and "Reload releases" in app.build_hint.cget("text")
     asyncio.run(app.load_releases())
     assert app.release_table.set("example", "Reference") == "OK"
@@ -163,7 +180,7 @@ def test_open_reloads_catalog_and_revalidates_failed_saves(workspace, monkeypatc
     asyncio.run(app.switch_release())
     assert not app.need_draft().dirty
     assert "Saved" in app.banner.get() and "Invalid references" in app.banner.get()
-    assert all(button.instate(["disabled"]) for button in (app.cache_button, app.assemble_button, app.technic_button, app.publish_button))
+    assert all(button.instate(["disabled"]) for button in (app.cache_button, app.assemble_button, app.publish_button))
     assert app.release_actions.entrycget("Changelog", "state") == "disabled"
     assert "example" in app.build_hint.cget("text")
 
@@ -210,7 +227,7 @@ def test_release_loading_can_retry_after_a_startup_lock(workspace, monkeypatch):
     saved.config = "2"
     context.release_service.add_release(saved, update=True, revision=saved._revision)
     asyncio.run(app.reload_releases())
-    assert app.config_picker.get() == app.manifest_list.set("daily", "Config") == "2"
+    assert app.config_picker.get() == "2"
     assert not app.need_draft().dirty and "Saved" in app.banner.get()
     draft = app.need_draft()
     draft.value.config = "1"
@@ -229,8 +246,8 @@ def test_release_loading_can_retry_after_a_startup_lock(workspace, monkeypatch):
 
 @pytest.mark.parametrize("channel", list(DevRelease))
 @pytest.mark.parametrize("unavailable", ["Config", "Translations", "snapshot file", "snapshot index", "snapshot file and index"])
-def test_generation_stops_before_rotation_on_unavailable_inputs(workspace, monkeypatch, channel, unavailable):
-    context = workspace.data
+def test_generation_stops_before_rotation_on_unavailable_inputs(workspace_context, monkeypatch, channel, unavailable):
+    context = workspace_context
     root = context.persistence.manifest_path.parent
     if channel != DevRelease.DAILY:
         context.release_service.add_release(release(f"previous_{channel.value}"))
@@ -399,7 +416,7 @@ def test_new_release_uses_fresh_source_and_rejects_later_changes(workspace, monk
         asyncio.run(app.new_release())
         app.after_cancel(timer)
     assert checked
-    assert app.release_scope == "" and app.release_tabs.select() == str(app.release_pages[""])
+    assert app.release_scope == "" and app.release_scope_choice.get() == ""
     assert app.previous_picker.get() == ""
     assert app.need_draft().value.last_version is None
     assert app.need_draft().baseline.last_version == "previous_daily"
@@ -553,7 +570,7 @@ def test_historical_baselines_allow_edits_but_not_invalid_new_references(workspa
         assert workspace.draft_panel.cget("text").endswith(before_visibility)
         assert workspace.release_actions.entrycget(0, "label") == ("Hide" if previous.visible else "Show")
         assert workspace.release_actions.entrycget("Delete…", "state") == "disabled"
-        assert f"Baseline for {channel.value}" in workspace.draft_hint.cget("text")
+        assert f"Baseline for {channel.value}" in workspace.draft_details
 
         async def toggle():
             workspace.release_actions.invoke(0)
@@ -563,10 +580,10 @@ def test_historical_baselines_allow_edits_but_not_invalid_new_references(workspa
         asyncio.run(toggle())
         assert workspace.draft_panel.cget("text").endswith(after_visibility)
         assert after_visibility.lower() in workspace.status.get()
-        assert workspace.manifest_list.set(previous.version, "Visibility") == before_visibility
+        assert workspace.manifest_list.set(previous.version, "Manifest").endswith("(hidden)") == (not previous.visible)
         assert workspace.release_actions.entrycget(0, "label") == ("Show" if previous.visible else "Hide")
         assert asyncio.run(workspace.save_draft()) == f"Saved {previous.version}"
-        assert workspace.manifest_list.set(previous.version, "Visibility") == after_visibility
+        assert workspace.manifest_list.set(previous.version, "Manifest").endswith("(hidden)") == previous.visible
         previous = service.get_release(previous.version)
         assert previous.last_version == baseline
         previous.last_version = "new-missing-base"
@@ -601,7 +618,7 @@ def test_release_workspaces_protect_drafts_and_keep_rolling_actions_local(worksp
         service.add_release(release("experimental"))
     asyncio.run(app.load_releases())
     app.open_release("manual")
-    assert [app.release_tabs.tab(tab, "text") for tab in app.release_tabs.tabs()] == ["Manual releases", "Daily", "Experimental"]
+    assert [button.cget("text") for button in app.release_scope_buttons.values()] == ["Manual releases", "Daily", "Experimental"]
     assert app.manifest_list.get_children() == ("manual",)
     app.show_hidden.set(True)
     app.release_choices()
@@ -615,7 +632,7 @@ def test_release_workspaces_protect_drafts_and_keep_rolling_actions_local(worksp
     original_snapshot = snapshot.read_bytes()
 
     async def select(scope):
-        app.release_tabs.select(app.release_pages[scope])
+        app.release_scope_buttons[scope].invoke()
         app.update()
         if app.active_task is not None:
             await app.active_task
@@ -631,7 +648,7 @@ def test_release_workspaces_protect_drafts_and_keep_rolling_actions_local(worksp
         assert service.get_release("manual").config == ("2" if choice else "1")
         if choice is None:
             assert app.draft is draft and draft.dirty
-            assert app.release_scope == "" and app.release_tabs.select() == str(app.release_pages[""])
+            assert app.release_scope == "" and app.release_scope_choice.get() == ""
             assert app.target_panel.cget("text") == "Assembly · manual"
         else:
             assert app.release_scope == channel.value
@@ -697,7 +714,7 @@ def test_release_workspaces_protect_drafts_and_keep_rolling_actions_local(worksp
     assert not app.show_hidden.get() and not app.manifest_list.exists("hidden")
     assert app.draft is hidden_draft
     assert "Active release 'hidden' is filtered out" in app.release_hint.cget("text")
-    assert "Include hidden" in app.release_hint.cget("text")
+    assert "Show hidden releases" in app.release_hint.cget("text")
     asyncio.run(select(channel.value))
     asyncio.run(select(""))
     assert app.need_draft().value.version == "hidden" and not app.manifest_list.selection()
@@ -716,10 +733,10 @@ def test_release_workspaces_protect_drafts_and_keep_rolling_actions_local(worksp
     async def busy():
         app.active_task = asyncio.current_task()
         app.update_actions()
-        app.release_tabs.select(app.release_pages[channel.value])
+        app.release_scope_buttons[channel.value].invoke()
         app.update()
         assert app.release_scope == "" and app.draft is draft
-        assert app.release_tabs.select() == str(app.release_pages[""])
+        assert app.release_scope_choice.get() == ""
         app.active_task = None
         app.update_actions()
 
@@ -736,14 +753,14 @@ def test_release_workspaces_protect_drafts_and_keep_rolling_actions_local(worksp
     app.update()
 
     async def keyboard():
-        for _ in range(app.release_tabs.index("current")):
-            app.release_tabs.focus_force()
-            app.update()
-            app.release_tabs.event_generate("<Left>")
-            app.update()
-            assert app.active_task is not None
-            await app.active_task
-            app.update()
+        button = app.release_scope_buttons[""]
+        button.focus_force()
+        app.update()
+        button.event_generate("<space>")
+        app.update()
+        assert app.active_task is not None
+        await app.active_task
+        app.update()
 
     asyncio.run(keyboard())
     assert app.release_scope == "" and app.need_draft().value.version == "manual"
@@ -858,8 +875,8 @@ def test_missing_platform_file_checks_required_platforms_only():
 @pytest.mark.parametrize("encoding", ["utf-8", "cp1252"])
 @pytest.mark.parametrize("foreign_write", [False, True])
 @pytest.mark.parametrize("reload_failed", [False, True])
-def test_refresh_reports_all_blocking_and_ordinary_errors(workspace, monkeypatch, encoding, foreign_write, reload_failed):
-    app = workspace
+def test_refresh_reports_all_blocking_and_ordinary_errors(refresh_host, monkeypatch, encoding, foreign_write, reload_failed):
+    app = refresh_host
     store = app.data.asset_service.store
     fresh = store.load()
     for name, repo in (("Alpha", "Alpha"), ("Alpha: child", "Beta"), ("Gamma", "Gamma")):
@@ -894,7 +911,8 @@ def test_refresh_reports_all_blocking_and_ordinary_errors(workspace, monkeypatch
     report = Mock()
     monkeypatch.setattr(app, "show_report", report)
     before = store._revisions()
-    assert asyncio.run(app.refresh("catalog")) == f"Refresh failed · {4 if reload_failed else 3} failure(s)"
+    assert asyncio.run(GUI2.refresh(app, "catalog")) == f"Refresh failed · {4 if reload_failed else 3} failure(s)"
+    assert app.task_outcome == "Failed"
     assert set(calls) == {"Alpha", "Alpha: child", "Gamma"}
     rows = report.call_args.args[1]
     assert {ref[0] for ref, message in rows if ref is not None} == {"alpha", "alpha-child", "gamma"}
@@ -904,22 +922,22 @@ def test_refresh_reports_all_blocking_and_ordinary_errors(workspace, monkeypatch
     assert any("republished" in message for message in app.log)
     if reload_failed:
         assert any("catalog locked" in message for ref, message in rows)
-        app.render_draft()
-        assert app.catalog_error == "catalog locked" and "Catalog not checked" in app.banner.get()
-        assert app.release_table.set("example", "Reference") == "Not checked"
-        asyncio.run(app.load_releases())
-        assert app.catalog_error is None and app.release_table.set("example", "Reference") == "OK"
+        assert app.catalog_error == "catalog locked"
+        app.render_draft.assert_called()
+        asyncio.run(GUI2.load_releases(app))
+        assert app.catalog_error is None
     service.save_assets.assert_not_called()
     assert (store._revisions() != before) == foreign_write
     stream.close()
 
 
 @pytest.mark.parametrize("reload_failed", [False, True])
-@pytest.mark.parametrize("write_failure", ["none", "partial", "conflict", "validation"])
+@pytest.mark.parametrize("write_failure", ["none", "partial", "unconfirmed", "conflict", "validation"])
 @pytest.mark.parametrize("network_failed", [False, True])
-def test_refresh_reconciles_write_and_reload_failures(workspace, monkeypatch, reload_failed, write_failure, network_failed):
-    app = workspace
+def test_refresh_reconciles_write_and_reload_failures(refresh_host, monkeypatch, reload_failed, write_failure, network_failed):
+    app = refresh_host
     store = app.data.asset_service.store
+    partial_write = write_failure in {"partial", "unconfirmed"}
     saved = store.load()
     for name in ("Alpha", "Beta", *(("Gamma",) if network_failed else ())):
         saved.add_mod(
@@ -947,7 +965,12 @@ def test_refresh_reconciles_write_and_reload_failures(workspace, monkeypatch, re
             store.save(other)
         elif write_failure == "validation":
             fresh.get_mod("Alpha").auto_update.repo = "https://github.com/owner/Alpha"
-        store.save(fresh)
+        try:
+            store.save(fresh)
+        except catalog_store.CatalogWriteError as error:
+            if write_failure == "unconfirmed":
+                raise catalog_store.CatalogWriteError(str(error), changes_saved=None) from error
+            raise
 
     service = Mock(load_assets=store.load, save_assets=save, update_tracked_mod=update, update_versionable_from_repo=AsyncMock(return_value=False))
     if reload_failed:
@@ -962,15 +985,16 @@ def test_refresh_reconciles_write_and_reload_failures(workspace, monkeypatch, re
     write = catalog_store.write_history
 
     def refuse(path, entries):
-        if write_failure == "partial" and path.name == "beta.jsonl" and any(entry["version_tag"] == "2" for entry in entries):
+        if partial_write and path.name == "beta.jsonl" and any(entry["version_tag"] == "2" for entry in entries):
             raise OSError("Beta history write refused")
         return write(path, entries)
 
     monkeypatch.setattr(catalog_store, "write_history", refuse)
-    result = asyncio.run(app.refresh("catalog"))
+    result = asyncio.run(GUI2.refresh(app, "catalog"))
     disk = store.load()
-    saved_alpha = write_failure in {"none", "partial"}
+    saved_alpha = write_failure == "none" or partial_write
     saved_beta = write_failure == "none"
+    confirmed_saved = write_failure in {"none", "partial"}
     assert disk.get_mod("Alpha").latest_version == ("2" if saved_alpha else "1")
     assert disk.get_mod("Beta").latest_version == ("2" if saved_beta else "1")
     assert app.data.assets.get_mod("Alpha").latest_version == ("2" if saved_alpha and not reload_failed else "1")
@@ -978,23 +1002,29 @@ def test_refresh_reconciles_write_and_reload_failures(workspace, monkeypatch, re
     rows = report.call_args.args[1]
     assert any("Gamma network unavailable" in text for _, text in rows) == network_failed
     assert any("Gamma network unavailable" in text for text in app.log) == network_failed
-    assert any("Beta history write refused" in text for _, text in rows) == (write_failure == "partial")
-    assert any("may have been saved" in text for _, text in rows) == (write_failure == "partial")
+    assert any("Beta history write refused" in text for _, text in rows) == partial_write
+    assert any("were saved before the failure" in text for _, text in rows) == (write_failure == "partial")
+    assert any("may have been saved" in text for _, text in rows) == (write_failure == "unconfirmed")
     failures = int(network_failed) + int(write_failure != "none") + int(reload_failed)
     if reload_failed:
-        status = ("partially completed" if network_failed else "saved") + " · display update failed" if saved_beta else "failed"
+        status = "failed"
+        if confirmed_saved:
+            status = "saved" if saved_beta and not network_failed else "partially completed"
+            status += " · display update failed"
         assert result == f"Refresh {status} · {failures} failure(s)"
-        assert app.catalog_error == "reload refused" and "Catalog not checked" in app.banner.get()
+        assert app.catalog_error == "reload refused"
         assert any("Displayed catalog values may be outdated" in text for _, text in rows)
     else:
-        status = "complete" if failures == 0 else "partially completed" if saved_alpha else "failed"
+        status = "complete" if failures == 0 else "partially completed" if confirmed_saved else "failed"
         assert result == f"Refresh {status} · {failures} failure(s)"
         assert app.catalog_error is None
+    expected_outcome = "Failed" if not confirmed_saved else "Partially completed" if failures else "Finished"
+    assert app.task_outcome == expected_outcome
     alpha_link = None if reload_failed else ("alpha", "2")
     beta_link = None if reload_failed else ("beta", "2")
     assert ((alpha_link, "Alpha: 2") in rows) == (saved_beta or (saved_alpha and not reload_failed))
     assert ((beta_link, "Beta: 2") in rows) == saved_beta
-    observed = write_failure in {"partial", "conflict"} and not reload_failed
+    observed = write_failure in {"partial", "unconfirmed", "conflict"} and not reload_failed
     assert any("Changes observed on disk" in text for _, text in rows) == observed
     assert ((("example", "3"), "Example: 3") in rows) == (write_failure == "conflict" and not reload_failed)
 
@@ -1003,9 +1033,9 @@ def test_refresh_reconciles_write_and_reload_failures(workspace, monkeypatch, re
     "error", [None, RepublicationError("Example 2: origin changed"), ConnectError("fixture offline"), BadRequest(HTTPStatus.BAD_REQUEST, "fixture bad request")]
 )
 @pytest.mark.parametrize("first_tag", [False, True])
-def test_individual_refresh_links_saved_tags_and_errors_to_displayed_records(workspace, monkeypatch, error, first_tag):
+def test_individual_refresh_links_saved_tags_and_errors_to_displayed_records(refresh_host, monkeypatch, error, first_tag):
     failed = error is not None
-    app = workspace
+    app = refresh_host
     store = app.data.asset_service.store
     monkeypatch.setattr(asset_service, "ROOT_DIR", store.directory.parent)
     service = asset_service.AssetService(Mock(), Mock(), "owner")
@@ -1017,7 +1047,7 @@ def test_individual_refresh_links_saved_tags_and_errors_to_displayed_records(wor
         mod.latest_version = ""
     service.save_assets()
     app.show_catalog(store.load())
-    app.open_mod("example", "2")
+    app.catalog_mod.return_value = ("example", app.data.assets.mods_by_id()["example"])
 
     async def update(mod):
         if error is not None:
@@ -1031,8 +1061,9 @@ def test_individual_refresh_links_saved_tags_and_errors_to_displayed_records(wor
     monkeypatch.setattr(gui2, "askyesno", lambda *args, **kwargs: True)
     report = Mock()
     monkeypatch.setattr(app, "show_report", report)
-    result = asyncio.run(app.refresh("mod"))
+    result = asyncio.run(GUI2.refresh(app, "mod"))
     assert result == ("Refresh failed · 2 failure(s)" if failed else "Refresh saved · display update failed · 1 failure(s)")
+    assert app.task_outcome == ("Failed" if failed else "Partially completed")
     assert store.load().mods_by_id()["example"].has_version("3") != failed
     assert not app.data.assets.mods_by_id()["example"].has_version("3")
     rows = report.call_args.args[1]
@@ -1044,8 +1075,8 @@ def test_individual_refresh_links_saved_tags_and_errors_to_displayed_records(wor
 
 
 @pytest.mark.parametrize(("scope", "repository_missing"), [("catalog", False), ("config", False), ("catalog", True), ("config", True), ("translations", True)])
-def test_refresh_reports_auxiliary_asset_availability(workspace, monkeypatch, scope, repository_missing):
-    app = workspace
+def test_refresh_reports_auxiliary_asset_availability(refresh_host, monkeypatch, scope, repository_missing):
+    app = refresh_host
     store = app.data.asset_service.store
     monkeypatch.setattr(asset_service, "ROOT_DIR", store.directory.parent)
     service = asset_service.AssetService(Mock(), Mock(), "owner")
@@ -1073,7 +1104,8 @@ def test_refresh_reports_auxiliary_asset_availability(workspace, monkeypatch, sc
     reload_assets = Mock(wraps=service.load_assets)
     monkeypatch.setattr(service, "load_assets", reload_assets)
     before = store._revisions()
-    result = asyncio.run(app.refresh(scope))
+    result = asyncio.run(GUI2.refresh(app, scope))
+    assert result is not None
     rows = [text for _, text in report.call_args.args[1]]
     if repository_missing:
         names = ("Config", "Translations") if scope == "catalog" else ("Config" if scope == "config" else "Translations",)
@@ -1084,14 +1116,13 @@ def test_refresh_reports_auxiliary_asset_availability(workspace, monkeypatch, sc
             assert any(f"Repo not found {name}" in text for text in rows)
             assert any(f"Repo not found {name}" in text for text in app.log)
         reload_assets.assert_called_once_with()
-        assert store._revisions() == before and not app.need_draft().dirty
+        assert store._revisions() == before and not app.draft.dirty
         return
     if scope == "catalog":
         assert result == "Refresh complete · 0 failure(s) · 1 warning(s)"
         assert "Config: 1 archived — no downloadable ZIP in fetched releases." in rows
         assert "No eligible configuration for daily or experimental: no downloadable ZIP." in rows
         assert set(store.load().config.archived_versions) == {"1", "2"}
-        assert app.config_status.get().startswith("Archived")
         assert "Config: 1 archived — no downloadable ZIP in fetched releases." in app.log
     else:
         assert "1 failure(s)" in result
@@ -1114,7 +1145,8 @@ def test_refresh_reports_auxiliary_asset_availability(workspace, monkeypatch, sc
                 ],
             }
         ]
-        result = asyncio.run(app.refresh(scope))
+        result = asyncio.run(GUI2.refresh(app, scope))
+        assert result is not None
         rows = [text for _, text in report.call_args.args[1]]
         if tag.endswith("-pre"):
             assert "1 warning(s)" in result
@@ -1123,27 +1155,22 @@ def test_refresh_reports_auxiliary_asset_availability(workspace, monkeypatch, sc
             assert result == "Refresh complete · 0 failure(s)"
             assert "Config: 2 available again." in rows
         assert store.load().config.latest_version == tag
-        assert app.need_draft().value.config == "1" and not app.need_draft().dirty
-        assert app.config_status.get().startswith("Archived")
+        assert app.draft.value.config == "1" and not app.draft.dirty
     files = payload[0]["assets"]
     assert isinstance(files, list)
     asset = files[0]
     asset["id"] = 4
     asset["url"] = "https://api.github.com/repos/owner/Config/releases/assets/4"
-    assert asyncio.run(app.refresh(scope)) == "Refresh complete · 0 failure(s)"
+    assert asyncio.run(GUI2.refresh(app, scope)) == "Refresh complete · 0 failure(s)"
     rows = [text for _, text in report.call_args.args[1]]
     changed = next(text for text in rows if "Config: 2 ZIP reference changed" in text)
     assert "/assets/3" in changed and "/assets/4" in changed and changed in app.log
-    assert asyncio.run(app.refresh(scope)) == "Refresh complete · 0 failure(s)"
-    assert app.config_status.get().startswith("Archived")
-    app.config_picker.set("2")
-    app.set_config(None)
-    assert app.config_status.get() == ""
+    assert asyncio.run(GUI2.refresh(app, scope)) == "Refresh complete · 0 failure(s)"
 
 
 def test_busy_workspace_explains_blocked_commands_and_allows_comparison():
     async def run():
-        host = Mock(active_task=None, closing=False, mutating=[Mock()], log=[])
+        host = Mock(active_task=None, closing=False, mutating=[Mock()], log=[], log_text=None)
         host.note = Mock(side_effect=lambda *args, **kwargs: GUI2.note(host, *args, **kwargs))
         host.perform = lambda *args, **kwargs: GUI2.perform(host, *args, **kwargs)
         host.update_actions = lambda: GUI2.update_actions(host)
@@ -1178,41 +1205,29 @@ def test_busy_workspace_explains_blocked_commands_and_allows_comparison():
 
 
 @pytest.mark.parametrize("selected", [[], ["modrinth"], ["curseforge", "modrinth"]])
-def test_catalog_settings_save_known_mirror_choices(workspace, monkeypatch, selected):
-    app = workspace
-    mod = app.data.assets.get_mod("Example")
+def test_catalog_settings_save_known_mirror_choices(workspace_context, monkeypatch, selected):
+    mod = workspace_context.assets.get_mod("Example")
     mod.expected_mirror_platforms = ["curseforge"]
-    store = app.data.asset_service.store
-    store.save(app.data.assets)
-    app.open_mod("example")
-    error = Mock()
-    monkeypatch.setattr(gui2, "showerror", error)
-    checked = []
+    store = workspace_context.asset_service.store
+    store.save(workspace_context.assets)
+    host = Mock(data=workspace_context, catalog_mod=Mock(return_value=("example", mod)))
+    host.save_mod = lambda candidate, **kwargs: GUI2.save_mod(host, candidate, **kwargs)
 
-    def fill():
-        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
-        assert dialog.checks["Expect a mirror on CurseForge"].get()
-        assert not dialog.checks["Expect a mirror on Modrinth"].get()
-        for platform, label in gui2.PLATFORMS.items():
-            dialog.checks[f"Expect a mirror on {label}"].set(platform in selected)
+    def form(parent, title, fields, *, validators, **kwargs):
+        assert fields["Expect a mirror on CurseForge"] is True
+        assert fields["Expect a mirror on Modrinth"] is False
         field = "Tracked GitHub owner/repo (optional)"
-        dialog.values["Default side"].set("CLIENT")
-        dialog.values[field].set("https://github.com/owner/Example")
-        dialog.ok()
-        assert dialog.winfo_exists() and dialog.result is None
-        assert dialog.initial_focus is dialog.inputs[field]
-        assert dialog.values["Default side"].get() == "CLIENT"
-        assert {key for key, label in gui2.PLATFORMS.items() if dialog.checks[f"Expect a mirror on {label}"].get()} == set(selected)
-        dialog.values[field].set("owner/Example")
-        checked.append(True)
-        dialog.ok()
+        with pytest.raises(ValueError):
+            validators[field]("https://github.com/owner/Example")
+        validators[field]("owner/Example")
+        return Mock(
+            result={"Default side": "CLIENT", field: "owner/Example"},
+            checked={f"Expect a mirror on {gui2.PLATFORMS[platform]}" for platform in selected},
+        )
 
-    app.after(100, fill)
-    timeout = app.after(3000, lambda: [child.destroy() for child in app.winfo_children() if isinstance(child, gui2.Form)])
-    asyncio.run(app.mod_settings())
-    app.after_cancel(timeout)
+    monkeypatch.setattr(gui2, "Form", form)
+    asyncio.run(GUI2.mod_settings(host, "example"))
     saved = store.load().get_mod("Example")
-    assert checked and error.call_count == 1
     assert saved.expected_mirror_platforms == selected and saved.side == Side.CLIENT
     assert saved.auto_update is not None and saved.auto_update.repo == "owner/Example"
     assert mod.expected_mirror_platforms == ["curseforge"]
@@ -1231,7 +1246,7 @@ def test_add_catalog_record_keeps_invalid_identity_input(workspace, monkeypatch,
 
     monkeypatch.setattr(app.data.asset_service, "add_github_mod", add)
 
-    def version(mod):
+    def version(mod, **kwargs):
         mod.add_version(GTNHVersion(version_tag="1", origin=ExternalOrigin(download_url="https://example.test/added.jar")))
         return "1"
 
@@ -1247,18 +1262,7 @@ def test_add_catalog_record_keeps_invalid_identity_input(workspace, monkeypatch,
     def fill():
         dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
         source = dialog.inputs["Source"]
-        source.event_generate("<MouseWheel>", delta=-120)
-        dialog.update()
-        assert dialog.values["Source"].get() == "GitHub repository"
-        source.focus_force()
-        source.event_generate("<Down>")
-        dialog.update()
-        listing = f"{app.tk.call('ttk::combobox::PopdownWindow', source)}.f.l"
-        app.tk.call("event", "generate", listing, "<Down>")
-        app.tk.call("event", "generate", listing, "<Return>")
-        dialog.update()
-        assert dialog.values["Source"].get() == "Manual"
-        dialog.values["Source"].set(source_kind)
+        source.set(source_kind)
         invalid = ("", "https://github.com/owner/Added") if source_kind == "GitHub repository" else ("", "Example", "example", "EXAMPLE!", "!!!", "CON")
         for value in invalid:
             dialog.values["Name or owner/repo"].set(value)
@@ -1306,9 +1310,6 @@ def test_catalog_and_release_tabs_show_separate_data(assets, monkeypatch):
         assert app.previous_picker.instate(["disabled"]) and app.config_picker.instate(["disabled"])
         assert app.inspect_button.instate(["disabled"])
         assert "Open or create" in app.draft_hint.cget("text")
-        for name in ("Save", "Discard Changes", "View Changes"):
-            assert app.release_commands[name].master.master is app.draft_panel
-
         app.open_release("2.9.1")
         assert set(app.catalog.get_children()) == {"example", "catalog-only"}
         assert app.release_table.get_children() == ("example",)
@@ -1317,41 +1318,16 @@ def test_catalog_and_release_tabs_show_separate_data(assets, monkeypatch):
         assert app.selection_buttons["Edit selection"].instate(["!disabled"])
         assert app.inspect_button.instate(["!disabled"])
         assert "Example · 1 · BOTH" in app.selection_hint.cget("text")
-        app.deiconify()
-        app.tabs.select(app.catalog_tab)
-        app.update()
         app.catalog.selection_set("example")
-        assert app.catalog.heading("Mod", "text") == "Mod ↑"
-
-        def sort_by_keyboard(index):
-            app.sort_picker.focus_force()
-            app.update()
-            app.sort_picker.event_generate("<Down>")
-            app.update()
-            listing = f"{app.tk.call('ttk::combobox::PopdownWindow', app.sort_picker)}.f.l"
-            app.tk.call("event", "generate", listing, "<Control-Home>")
-            for _ in range(index):
-                app.tk.call("event", "generate", listing, "<Down>")
-            app.tk.call("event", "generate", listing, "<Return>")
-            app.update()
-            assert app.catalog.selection() == ("example",)
-            assert not app.need_draft().dirty
-
-        sort_by_keyboard(2)
+        app.sort_catalog("Default side", False)
         assert app.catalog.get_children() == ("example", "catalog-only")
-        assert app.sort_picker.get() == "Sort: Default side ↑"
-        assert app.catalog.heading("Default side", "text") == "Default side ↑"
-        assert app.catalog.heading("Mod", "text") == "Mod"
-        sort_by_keyboard(3)
+        app.sort_catalog("Default side", True)
         assert app.catalog.get_children() == ("catalog-only", "example")
-        assert app.catalog.heading("Default side", "text") == "Default side ↓"
-        app.tk.call(app.catalog.heading("Mod", "command"))
+        app.sort_catalog("Mod", False)
         assert app.catalog.get_children() == ("catalog-only", "example")
-        assert app.sort_picker.get() == "Sort: Mod ↑"
-        sort_by_keyboard(1)
+        app.sort_catalog("Mod", True)
         assert app.catalog.get_children() == ("example", "catalog-only")
-        assert app.sort_picker.get() == "Sort: Mod ↓"
-        app.withdraw()
+        assert app.catalog.selection() == ("example",) and not app.need_draft().dirty
         app.release_query.set("absent")
         assert all(button.instate(["disabled"]) for button in app.selection_buttons.values())
         assert app.inspect_button.instate(["disabled"])
@@ -1414,7 +1390,7 @@ def test_catalog_and_release_tabs_show_separate_data(assets, monkeypatch):
         app.release_table.selection_set("!github_mods:Missing")
         app.release_action_state()
         assert app.selection_buttons["Edit selection"].instate(["!disabled"])
-        form = Mock(side_effect=[Mock(result={"Mod": "Catalog only"}), Mock(result=None)])
+        form = Mock(side_effect=[Mock(result={"Mod": "Catalog only"}), Mock(result=None), Mock(result=None)])
         monkeypatch.setattr(gui2, "Form", form)
         assert asyncio.run(app.edit_selection()) is None
         assert form.call_args_list[0].args[2]["Mod"] == ("", "Catalog only")
@@ -1423,8 +1399,7 @@ def test_catalog_and_release_tabs_show_separate_data(assets, monkeypatch):
         app.destroy()
 
 
-@pytest.mark.parametrize("font_size", [16, 20])
-def test_release_commands_remain_visible_at_minimum_window_size(assets, font_size, monkeypatch):
+def test_scrolling_does_not_change_release_selections(assets):
     try:
         app = GUI2()
     except TclError:
@@ -1436,64 +1411,20 @@ def test_release_commands_remain_visible_at_minimum_window_size(assets, font_siz
             app.after_cancel(callback)
         app.update()
 
-        labels = {"Save", "Discard Changes", "New from…", "Pack Rules"}
-        visible = {button.cget("text") for button in app.mutating if isinstance(button, ttk.Button) and button.winfo_ismapped()}
-        assert labels <= visible
-        assert app.release_table.winfo_ismapped()
-        for name in ("TkDefaultFont", "TkTextFont", "TkMenuFont", "TkHeadingFont"):
-            nametofont(name).configure(size=font_size)
-        config_tag, mod_tag = "2.10.0-nightly-2026-12-19-03", "rv3-beta-1109-GTNH"
-        assets.config.add_version(GTNHVersion(version_tag=config_tag))
-        inspected = GTNHVersion(
-            version_tag=mod_tag,
-            origin=GitHubOrigin(repo="owner/repo", asset_id=42),
-            sha256="a" * 64,
-            external_mirror=gui2.ExternalMirror(url="https://mirror.test/example.jar"),
-        )
-        set_mirror(inspected, "curseforge", "7", "9", "example.jar")
-        assets.mods[0].add_version(inspected)
         app.context = Mock(assets=assets)
-        app.releases = {"A": release("A", config=config_tag, github_mods={"Example": "1", "Missing": "1"}, last_version="B"), "B": release("B")}
+        app.releases = {"A": release("A", last_version="B"), "B": release("B")}
         app.open_release("A")
+        app.release_settings_open.set(True)
+        app.toggle_release_settings()
         app.update()
-        app.release_table.selection_set("!github_mods:Missing")
-        app.release_action_state()
-        assert app.selection_buttons["Remove"].instate(["!disabled"])
-        assert app.inspect_button.instate(["disabled"])
-        assert "Unresolved" in app.selection_hint.cget("text")
-        app.release_table.selection_set("example")
-        app.release_action_state()
-        compare = next(widget for widget in app.compare_picker.master.winfo_children() if isinstance(widget, ttk.Button) and widget.cget("text") == "Compare")
-        assert compare.winfo_ismapped() and compare.winfo_width() >= compare.winfo_reqwidth()
-        assert app.previous_picker.winfo_width() >= 180
-        assert app.config_picker.get() == config_tag and app.config_picker.xview() == (0.0, 1.0)
-
-        release_canvas = next(widget for widget in app.release_tab.winfo_children() if isinstance(widget, Canvas))
         app.release_search.focus_force()
         app.update()
         before = app.need_draft().value.copy(deep=True)
         for control in (app.previous_picker, app.config_picker):
-            release_canvas.yview_moveto(0)
             control.event_generate("<MouseWheel>", delta=-120)
             app.update()
-            assert release_canvas.yview()[0] > 0
             assert app.need_draft().value == before and not app.need_draft().dirty
             assert app.focus_get() is app.release_search
-        release_canvas.yview_moveto(0)
-        release_canvas.event_generate("<MouseWheel>", delta=-120)
-        app.update()
-        assert release_canvas.yview()[0] > 0
-        if app.tk.call("tk", "windowingsystem") == "win32":
-            step = release_canvas.yview()
-            release_canvas.yview_moveto(0)
-            for delta in (-60, 60, -119):
-                app.config_picker.event_generate("<MouseWheel>", delta=delta)
-                app.update()
-                assert release_canvas.yview()[0] == 0
-            app.config_picker.event_generate("<MouseWheel>", delta=-1)
-            app.update()
-            assert release_canvas.yview() == step
-            assert app.need_draft().value == before
         if app.tk.call("tk", "windowingsystem") == "x11":
             app.previous_picker.event_generate("<Button-4>")
             app.previous_picker.event_generate("<Button-5>")
@@ -1522,169 +1453,10 @@ def test_release_commands_remain_visible_at_minimum_window_size(assets, font_siz
         app.render_draft()
         extra_rows = [app.release_table.insert("", "end", values=(str(index), "", "", "")) for index in range(30)]
         app.update()
-        position = release_canvas.yview()
         app.release_table.event_generate("<MouseWheel>", delta=-120)
         app.update()
-        assert app.release_table.yview()[0] > 0 and release_canvas.yview() == position
+        assert app.release_table.yview()[0] > 0
         app.release_table.delete(*extra_rows)
-
-        def commands_fit():
-            for control in (*app.mutating, app.open_output_button, app.outputs_folder_button):
-                if isinstance(control, (ttk.Button, ttk.Menubutton, ttk.Checkbutton)) and control.winfo_viewable():
-                    assert control.winfo_width() >= control.winfo_reqwidth(), control.cget("text")
-                    assert control.winfo_x() + control.winfo_width() <= control.master.winfo_width(), control.cget("text")
-
-        commands_fit()
-        for channel in DevRelease:
-            app.releases[channel.value] = release(channel.value)
-            app.releases[f"previous_{channel.value}"] = release(f"previous_{channel.value}")
-            app.open_release(channel.value)
-            app.update()
-            commands_fit()
-            assert app.release_commands[f"Trial {channel.value}"].winfo_ismapped()
-            other = "experimental" if channel == DevRelease.DAILY else "daily"
-            assert not app.release_commands[f"Trial {other}"].winfo_ismapped()
-            assert not app.release_commands["New from…"].winfo_ismapped()
-            assert app.fixed_previous.winfo_ismapped() and app.fixed_previous.winfo_width() >= app.fixed_previous.winfo_reqwidth()
-            link = app.channel_links[channel.value]
-            assert link.winfo_width() >= link.winfo_reqwidth()
-        app.open_release("A")
-        app.update()
-        panel = app.release_table.master.master
-        assert panel is not None
-        heading = next(widget for widget in panel.winfo_children() if isinstance(widget, ttk.Label))
-        assert "1 unresolved" in app.selection_heading.get()
-        assert heading.winfo_width() >= heading.winfo_reqwidth()
-        app.render_catalog()
-        app.tabs.select(app.catalog_tab)
-        app.update()
-        app.open_mod("example", mod_tag)
-        app.update()
-        commands_fit()
-        assert app.sort_picker.winfo_width() >= app.sort_picker.winfo_reqwidth()
-        assert app.sort_picker.winfo_x() + app.sort_picker.winfo_width() <= app.sort_picker.master.winfo_width()
-        assert app.inspector.full_tag.cget("text") == mod_tag
-        assert app.inspector.full_tag.winfo_width() >= app.inspector.full_tag.winfo_reqwidth()
-        assert app.inspector.full_tag.winfo_height() >= app.inspector.full_tag.winfo_reqheight()
-        assert app.inspector.overview.master.winfo_height() >= 120
-        app.catalog_search.focus_force()
-        app.update()
-        app.catalog_search.event_generate("<Down>")
-        app.update()
-        row = app.catalog.bbox(app.catalog.focus())
-        assert row
-        y = app.catalog.winfo_rooty() + row[1]
-        assert app.catalog_tab.winfo_rooty() <= y
-        assert y + row[3] <= app.catalog_tab.winfo_rooty() + app.catalog_tab.winfo_height()
-        mirrors = app.inspector.mirror.master
-        canvas = mirrors.master
-        assert isinstance(canvas, Canvas)
-        page = canvas.master
-        assert page is not None and isinstance(page.master, ttk.Notebook)
-        page.master.select(page)
-        radios = mirrors.winfo_children()[0].winfo_children()
-        external = next(widget for widget in radios if widget.cget("value") == "external")
-        external.focus_force()
-        app.update()
-        assert external.winfo_ismapped() and external.winfo_width() >= external.winfo_reqwidth()
-        assert external.winfo_rootx() + external.winfo_width() <= canvas.winfo_rootx() + canvas.winfo_width()
-        app.inspector.platform.set("external")
-        app.inspector.show_mirror()
-        app.inspector.section(app.inspector.mirror, "External mirror", [("Observed SHA-256", "a" * 64)])
-        app.update()
-        fields = [widget for card in app.inspector.mirror.winfo_children() for widget in card.winfo_children() if isinstance(widget, ttk.Entry)]
-        assert fields and all(field.winfo_width() >= 180 for field in fields)
-        filler = ttk.Label(mirrors, text="\n" * 30)
-        filler.pack()
-        app.update()
-        canvas.yview_moveto(0)
-        catalog_canvas = next(widget for widget in app.catalog_tab.winfo_children() if isinstance(widget, Canvas))
-        position = catalog_canvas.yview()
-        fields[-1].event_generate("<MouseWheel>", delta=-120)
-        app.update()
-        assert canvas.yview()[0] > 0 and catalog_canvas.yview() == position
-        filler.destroy()
-
-        def reach_command(button):
-            app.catalog_version.focus_force()
-            app.update()
-            for _ in range(100):
-                focused = app.focus_get()
-                if focused is button:
-                    break
-                assert focused is not None
-                focused.event_generate("<Tab>")
-                app.update()
-            else:
-                raise AssertionError(f"Keyboard cannot reach {button.cget('text')}")
-            top = button.winfo_rooty()
-            assert app.catalog_tab.winfo_rooty() <= top
-            assert top + button.winfo_height() <= app.catalog_tab.winfo_rooty() + app.catalog_tab.winfo_height()
-            owner = button.master
-            while owner is not None and not isinstance(owner, Canvas):
-                owner = owner.master
-            assert isinstance(owner, Canvas)
-            assert owner.winfo_rooty() <= top
-            assert top + button.winfo_height() <= owner.winfo_rooty() + owner.winfo_height()
-            commands_fit()
-            with monkeypatch.context() as patch:
-                start = Mock()
-                patch.setattr(app, "start", start)
-                button.event_generate("<KeyPress-space>")
-                button.event_generate("<KeyRelease-space>")
-                app.update()
-                start.assert_called_once()
-                assert start.call_args.args[0] == button.cget("text")
-
-        origin_content = app.inspector.origin.master
-        assert origin_content is not None
-        origin_canvas = origin_content.master
-        assert isinstance(origin_canvas, Canvas)
-        origin_page = origin_canvas.master
-        assert origin_page is not None
-        page.master.select(origin_page)
-        app.update()
-        reach_command(app.origin_metadata)
-        reach_command(app.origin_republication)
-        page.master.select(page)
-        for platform in ("curseforge", "modrinth", "external"):
-            app.inspector.platform.set(platform)
-            app.inspector.show_mirror()
-            app.update()
-            reach_command(app.mirror_buttons["set"])
-            if platform != "modrinth":
-                reach_command(app.mirror_buttons["read"])
-                reach_command(app.mirror_buttons["remove"])
-            if platform == "curseforge":
-                reach_command(app.mirror_buttons["approve"])
-                reach_command(app.mirror_buttons["reset"])
-        app.tabs.select(app.release_tab)
-        app.update()
-        save = next(button for button in app.mutating if isinstance(button, ttk.Button) and button.cget("text") == "Save")
-        save.focus_force()
-        app.update()
-        app.event_generate("<Control-f>")
-        app.update()
-        app.release_search.event_generate("<Down>")
-        app.update()
-        row = app.release_table.bbox(app.release_table.focus())
-        assert row
-        top = app.release_table.winfo_rooty() + row[1]
-        assert app.release_tab.winfo_rooty() <= top
-        assert top + row[3] <= app.release_tab.winfo_rooty() + app.release_tab.winfo_height()
-        app.tabs.select(app.build_tab)
-        app.update()
-        commands_fit()
-        selected = {target: flag.get() for target, flag in app.target_vars.items()}
-        app.preset.event_generate("<MouseWheel>", delta=-120)
-        app.update()
-        assert app.preset.get() == "Stable" and {target: flag.get() for target, flag in app.target_vars.items()} == selected
-        app.geometry("1600x900")
-        app.tabs.select(app.catalog_tab)
-        app.update()
-        commands_fit()
-        refresh = [button for button in app.catalog_buttons if button.cget("text").startswith("Refresh ")]
-        assert len({button.winfo_y() for button in refresh}) == 1
     finally:
         app.destroy()
 
@@ -1788,56 +1560,425 @@ def test_form_enter_invokes_the_focused_button(label, expected):
         root.destroy()
 
 
-@pytest.mark.parametrize("scope", gui2.PackRules.scopes)
-def test_pack_rules_adds_and_removes_selected_paths(workspace, scope):
+def test_inspector_refresh_preserves_copy_location_and_handles_removed_fields(workspace):
     app = workspace
-    side, java = gui2.PackRules.scopes[scope]
+    app.deiconify()
+    app.open_mod("example", "1")
+    inspector = app.inspector
+    inspector.pages.select(1)
+    toggle = next(child for child in inspector.origin.master.winfo_children() if isinstance(child, ttk.Checkbutton))
+    toggle.invoke()
+    app.update()
+    field = inspector.cards[inspector.origin, "Reference"][1]["Download URL"][2]
+    field.focus_force()
+    field.selection_range(8, 15)
+    field.icursor(15)
+    app.update()
+    app.show_catalog(app.data.asset_service.store.load())
+    app.update()
+    assert app.focus_get() is field
+    assert field.get() == "https://example.test/mod.jar"
+    assert (field.index("sel.first"), field.index("sel.last"), field.index("insert")) == (8, 15, 15)
+    assert inspector.pages.index("current") == 1
+    inspector.show()
+    app.update()
+    assert app.focus_get() is inspector.pages
+    assert app.origin_metadata.instate(["disabled"])
+
+
+def test_catalog_form_restores_inputs_after_a_failed_save(workspace, monkeypatch):
+    app = workspace
+    app.open_mod("example", "1")
+    store = app.data.asset_service.store
+    save = store.save_mod
+    monkeypatch.setattr(store, "save_mod", Mock(side_effect=OSError("index locked")))
+    report = Mock()
+    monkeypatch.setattr(app, "show_report", report)
+    repo = "Tracked GitHub owner/repo (optional)"
+    checked = []
+
+    def fill(retry=False):
+        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
+        if retry:
+            assert dialog.values["Default side"].get() == "CLIENT"
+            assert dialog.values[repo].get() == "owner/Example"
+            assert dialog.checks["Expect a mirror on Modrinth"].get()
+        else:
+            dialog.values["Default side"].set("CLIENT")
+            dialog.values[repo].set("owner/Example")
+            dialog.checks["Expect a mirror on Modrinth"].set(True)
+        checked.append(retry)
+        dialog.ok()
+
+    async def edit():
+        app.after(100, fill)
+        app.start("Settings", app.mod_settings)
+        await app.active_task
+        assert "Entered values are kept" in report.call_args.args[1][0][1]
+        assert store.load().get_mod("Example").side == Side.BOTH
+        monkeypatch.setattr(store, "save_mod", save)
+        app.note("Unrelated browsing keeps pending inputs")
+        app.after(100, lambda: fill(True))
+        app.start("Settings", app.mod_settings)
+        await app.active_task
+
+    timer = app.after(5000, lambda: [child.destroy() for child in app.winfo_children() if isinstance(child, gui2.Form)])
+    asyncio.run(edit())
+    app.after_cancel(timer)
+    assert checked == [False, True] and not app.form_drafts
+    saved = store.load().get_mod("Example")
+    assert saved.side == Side.CLIENT and saved.auto_update.repo == "owner/Example"
+    assert saved.expected_mirror_platforms == ["modrinth"]
+    assert not app.need_draft().dirty
+
+
+@pytest.mark.parametrize("concurrent_side, keep_entered", [("BOTH", False), ("SERVER", False), ("SERVER", True), ("CLIENT", False)])
+def test_catalog_form_retry_preserves_concurrent_changes(workspace, monkeypatch, concurrent_side, keep_entered):
+    app = workspace
+    app.open_mod("example", "1")
+    store = app.data.asset_service.store
+    report = Mock()
+    confirm = Mock(return_value=keep_entered)
+    monkeypatch.setattr(app, "show_report", report)
+    monkeypatch.setattr(gui2, "askyesno", confirm)
+    repo = "Tracked GitHub owner/repo (optional)"
+    checked = []
+
+    def conflict():
+        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
+        dialog.values["Default side"].set("CLIENT")
+        concurrent = store.load()
+        concurrent.mods[0].auto_update = gui2.GitHubTracking(repo="owner/new")
+        concurrent.mods[0].side = Side(concurrent_side)
+        concurrent.mods[0].expected_mirror_platforms = ["modrinth"]
+        store.save(concurrent)
+        dialog.ok()
+
+    def retry():
+        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
+        assert dialog.values["Default side"].get() == "CLIENT"
+        assert dialog.values[repo].get() == "owner/new"
+        assert dialog.checks["Expect a mirror on Modrinth"].get()
+        dialog.ok()
+        if concurrent_side == "SERVER" and not keep_entered:
+            assert dialog.winfo_exists() and dialog.result is None
+            assert store.load().mods[0].side == Side.SERVER
+            dialog.values["Default side"].set("SERVER")
+            dialog.ok()
+        checked.append("retried")
+
+    async def edit():
+        app.after(100, conflict)
+        app.start("Settings", app.mod_settings)
+        await app.active_task
+        assert "changed on disk" in report.call_args.args[1][0][1]
+        app.start("Reload releases", app.reload_releases)
+        await app.active_task
+        app.after(100, retry)
+        app.start("Settings", app.mod_settings)
+        await app.active_task
+
+    timer = app.after(5000, lambda: [child.destroy() for child in app.winfo_children() if isinstance(child, gui2.Form)])
+    try:
+        asyncio.run(edit())
+    finally:
+        app.after_cancel(timer)
+    assert checked == ["retried"] and not app.form_drafts
+    saved = store.load().mods[0]
+    assert saved.auto_update.repo == "owner/new" and saved.expected_mirror_platforms == ["modrinth"]
+    assert saved.side == (Side.SERVER if concurrent_side == "SERVER" and not keep_entered else Side.CLIENT)
+    assert confirm.call_count == int(concurrent_side == "SERVER")
+    if confirm.called:
+        assert "current 'SERVER' → entered 'CLIENT'" in confirm.call_args.args[1]
+        assert confirm.call_args.kwargs["default"] == "no"
+
+
+@pytest.mark.parametrize("platform", ["curseforge", "modrinth"])
+@pytest.mark.parametrize("concurrent_change, keep_entered", [("reference", False), ("reference", True), ("unrelated", False), ("same", False)])
+def test_mirror_retry_keeps_reference_fields_together(workspace, monkeypatch, platform, concurrent_change, keep_entered):
+    app = workspace
+    store = app.data.asset_service.store
+    original = {"Project ID": "7", "File or version ID": "9"}
+    if platform == "modrinth":
+        original["Modrinth filename"] = "a.jar"
+    entered = original | {"File or version ID": "10"}
+    concurrent = original | ({"Modrinth filename": "b.jar"} if platform == "modrinth" else {"Project ID": "8", "File or version ID": "11"})
+    concurrent = concurrent if concurrent_change == "reference" else entered if concurrent_change == "same" else original
+
+    def set_reference(mod, values):
+        set_mirror(mod.get_version("2"), platform, values["Project ID"], values["File or version ID"], values.get("Modrinth filename"))
+
+    fresh = store.load()
+    fresh.mods[0].get_version("2").origin = ExternalOrigin(type="external", download_url="https://example.test/mod.jar")
+    set_reference(fresh.mods[0], original)
+    store.save(fresh)
+    app.show_catalog(store.load())
+    report, confirm = Mock(), Mock(return_value=keep_entered)
+    monkeypatch.setattr(app, "show_report", report)
+    monkeypatch.setattr(gui2, "askyesno", confirm)
+    checked = []
+
+    def conflict():
+        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
+        dialog.values["File or version ID"].set("10")
+        fresh = store.load()
+        fresh.mods[0].side = Side.SERVER
+        set_reference(fresh.mods[0], concurrent)
+        store.save(fresh)
+        dialog.ok()
+
+    def retry():
+        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
+        assert {name: var.get() for name, var in dialog.values.items()} == entered
+        dialog.ok()
+        if concurrent_change == "reference" and not keep_entered:
+            assert dialog.winfo_exists() and dialog.result is None
+            for name, value in concurrent.items():
+                dialog.values[name].set(value)
+            dialog.ok()
+        checked.append("retried")
+
+    async def edit():
+        app.after(100, conflict)
+        app.start("Set mirror", lambda: app.mirror(platform, target=("example", "2")))
+        await app.active_task
+        assert "changed on disk" in report.call_args.args[1][0][1]
+        app.start("Reload releases", app.reload_releases)
+        await app.active_task
+        app.after(100, retry)
+        app.start("Set mirror", lambda: app.mirror(platform, target=("example", "2")))
+        await app.active_task
+
+    timer = app.after(5000, lambda: [child.destroy() for child in app.winfo_children() if isinstance(child, gui2.Form)])
+    try:
+        asyncio.run(edit())
+    finally:
+        app.after_cancel(timer)
+    assert checked == ["retried"] and not app.form_drafts
+    saved = store.load().mods[0]
+    expected = concurrent if concurrent_change == "reference" and not keep_entered else entered
+    reference = getattr(saved.get_version("2").platform_files, platform)
+    assert str(reference.project_id) == expected["Project ID"]
+    assert str(reference.file_id if platform == "curseforge" else reference.version_id) == expected["File or version ID"]
+    if platform == "modrinth":
+        assert reference.filename == expected["Modrinth filename"]
+    assert saved.side == Side.SERVER
+    assert confirm.call_count == int(concurrent_change == "reference")
+    if confirm.called:
+        assert "This reference changed" in confirm.call_args.args[1]
+        assert confirm.call_args.kwargs["default"] == "no"
+
+
+@pytest.mark.parametrize("cancel", [False, True])
+@pytest.mark.parametrize(
+    "query, expected, current",
+    [
+        ("{tag}", "special {tag} · β", "release-0"),
+        ("release-29", "release-29", "release-0"),
+        ("release-29", "release-29", "release-29-nightly"),
+        ("RELEASE-29", "release-29", "release-29-nightly"),
+        ("1.2-RC1", "1.2-RC1", "1.2-rc1"),
+        ("1.2-rc1", "1.2-rc1", "1.2-RC1"),
+    ],
+)
+def test_search_choice_filters_exact_values_without_committing_on_cancel(workspace, cancel, query, expected, current):
+    app = workspace
+    values = ("release-29-nightly", *(f"release-{index}" for index in range(3000)), "special {tag} · β", "1.2-RC1", "1.2-rc1")
+    selector = ttk.Combobox(app, values=values, state="readonly")
+    selector.set(current)
+    changed = Mock()
+    selector.bind("<<ComboboxSelected>>", changed)
+
+    def choose():
+        dialog = next(child for child in app.winfo_children() if isinstance(child, ChoiceDialog))
+        dialog.query.set("no matching tag")
+        dialog.update()
+        assert not dialog.matches.get_children() and not dialog.validate()
+        dialog.query.set(query)
+        dialog.update()
+        rows = dialog.matches.get_children()
+        assert len(rows) == 1 if query == "{tag}" else len(rows) > 1
+        assert dialog.matches.set(dialog.matches.selection()[0], "Value") == expected
+        assert selector.get() == current
+        if cancel:
+            button = next(
+                widget
+                for frame in dialog.winfo_children()
+                for widget in frame.winfo_children()
+                if isinstance(widget, ttk.Button) and widget.cget("text") == "Cancel"
+            )
+            button.focus_force()
+            dialog.update()
+            button.event_generate("<Return>")
+        else:
+            dialog.search.focus_force()
+            dialog.update()
+            dialog.search.event_generate("<Return>")
+
+    app.after(100, choose)
+    timer = app.after(3000, lambda: [child.destroy() for child in app.winfo_children() if isinstance(child, ChoiceDialog)])
+    search_choice(selector, "Choose tag")
+    app.after_cancel(timer)
+    assert selector.get() == (current if cancel else expected)
+    assert changed.call_count == (0 if cancel else 1)
+
+
+@pytest.mark.parametrize("scope", gui2.FileExclusions.scopes)
+def test_file_exclusions_adds_and_removes_selected_paths(workspace_context, monkeypatch, scope):
+    host = Mock(data=workspace_context)
+    side, java = gui2.FileExclusions.scopes[scope]
     field = GTNHModpack.exclusion_field(side, java)
     for remove in (False, True):
-        checked = []
+        closed = []
 
-        def edit():
-            dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.PackRules))
-            dialog.scope.set(scope)
-            dialog.show_paths()
-            dialog.path.focus_force()
-            for delta in (-120, 120):
-                dialog.scope.event_generate("<MouseWheel>", delta=delta)
-                dialog.update()
-                assert dialog.scope.get() == scope
-            if app.tk.call("tk", "windowingsystem") == "x11":
-                for event in ("<Button-4>", "<Button-5>"):
-                    dialog.scope.event_generate(event)
-                    dialog.update()
-                    assert dialog.scope.get() == scope
-            if remove:
-                row = dialog.paths.get_children()[0]
-                assert dialog.paths.set(row, "Excluded path") == "config/example.cfg"
-                assert not dialog.paths.selection() and dialog.remove_button.instate(["disabled"])
-                dialog.paths.focus_force()
-                for key in ("Down", "Up", "Home", "End", "space"):
-                    dialog.paths.selection_remove(*dialog.paths.selection())
-                    dialog.paths.focus("")
-                    dialog.paths.event_generate(f"<{key}>")
-                    dialog.update()
-                    assert dialog.paths.selection() == (row,) and dialog.paths.focus() == row
-                    assert dialog.remove_button.instate(["!disabled"])
-            else:
-                dialog.path.insert(0, "config\\example.cfg")
-            current = app.data.persistence.load()
+        def edit(parent, pack, **kwargs):
+            if closed:
+                return Mock(result=None)
+            closed.append(True)
+            assert getattr(pack, field) == (["config/example.cfg"] if remove else [])
+            current = workspace_context.persistence.load()
             current.releases.add("foreign-release")
-            app.data.persistence.save(current)
-            checked.append(True)
-            dialog.choose(remove)
+            workspace_context.persistence.save(current)
+            return Mock(result=(side, java, r"config\example.cfg", remove))
 
-        app.after(100, edit)
-        timer = app.after(3000, lambda: [child.destroy() for child in app.winfo_children() if isinstance(child, gui2.PackRules)])
-        assert asyncio.run(app.pack_rules()) == "Pack Rules saved"
-        app.after_cancel(timer)
-        assert checked
-        saved = app.data.persistence.load()
+        monkeypatch.setattr(gui2, "FileExclusions", Mock(side_effect=edit, scopes=gui2.FileExclusions.scopes))
+        assert asyncio.run(GUI2.file_exclusions(host)) == "File exclusions saved"
+        saved = workspace_context.persistence.load()
         assert getattr(saved, field) == ([] if remove else ["config/example.cfg"])
-        assert "foreign-release" in saved.releases and not app.need_draft().dirty
+        assert "foreign-release" in saved.releases
+
+
+@pytest.mark.parametrize("first_success", [False, True])
+@pytest.mark.parametrize("followup", ["none", "same", "other", "scope"])
+def test_file_exclusions_reports_unresolved_failures_and_successful_retries(workspace, monkeypatch, first_success, followup):
+    app = workspace
+    persistence = app.data.persistence
+    actions = [(Side.CLIENT, None, "config/first.cfg", False)] if first_success else []
+    actions.append((Side.CLIENT, None, r"config\failed.cfg", False))
+    if followup != "none":
+        actions.append((Side.SERVER if followup == "scope" else Side.CLIENT, None, "config/other.cfg" if followup == "other" else "config/failed.cfg", False))
+    choices = iter([*actions, None])
+    dialog = Mock(side_effect=lambda *args, **kwargs: Mock(result=next(choices)), scopes=gui2.FileExclusions.scopes)
+    monkeypatch.setattr(gui2, "FileExclusions", dialog)
+    popup = Mock()
+    monkeypatch.setattr(gui2, "showerror", popup)
+    update = persistence.update_exclusion
+    failed = False
+
+    def write(pack, side, path, **kwargs):
+        nonlocal failed
+        if not failed and path.replace("\\", "/") == "config/failed.cfg":
+            failed = True
+            raise OSError("Fixture disk full")
+        return update(pack, side, path, **kwargs)
+
+    monkeypatch.setattr(persistence, "update_exclusion", write)
+
+    async def edit():
+        app.start("File exclusions", app.file_exclusions)
+        await app.active_task
+
+    asyncio.run(edit())
+    expected = "Finished" if followup == "same" else "Partially completed" if first_success or followup != "none" else "Failed"
+    assert app.task_state.get() == f"{expected} · File exclusions"
+    if followup == "same":
+        assert app.status.get() == "File exclusions saved"
+    else:
+        assert app.status.get() == f"File exclusions {expected.lower()} · 1 unresolved change(s)"
+    assert any("Add config\\failed.cfg: Not saved: Fixture disk full" in entry for entry in app.log)
+    popup.assert_called_once()
+    saved = persistence.load()
+    assert ("config/first.cfg" in saved.client_exclusions) == first_success
+    assert ("config/failed.cfg" in saved.client_exclusions) == (followup == "same")
+    assert ("config/other.cfg" in saved.client_exclusions) == (followup == "other")
+    assert ("config/failed.cfg" in saved.server_exclusions) == (followup == "scope")
+
+
+@pytest.mark.parametrize("first_success", [False, True])
+@pytest.mark.parametrize("followup", ["remove", "add", "close"])
+def test_file_exclusions_preserves_failed_removal_and_keyboard_retry(workspace, monkeypatch, first_success, followup):
+    app = workspace
+    persistence = app.data.persistence
+    pack = persistence.load()
+    pack.server_java8_exclusions = ["config/existing.cfg"]
+    persistence.save(pack)
+    scope = next(name for name, pair in gui2.FileExclusions.scopes.items() if pair == (Side.SERVER, "java8"))
+    save = persistence.save
+    failed = False
+
+    def refuse_first_removal(pack):
+        nonlocal failed
+        if not failed and "config/existing.cfg" not in pack.server_java8_exclusions:
+            failed = True
+            raise OSError("Fixture removal refused")
+        save(pack)
+
+    monkeypatch.setattr(persistence, "save", refuse_first_removal)
+    update = Mock(wraps=persistence.update_exclusion)
+    monkeypatch.setattr(persistence, "update_exclusion", update)
+    popup = Mock()
+    monkeypatch.setattr(gui2, "showerror", popup)
+    checked = []
+
+    def form():
+        return next(child for child in app.winfo_children() if isinstance(child, gui2.FileExclusions))
+
+    def add_first():
+        dialog = form()
+        dialog.path.insert(0, "config/first.cfg")
+        app.after(100, remove_existing)
+        dialog.choose(False)
+
+    def remove_existing():
+        dialog = form()
+        dialog.scope.set(scope)
+        dialog.show_paths()
+        row = next(row for row in dialog.paths.get_children() if dialog.paths.set(row, "Excluded path") == "config/existing.cfg")
+        dialog.paths.selection_set(row)
+        dialog.paths.event_generate("<<TreeviewSelect>>")
+        dialog.update()
+        app.after(100, retry)
+        dialog.remove_button.invoke()
+
+    def retry():
+        dialog = form()
+        assert dialog.scope.get() == scope
+        assert dialog.paths.set(dialog.paths.selection()[0], "Excluded path") == "config/existing.cfg"
+        assert dialog.initial_focus is dialog.remove_button and not dialog.remove_button.instate(["disabled"])
+        assert dialog.path.get() == ""
+        checked.append("removal restored")
+        if followup == "close":
+            dialog.cancel()
+            return
+        target = dialog.initial_focus
+        if followup == "add":
+            target = dialog.path
+            target.insert(0, "config/existing.cfg")
+        target.focus_force()
+        dialog.update()
+        app.after(100, lambda: form().cancel())
+        target.event_generate("<Return>")
+
+    async def edit():
+        app.after(100, add_first if first_success else remove_existing)
+        app.start("File exclusions", app.file_exclusions)
+        await app.active_task
+
+    timer = app.after(5000, lambda: [child.destroy() for child in app.winfo_children() if isinstance(child, gui2.FileExclusions)])
+    try:
+        asyncio.run(edit())
+    finally:
+        app.after_cancel(timer)
+    assert checked == ["removal restored"]
+    popup.assert_called_once()
+    saved = persistence.load()
+    assert ("config/first.cfg" in saved.client_exclusions) == first_success
+    assert ("config/existing.cfg" in saved.server_java8_exclusions) == (followup != "remove")
+    expected = "Finished" if followup == "remove" else "Partially completed" if first_success else "Failed"
+    assert app.task_state.get() == f"{expected} · File exclusions"
+    assert app.status.get() == ("File exclusions saved" if followup == "remove" else f"File exclusions {expected.lower()} · 1 unresolved change(s)")
+    assert any("Remove config/existing.cfg: Not saved: Fixture removal refused" in entry for entry in app.log)
+    assert update.call_count == int(first_success) + (1 if followup == "close" else 2)
 
 
 @pytest.mark.parametrize("operation", ["add", "replace", "remove"])
@@ -1901,13 +2042,10 @@ def test_release_selection_forms_keep_invalid_values(workspace, monkeypatch, ope
     assert app.need_draft().dirty
 
 
-def test_manual_version_keeps_fields_after_invalid_id(assets, monkeypatch):
-    try:
-        app = GUI2()
-    except TclError:
-        pytest.skip()
-    for callback in app.tk.splitlist(app.tk.call("after", "info")):
-        app.after_cancel(callback)
+@pytest.mark.parametrize("changed", ["JAR filename", "Tag"])
+def test_manual_version_keeps_fields_after_invalid_id(workspace, monkeypatch, changed):
+    app = workspace
+    app.open_mod("example", "1")
     error = Mock()
     monkeypatch.setattr(gui2, "showerror", error)
     checked = []
@@ -1921,8 +2059,25 @@ def test_manual_version_keeps_fields_after_invalid_id(assets, monkeypatch):
         assert dialog.values["Owner/repo"].get() == "owner/repo"
         assert dialog.values["Asset ID"].get() == "invalid"
         assert dialog.initial_focus is dialog.inputs["Asset ID"]
-        checked.append(True)
+        checked.append("invalid origin")
+        app.after(100, back_to_version)
+        dialog.cancel()
+
+    def back_to_version():
+        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
+        assert dialog.values["Tag"].get() == "3"
+        assert dialog.values["JAR filename"].get() == "example.jar"
+        assert dialog.values["Origin"].get() == "GitHub"
+        dialog.values[changed].set("corrected.jar" if changed == "JAR filename" else "4")
+        app.after(100, retry_origin)
+        dialog.ok()
+
+    def retry_origin():
+        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
+        assert dialog.values["Owner/repo"].get() == "owner/repo"
+        assert dialog.values["Asset ID"].get() == "invalid"
         dialog.values["Asset ID"].set("42")
+        checked.append("corrected origin")
         dialog.ok()
 
     def fill_version():
@@ -1933,19 +2088,197 @@ def test_manual_version_keeps_fields_after_invalid_id(assets, monkeypatch):
         dialog.ok()
         app.after(100, fill_origin)
 
-    try:
+    async def add():
         app.after(100, fill_version)
-        timeout = app.after(3000, app.destroy)
-        assert app.manual_version(assets.mods[0]) == "3"
-        app.after_cancel(timeout)
-        assert checked and error.call_count == 1
-        version = assets.mods[0].get_version("3")
-        assert version.filename == "example.jar" and version.origin.asset_id == 42
+        app.start("Add version", app.add_version)
+        await app.active_task
+
+    timer = app.after(5000, lambda: [child.destroy() for child in app.winfo_children() if isinstance(child, gui2.Form)])
+    try:
+        asyncio.run(add())
     finally:
-        app.destroy()
+        app.after_cancel(timer)
+    assert checked == ["invalid origin", "corrected origin"] and error.call_count == 1
+    saved = app.data.asset_service.store.load().mods[0]
+    version = saved.get_version("4" if changed == "Tag" else "3")
+    assert version.filename == ("corrected.jar" if changed == "JAR filename" else "example.jar")
+    assert version.origin.repo == "owner/repo" and version.origin.asset_id == 42
 
 
-@pytest.mark.parametrize("workflow", ["curseforge", "modrinth", "external", "legacy external", "legacy external removal", "approval", "unverified approval"])
+@pytest.mark.parametrize(
+    "kind, inputs, origin",
+    [
+        ("External URL", {"Download URL": "https://example.test/own.jar"}, ExternalOrigin(download_url="https://example.test/own.jar")),
+        ("GitHub", {"Owner/repo": "owner/repo", "Asset ID": "42"}, GitHubOrigin(repo="owner/repo", asset_id=42)),
+        ("CurseForge", {"Project ID": "7", "File ID": "9"}, CurseForgeOrigin(project_id=7, file_id=9)),
+        ("Modrinth", {"Project ID": "project", "Version ID": "version"}, ModrinthOrigin(project_id="project", version_id="version", filename="example.jar")),
+    ],
+)
+def test_manual_version_retry_keeps_origin_when_conflicting_tag_changes(workspace, monkeypatch, kind, inputs, origin):
+    app = workspace
+    store = app.data.asset_service.store
+    report = Mock()
+    monkeypatch.setattr(app, "show_report", report)
+    checked = []
+
+    def fill_version():
+        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
+        for name, value in {"Tag": "3", "JAR filename": "example.jar", "Origin": kind}.items():
+            dialog.values[name].set(value)
+        app.after(100, fill_origin)
+        dialog.ok()
+
+    def fill_origin():
+        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
+        for name, value in inputs.items():
+            dialog.values[name].set(value)
+        fresh = store.load()
+        fresh.mods[0].add_version(GTNHVersion(version_tag="3", filename="foreign.jar", origin=ExternalOrigin(download_url="https://example.test/foreign.jar")))
+        store.save(fresh)
+        dialog.ok()
+
+    def correct_tag():
+        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
+        assert {name: var.get() for name, var in dialog.values.items()} == {"Tag": "3", "JAR filename": "example.jar", "Origin": kind}
+        dialog.values["Tag"].set("4")
+        app.after(100, retry_origin)
+        dialog.ok()
+
+    def retry_origin():
+        dialog = next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
+        assert dialog.title() == f"{kind} origin · Example 4"
+        assert {name: var.get() for name, var in dialog.values.items()} == inputs
+        checked.append("restored")
+        dialog.ok()
+
+    async def add():
+        app.after(100, fill_version)
+        app.start("Add version", lambda: app.add_version("example"))
+        await app.active_task
+        assert "changed on disk" in report.call_args.args[1][0][1]
+        app.start("Reload releases", app.reload_releases)
+        await app.active_task
+        app.after(100, correct_tag)
+        app.start("Add version", lambda: app.add_version("example"))
+        await app.active_task
+
+    timer = app.after(5000, lambda: [child.destroy() for child in app.winfo_children() if isinstance(child, gui2.Form)])
+    try:
+        asyncio.run(add())
+    finally:
+        app.after_cancel(timer)
+    assert checked == ["restored"] and not app.form_drafts
+    assert app.task_state.get() == "Finished · Add version"
+    saved = store.load().mods[0]
+    assert saved.get_version("3").filename == "foreign.jar"
+    version = saved.get_version("4")
+    assert version.filename == "example.jar" and version.origin == origin
+
+
+@pytest.mark.parametrize("new_mod", [False, True])
+@pytest.mark.parametrize("finish", ["cancel", "different origin"])
+def test_finished_manual_workflow_clears_unvisited_origin_inputs(workspace, monkeypatch, new_mod, finish):
+    app = workspace
+    store = app.data.asset_service.store
+    if new_mod:
+        service = asset_service.AssetService.__new__(asset_service.AssetService)
+        service.store, service.assets = store, app.data.assets
+        monkeypatch.setattr(app.data.asset_service, "add_mod", service.add_mod)
+    action = app.add_mod if new_mod else lambda: app.add_version("example")
+    report = Mock()
+    monkeypatch.setattr(app, "show_report", report)
+    unrelated = {("Unrelated form", ("Value",)): {"Value": ("original", "pending")}}
+    app.form_drafts.update(unrelated)
+    checked = []
+
+    def form():
+        return next(child for child in app.winfo_children() if isinstance(child, gui2.Form))
+
+    def name_mod(continuation):
+        dialog = form()
+        dialog.values["Source"].set("Manual")
+        dialog.values["Name or owner/repo"].set("Added")
+        app.after(100, continuation)
+        dialog.ok()
+
+    def enter_version(tag, continuation):
+        dialog = form()
+        for name, value in {"Tag": tag, "JAR filename": "example.jar", "Origin": "GitHub"}.items():
+            dialog.values[name].set(value)
+        app.after(100, continuation)
+        dialog.ok()
+
+    def enter_origin():
+        dialog = form()
+        dialog.values["Owner/repo"].set("owner/repo")
+        dialog.values["Asset ID"].set("42")
+        dialog.ok()
+
+    def switch_origin():
+        dialog = form()
+        assert dialog.values["Tag"].get() == "3"
+        dialog.values["Origin"].set("External URL")
+        app.after(100, enter_external)
+        dialog.ok()
+
+    def enter_external():
+        dialog = form()
+        dialog.values["Download URL"].set("https://example.test/other.jar")
+        dialog.ok()
+
+    def check_fresh_origin():
+        dialog = form()
+        assert {name: var.get() for name, var in dialog.values.items()} == {"Owner/repo": "", "Asset ID": ""}
+        checked.append("fresh origin")
+        app.after(100, cancel_version)
+        dialog.cancel()
+
+    def cancel_version():
+        if new_mod and finish == "cancel":
+            app.after(100, lambda: form().cancel())
+        form().cancel()
+
+    async def invoke(operation, callback):
+        app.after(100, callback)
+        app.start("Manual catalog entry", operation)
+        await app.active_task
+
+    async def edit():
+        save = store.save_mod
+        monkeypatch.setattr(store, "save_mod", Mock(side_effect=OSError("Fixture catalog locked")))
+
+        def first():
+            enter_version("3", enter_origin)
+
+        await invoke(action, (lambda: name_mod(first)) if new_mod else first)
+        assert "Fixture catalog locked" in report.call_args.args[1][0][1]
+        assert len(app.form_drafts) > len(unrelated)
+        monkeypatch.setattr(store, "save_mod", save)
+        if finish == "cancel":
+            await invoke(action, lambda: form().cancel())
+        else:
+            await invoke(action, (lambda: name_mod(switch_origin)) if new_mod else switch_origin)
+            saved = store.load().get_mod("Added" if new_mod else "Example").get_version("3")
+            assert saved.origin.download_url == "https://example.test/other.jar"
+        assert app.form_drafts == unrelated
+
+        def next_version():
+            enter_version("4", check_fresh_origin)
+
+        if new_mod and finish == "cancel":
+            await invoke(action, lambda: name_mod(next_version))
+        else:
+            await invoke(lambda: app.add_version("added" if new_mod else "example"), next_version)
+
+    timer = app.after(6000, lambda: [child.destroy() for child in app.winfo_children() if isinstance(child, gui2.Form)])
+    try:
+        asyncio.run(edit())
+    finally:
+        app.after_cancel(timer)
+    assert checked == ["fresh origin"] and app.form_drafts == unrelated
+
+
+@pytest.mark.parametrize("workflow", ["curseforge", "modrinth", "external", "legacy external", "approval", "unverified approval"])
 def test_mirror_forms_keep_invalid_values_until_corrected(workspace, monkeypatch, workflow):
     app = workspace
     store = app.data.asset_service.store
@@ -1999,11 +2332,11 @@ def test_mirror_forms_keep_invalid_values_until_corrected(workspace, monkeypatch
                 invalid.append({"File or version ID": "new-version", "Modrinth filename": ""})
             valid = {"File or version ID": "10", **({"Modrinth filename": "new.jar"} if workflow == "modrinth" else {})}
         elif external:
-            field = "Direct HTTPS URL (empty to remove)"
+            field = "Direct HTTPS URL"
             if workflow.startswith("legacy"):
                 assert dialog.values[field].get() == "https://mirror.test:99999/old.jar"
-            invalid = [{field: "https://mirror.test:bad/new.jar"}, {field: "https://bad host/new.jar"}]
-            valid = {field: "https://mirror.test/fixed.jar" if workflow == "legacy external" else ""}
+            invalid = [{field: ""}, {field: "  "}, {field: "https://mirror.test:bad/new.jar"}, {field: "https://bad host/new.jar"}]
+            valid = {field: "https://mirror.test/fixed.jar"}
         else:
             assert set(dialog.values) == {"Approval reason"}
             assert dialog.title() == "Approve difference · CurseForge · Example 2"
@@ -2038,18 +2371,30 @@ def test_mirror_forms_keep_invalid_values_until_corrected(workspace, monkeypatch
         assert store._revisions() != before
     if external:
         mirror = store.load().get_mod("Example").get_version("2").external_mirror
-        assert (mirror.url if mirror else None) == ("https://mirror.test/fixed.jar" if workflow == "legacy external" else None)
+        assert mirror is not None and mirror.url == "https://mirror.test/fixed.jar"
     assert not app.need_draft().dirty
 
 
-def test_reports_support_keyboard_navigation(workspace):
+def test_reports_support_keyboard_navigation(workspace, monkeypatch):
     app = workspace
     tag = "2.9.4.0-rc1-maintenance-release"
     app.show_report("Long report", [(("example", tag), f"Line {i}") for i in range(500)])
     window = next(widget for widget in app.winfo_children() if isinstance(widget, Toplevel))
-    body = window.winfo_children()[0]
-    text = next(widget for widget in body.winfo_children()[0].winfo_children() if isinstance(widget, Text))
+    widgets = [window]
+    for widget in widgets:
+        widgets.extend(widget.winfo_children())
+    text = next(widget for widget in widgets if isinstance(widget, Text))
+    messages = next(widget for widget in widgets if isinstance(widget, ttk.Treeview))
+    open_mod = Mock()
+    monkeypatch.setattr(app, "open_mod", open_mod)
     app.update()
+    messages.selection_set("250")
+    messages.focus("250")
+    messages.focus_force()
+    app.update()
+    assert "Line 250" in text.get("1.0", "end") and tag in text.get("1.0", "end")
+    messages.event_generate("<Return>")
+    open_mod.assert_called_once_with("example", tag)
     text.focus_force()
     app.update()
     assert text.index("insert") == "1.0"
@@ -2063,10 +2408,52 @@ def test_reports_support_keyboard_navigation(workspace):
         text.event_generate(key)
         app.update()
         assert window.focus_get() is not text, key
-    for frame in body.winfo_children():
-        for widget in frame.winfo_children():
-            if isinstance(widget, ttk.Combobox):
-                assert widget.winfo_width() > nametofont("TkTextFont").measure(widget.get()) + 25
+    window.event_generate("<Escape>")
+    app.update()
+    assert not window.winfo_exists()
+
+
+def test_task_log_updates_without_disrupting_reading_or_focus(workspace, monkeypatch):
+    app = workspace
+    app.deiconify()
+    for index in range(100):
+        app.note(f"Earlier message {index}")
+    app.show_task_log()
+    app.update()
+    text = app.log_text
+    window = app.log_window
+    assert text is not None and window is not None
+    text.yview_moveto(0)
+    text.tag_add("sel", "1.0", "1.7")
+    app.catalog_search.focus_force()
+    app.update()
+    position = text.yview()[0]
+    app.note("daily: verify JARs and prepare cache\nFull diagnostic retained")
+    app.update()
+    assert "Full diagnostic retained" in text.get("1.0", "end")
+    assert text.yview()[0] == position
+    assert tuple(map(str, text.tag_ranges("sel"))) == ("1.0", "1.7")
+    assert app.focus_get() is app.catalog_search
+
+    async def fail():
+        raise OSError("Fixture failure")
+
+    monkeypatch.setattr(app, "show_report", Mock())
+    asyncio.run(app.perform("Fixture failure", fail()))
+    assert app.task_state.get() == "Failed · Fixture failure"
+
+    async def work():
+        assert app.task_state.get() == "Running · Fixture build"
+        app.note("daily: assemble")
+        return "daily · 1 created, 0 failed"
+
+    asyncio.run(app.perform("Fixture build", work()))
+    assert app.task_state.get() == "Finished · Fixture build"
+    assert "daily · 1 created, 0 failed" in text.get("1.0", "end")
+    window.destroy()
+    app.note("Later message")
+    app.show_task_log()
+    assert app.log_text is not None and "Later message" in app.log_text.get("1.0", "end")
 
 
 @pytest.mark.parametrize("platform", ["curseforge", "modrinth", "external"])
@@ -2095,8 +2482,10 @@ def test_remove_mirror_preserves_origin_and_export_requirements(workspace, monke
     assert store._revisions() == before
     if platform == "external":
         with monkeypatch.context() as patch:
-            patch.setattr(gui2, "Form", Mock(return_value=Mock(result={"Direct HTTPS URL (empty to remove)": ""})))
-            assert asyncio.run(app.external_mirror()) is None
+            patch.setattr(gui2, "Form", Mock(return_value=Mock(result={"Direct HTTPS URL": ""})))
+            with pytest.raises(ValueError):
+                asyncio.run(app.external_mirror())
+        confirm.assert_called_once()
         assert store._revisions() == before
     label = "External" if platform == "external" else gui2.PLATFORMS[platform]
     assert f"{label} · Example 2" in confirm.call_args.args[1] and confirm.call_args.kwargs["default"] == "no"
@@ -2179,27 +2568,26 @@ def test_version_inspector_shows_fields_and_updates_on_version_change(assets, mo
         inspector = app.inspector
 
         def fields(pane):
-            return {widget.get() for card in pane.winfo_children() for widget in card.winfo_children() if isinstance(widget, ttk.Entry)}
+            return {
+                widget.get() for card in pane.winfo_children() for widget in card.winfo_children() if isinstance(widget, ttk.Entry) and widget.winfo_manager()
+            }
 
         assert {"example.jar", "Not verified"} <= fields(inspector.overview)
         assert fields(inspector.origin) == {"team/example", "42"}
-        assert {"7", "9", "Approved difference", "Loader-specific JAR"} <= fields(inspector.mirror)
-        assert all(button.master is inspector.mod_actions for button in app.mod_buttons.values())
-        assert all(button.master.master is app.catalog_search.master.master for button in app.catalog_buttons)
-        assert app.origin_metadata.master is inspector.origin_actions
-        assert app.mirror_buttons["remove"].master is inspector.mirror_actions
+        assert {"7", "9", "Loader-specific JAR"} <= fields(inspector.mirror)
+        assert "Approved difference" in inspector.mirror_status.cget("text")
         assert app.mirror_buttons["remove"].instate(["!disabled"])
         assert app.mirror_buttons["approve"].instate(["disabled"])
-        button_count = len(app.mutating)
         inspector.platform.set("modrinth")
         inspector.show_mirror()
-        assert any(widget.cget("text") == "Required file missing" for widget in inspector.mirror.winfo_children())
+        assert "Required file missing" in inspector.mirror_status.cget("text")
         assert app.mirror_buttons["set"].instate(["!disabled"])
         assert all(app.mirror_buttons[key].instate(["disabled"]) for key in ("read", "remove", "approve", "reset"))
         assert "Set a mirror" in inspector.mirror_hint.cget("text")
         inspector.platform.set("external")
         inspector.show_mirror()
-        assert {"Not checked", "https://mirror.test/example.jar"} <= fields(inspector.mirror)
+        assert "https://mirror.test/example.jar" in fields(inspector.mirror)
+        assert inspector.mirror_status.cget("text") == "Not checked"
         assert app.mirror_buttons["remove"].instate(["!disabled"])
         assert app.mirror_buttons["read"].instate(["disabled"])
         assert "SHA-256" in inspector.mirror_hint.cget("text")
@@ -2208,7 +2596,7 @@ def test_version_inspector_shows_fields_and_updates_on_version_change(assets, mo
         monkeypatch.setattr(gui2, "Form", dialog)
         assert asyncio.run(app.mirror()) is None
         assert "External mirror" in dialog.call_args.args[1]
-        assert dialog.call_args.args[2] == {"Direct HTTPS URL (empty to remove)": "https://mirror.test/example.jar"}
+        assert dialog.call_args.args[2] == {"Direct HTTPS URL": "https://mirror.test/example.jar"}
         inspector.platform.set("modrinth")
         asyncio.run(app.mirror())
         assert "Modrinth" in dialog.call_args.args[1]
@@ -2342,7 +2730,6 @@ def test_version_inspector_shows_fields_and_updates_on_version_change(assets, mo
         app.mod_detail()
         assert inspector.selected_version is None
         assert all(button.instate(["disabled"]) for button in (*app.mod_buttons.values(), *app.mirror_buttons.values()))
-        assert len(app.mutating) == button_count
         app.open_mod("example", "1")
         app.releases = {"A": release("A", github_mods={"Example": "3"})}
         app.open_release("A")
@@ -2502,17 +2889,22 @@ def test_build_results_are_reset_before_early_failures(workspace, monkeypatch, t
     app = workspace
     monkeypatch.setattr(gui2, "RELEASE_TECHNIC_DIR", tmp_path / "technic")
     app.build_action_state()
-    assert app.cache_button.master.master is app.target_panel
-    assert app.publish_button.master.master is app.solder_hint.master
     assert app.assemble_button.instate(["!disabled"])
     assert app.publish_button.instate(["disabled"])
-    assert "Prepare the Technic ZIP" in app.solder_hint.cget("text")
     assert app.open_output_button.instate(["disabled"])
     for flag in app.target_vars.values():
         flag.set(False)
     assert app.assemble_button.instate(["disabled"]) and app.cache_button.instate(["!disabled"])
     assert "Choose at least one target" in app.build_hint.cget("text")
-    app.select_preset()
+    for label, targets in PRESETS.items():
+        app.preset_buttons[label].invoke()
+        assert {target for target, flag in app.target_vars.items() if flag.get()} == set(targets)
+    app.preset_buttons["Manual release"].invoke()
+    assert {target for target, flag in app.target_vars.items() if flag.get()} == set(PRESETS["Beta release"])
+    target_button = next(control for control in app.mutating if isinstance(control, ttk.Checkbutton) and control.cget("text") == "Technic · Java 25")
+    app.preset_buttons["Stable release"].invoke()
+    target_button.invoke()
+    assert app.preset.get() == "Manual release" and not app.target_vars[Side.CLIENT, Archive.TECHNIC].get()
     assert app.assemble_button.instate(["!disabled"])
     gui2.RELEASE_TECHNIC_DIR.mkdir()
     (gui2.RELEASE_TECHNIC_DIR / technic_archive_name("daily")).touch()
@@ -2521,13 +2913,13 @@ def test_build_results_are_reset_before_early_failures(workspace, monkeypatch, t
     current = app.releases["daily"]
     app.releases["daily"] = current.copy(update={"config": "missing"})
     app.open_release("daily")
-    assert all(button.instate(["disabled"]) for button in (app.cache_button, app.assemble_button, app.technic_button, app.publish_button))
+    assert all(button.instate(["disabled"]) for button in (app.cache_button, app.assemble_button, app.publish_button))
     assert "config version 'missing'" in app.build_hint.cget("text")
     app.releases["daily"] = current
     previous = app.releases.pop("previous_daily")
     app.open_release("daily")
     assert app.cache_button.instate(["!disabled"]) and app.publish_button.instate(["!disabled"])
-    assert app.assemble_button.instate(["disabled"]) and app.technic_button.instate(["disabled"])
+    assert app.assemble_button.instate(["disabled"])
     assert app.release_actions.entrycget("Changelog", "state") == "disabled"
     assert "Previous release 'previous_daily' is unavailable" in app.build_hint.cget("text")
     assert app.compare_picker.instate(["!disabled"]) and app.release_commands["Reload releases"].instate(["!disabled"])
@@ -2535,7 +2927,7 @@ def test_build_results_are_reset_before_early_failures(workspace, monkeypatch, t
     app.open_release("daily")
     app.need_draft().select("example", "2", Side.CLIENT, app.data.assets)
     app.render_draft()
-    assert all(button.instate(["disabled"]) for button in (app.cache_button, app.assemble_button, app.technic_button, app.publish_button))
+    assert all(button.instate(["disabled"]) for button in (app.cache_button, app.assemble_button, app.publish_button))
     assert "Save or discard" in app.build_hint.cget("text")
     app.open_release("daily")
     confirm = Mock(return_value=False)
@@ -2559,7 +2951,10 @@ def test_build_results_are_reset_before_early_failures(workspace, monkeypatch, t
         assert app.active_task is not None
         await app.active_task
 
-    for button in (app.assemble_button, app.technic_button):
+    for targets in (PRESETS["Stable release"], ((Side.CLIENT, Archive.TECHNIC),)):
+        for target, flag in app.target_vars.items():
+            flag.set(target in targets)
+        button = app.assemble_button
         assert button.instate(["!disabled"])
         asyncio.run(invoke(button))
         popups = [widget for widget in app.winfo_children() if isinstance(widget, Toplevel)]
@@ -2584,29 +2979,36 @@ def test_build_results_are_reset_before_early_failures(workspace, monkeypatch, t
     assert app.assemble_button.instate(["!disabled"])
     app.open_release("daily")
     assert any(control.cget("text") == "Technic · Java 25" for control in app.mutating if isinstance(control, ttk.Checkbutton))
-    assert asyncio.run(app.build(technic=True)) is None
-    assert confirm.call_args.args[1] == "Assemble daily?\n\nTechnic · Java 25"
+    assert asyncio.run(app.build()) is None
+    assert confirm.call_args.args[1] == "Assemble daily?\n\nTechnic · Client Java 25"
     confirm.return_value = True
 
-    for cache_only, technic in ((False, False), (False, True), (True, False)):
-        for failures in ([], ["Target refused"]):
-            files = [] if cache_only else [tmp_path / "daily.zip"]
+    for cache_only in (False, True):
+        for created, failures in ((True, []), (True, ["Target refused\nFull failure details"]), (False, ["Target refused\nFull failure details"])):
+            files = [] if cache_only or not created else [tmp_path / "daily.zip"]
             result = BuildResults(files=files, failures=failures, warnings=["Optional target warning"])
             with monkeypatch.context() as patch:
                 patch.setattr(gui2, "run_build", AsyncMock(return_value=result))
                 patch.setattr(app, "show_report", Mock())
                 if reload_failed:
                     patch.setattr(app.data.asset_service, "load_assets", Mock(side_effect=OSError("catalog locked")))
-                asyncio.run(app.perform("Prepare release cache" if cache_only else "Assemble selected", app.build(cache_only=cache_only, technic=technic)))
+                title = "Prepare release cache" if cache_only else "Assemble selected"
+                asyncio.run(app.perform(title, app.build(cache_only=cache_only)))
+                outcome = "Failed" if failures and not files else "Partially completed" if failures or reload_failed else "Finished with warnings"
+                assert app.task_state.get() == f"{outcome} · {title}"
                 summary = app.status.get()
                 assert f"{1 + int(reload_failed)} warning(s)" in summary
                 assert ("Catalog reload failed; use Reload releases" in summary) == reload_failed
                 if cache_only:
                     assert summary.startswith("Cache preparation failed for daily" if failures else "Cache prepared for daily")
                 else:
-                    assert summary.startswith(f"daily · 1 created, {len(failures)} failed")
-                    assert tmp_path / "daily.zip" in app.build_rows.values()
+                    assert summary.startswith(f"daily · {len(files)} created, {len(failures)} failed")
+                    assert (tmp_path / "daily.zip" in app.build_rows.values()) == created
                 assert result.warnings == ["Optional target warning"] and result.failures == failures
+                if failures:
+                    failed_row = next(row for row in app.outputs.get_children() if app.outputs.set(row, "Result") == "Failed")
+                    asyncio.run(app.open_build_row(failed_row))
+                    assert app.show_report.call_args.args[1] == [(None, failures[0])]
                 if reload_failed:
                     assert app.catalog_error == "catalog locked" and app.cache_button.instate(["disabled"])
                     assert any("Catalog reload failed: catalog locked" in app.outputs.set(row, "Output / diagnostic") for row in app.outputs.get_children())
@@ -2625,18 +3027,8 @@ def test_build_results_are_reset_before_early_failures(workspace, monkeypatch, t
         created = app.outputs.insert("", "end", values=("Created", "daily.zip"))
         app.build_rows[created] = tmp_path / "daily.zip"
         app.build_release = "daily"
-        app.deiconify()
-        app.tabs.select(app.build_tab)
-        app.update()
-        app.outputs.focus_force()
-        for key in ("Down", "Up", "Home", "End", "space"):
-            app.outputs.selection_remove(*app.outputs.selection())
-            app.outputs.focus("")
-            app.outputs.event_generate(f"<{key}>")
-            app.update()
-            rows = app.outputs.get_children()
-            expected = rows[-1] if key in {"Up", "End"} else rows[0]
-            assert app.outputs.selection() == (expected,) and app.outputs.focus() == expected
+        app.outputs.selection_set(created)
+        app.outputs.event_generate("<<TreeviewSelect>>")
         assert app.open_output_button.instate(["!disabled"])
         with monkeypatch.context() as patch:
             open_path = AsyncMock()

@@ -18,9 +18,8 @@ from daxxl.release_controller import BETA_RELEASE_ARCHIVES, FULL_RELEASE_ARCHIVE
 from daxxl.services.artifact_service import platform_reference
 from daxxl.services.download_service import ReleaseDownloadError
 
-STABLE_TARGETS = tuple(target for target in FULL_RELEASE_ARCHIVES if target[1] != Archive.MODRINTH)
-PRESETS = {"Stable": STABLE_TARGETS, "Beta/RC": tuple(BETA_RELEASE_ARCHIVES)}
-TARGETS = (*STABLE_TARGETS, (Side.CLIENT_JAVA9, Archive.ZIP))
+TARGETS = tuple(target for target in FULL_RELEASE_ARCHIVES if target[1] != Archive.MODRINTH)
+PRESETS = {"Stable release": TARGETS, "Beta release": tuple(BETA_RELEASE_ARCHIVES)}
 PREPARE_CACHE_LABEL = "Prepare release cache"
 
 
@@ -146,12 +145,10 @@ def saved_release(context: AppContext, name: str, *, revision: bytes | None = No
 def target_label(target: tuple[Side, Archive], *, compact: bool = False) -> str:
     side, archive = target
     if archive == Archive.TECHNIC:
-        return f"Technic · Java {TECHNIC_JAVA_VERSION}"
+        return f"Technic · {'Client ' if not compact else ''}Java {TECHNIC_JAVA_VERSION}"
     label = side.archive_name().replace("_", " ")
     if compact:
-        label = label.replace("Java ", "")
-        if archive != Archive.ZIP:
-            label = label.removeprefix("Client ")
+        label = label.removeprefix("Client ").removeprefix("Server ")
     return f"{archive.value} · {label}"
 
 
