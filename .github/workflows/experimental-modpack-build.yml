@@ -94,6 +94,7 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.NIGHTLY_GITHUB_TOKEN }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           uv run python -m daxxl.cli.generate_changelog --previous-release-name "$last_non_experimental_release_name" experimental > "$experimental_changelog_file"
 

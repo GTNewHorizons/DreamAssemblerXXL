@@ -61,6 +61,7 @@ jobs:
       - name: Generate daily manifest
         env:
           GITHUB_TOKEN: ${{ secrets.NIGHTLY_GITHUB_TOKEN }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: uv run python -m daxxl.cli.generate_daily --id "${{ github.run_number }}" --update-available
 
       - name: Check for daily manifest changes
@@ -151,6 +152,7 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.NIGHTLY_GITHUB_TOKEN }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
           uv run python -m daxxl.cli.generate_changelog --previous-release-name "$last_non_daily_release_name" daily > "$daily_non_daily_changelog_file"
 

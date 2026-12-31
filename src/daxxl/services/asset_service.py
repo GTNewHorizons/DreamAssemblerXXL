@@ -239,7 +239,12 @@ class AssetService:
             old = existing.get(release.tag_name)
             if old is not None and (not isinstance(old.origin, GitHubOrigin) or old.origin.repo.casefold() != repo.casefold()):
                 continue
-            candidate = version_from_release(release, mod.versionable_type, repo=repo)
+            candidate = version_from_release(
+                release,
+                mod.versionable_type,
+                repo=repo,
+                recorded_origin=old.origin if old is not None and isinstance(old.origin, GitHubOrigin) else None,
+            )
             if candidate is None:
                 continue
             if old is None:

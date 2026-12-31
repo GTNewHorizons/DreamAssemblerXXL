@@ -340,7 +340,7 @@ class ArtifactService:
             release = AttributeDict(response.json())
             if release.tag_name != tag:
                 raise ValueError("GitHub returned a different tag")
-            candidate = version_from_release(release, mod.versionable_type, repo=origin.repo)
+            candidate = version_from_release(release, mod.versionable_type, repo=origin.repo, recorded_origin=origin)
             if candidate is None or not isinstance(candidate.origin, GitHubOrigin) or candidate.origin.asset_id is None or not candidate.sha256:
                 raise ValueError("The replacement was not uniquely identified and verified")
             if candidate.origin.asset_id != origin.asset_id or old_hash not in (None, candidate.sha256):

@@ -74,14 +74,20 @@ class GTNHVersion(GTNHBaseModel):
         return self.origin.browser_download_url if self.origin is not None else self.browser_download_url
 
 
-def version_from_release(release: AttributeDict, versionable_type: VersionableType, repo: str | None = None) -> GTNHVersion | None:
+def version_from_release(
+    release: AttributeDict,
+    versionable_type: VersionableType,
+    repo: str | None = None,
+    *,
+    recorded_origin: GitHubOrigin | None = None,
+) -> GTNHVersion | None:
     """
     Get ModVersion and assets from a GitRelease
     :param release: GithubRelease
     :return: ModVersion
     """
     version = release.tag_name
-    asset, extra_assets = get_asset(release, versionable_type, reject_ambiguous=repo is not None)
+    asset, extra_assets = get_asset(release, versionable_type, reject_ambiguous=repo is not None, recorded_origin=recorded_origin)
 
     if not asset:
         return None
@@ -117,6 +123,7 @@ def get_asset(
     versionable_type: VersionableType,
     *,
     reject_ambiguous: bool = False,
+    recorded_origin: GitHubOrigin | None = None,
 ) -> tuple[AttributeDict | None, list[AttributeDict]]:
     """
     Get mod assets from a release; excludes dev, source, and api jars
@@ -127,7 +134,7 @@ def get_asset(
     is_dev = tag_name.endswith("-dev")
 
     release_assets = [AttributeDict(a) for a in release.assets]
-    found_main_asset = None
+    main_assets = []
     extra_assets = []
     for asset in release_assets:
         asset_name = asset.name
@@ -150,6 +157,11 @@ def get_asset(
                 asset_name.endswith(s)
                 for s in [
                     "dev.jar",
+                    "dev-preshadow.jar",
+                    "predowngrade.jar",
+                    "deobf.jar",
+                    "lib.jar",
+                    "src.jar",
                     "sources.jar",
                     "api.jar",
                     "api2.jar",
@@ -163,8 +175,20 @@ def get_asset(
             if not asset_name.endswith(".zip"):
                 continue
 
-        if found_main_asset is not None and reject_ambiguous:
-            raise ValueError(f"Ambiguous primary JAR for {tag_name!r}: {found_main_asset.name}, {asset.name}")
-        found_main_asset = asset
+        main_assets.append(asset)
 
-    return found_main_asset, extra_assets
+    if recorded_origin is not None:
+        matching_assets = [
+            asset
+            for asset in main_assets
+            if (
+                asset.get("id") == recorded_origin.asset_id
+                if recorded_origin.asset_id is not None
+                else recorded_origin.download_url is not None and recorded_origin.download_url in (asset.get("url"), asset.get("browser_download_url"))
+            )
+        ]
+        if matching_assets:
+            main_assets = matching_assets
+    if len(main_assets) > 1 and reject_ambiguous:
+        raise ValueError(f"Ambiguous primary JAR for {tag_name!r}: {', '.join(asset.name for asset in main_assets)}")
+    return main_assets[-1] if main_assets else None, extra_assets
