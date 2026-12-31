@@ -1,4 +1,5 @@
 {
-  "latest_version": "3.5.11-GTNH",
+  "latest_version": "3.5.12-GTNH",
+  "needs_attention": false,
   "private": false
 }

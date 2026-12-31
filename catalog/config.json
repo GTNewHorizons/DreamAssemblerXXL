@@ -1,5 +1,6 @@
 {
-  "latest_version": "2.10.0-nightly-2026-12-27",
+  "archived_versions": [],
+  "latest_version": "2.10.0-nightly-2026-12-31",
   "name": "GT-New-Horizons-Modpack",
   "needs_attention": false,
   "repo_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack",
@@ -8824,6 +8825,36 @@
       "prerelease": false,
       "tagged_at": "2026-12-27T18:17:02+00:00",
       "version_tag": "2.10.0-nightly-2026-12-27"
+    },
+    {
+      "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-30/2.10.0-nightly-2026-12-30.zip",
+      "changelog": "",
+      "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/973853161",
+      "extra_assets": [],
+      "filename": "2.10.0-nightly-2026-12-30.zip",
+      "prerelease": false,
+      "tagged_at": "2026-12-30T20:15:34+00:00",
+      "version_tag": "2.10.0-nightly-2026-12-30"
+    },
+    {
+      "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-30-02-pre/2.10.0-nightly-2026-12-30-02-pre.zip",
+      "changelog": "",
+      "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/974293793",
+      "extra_assets": [],
+      "filename": "2.10.0-nightly-2026-12-30-02-pre.zip",
+      "prerelease": false,
+      "tagged_at": "2026-12-30T21:55:40+00:00",
+      "version_tag": "2.10.0-nightly-2026-12-30-02-pre"
+    },
+    {
+      "browser_download_url": "https://github.com/GTNewHorizons/GT-New-Horizons-Modpack/releases/download/2.10.0-nightly-2026-12-31/2.10.0-nightly-2026-12-31.zip",
+      "changelog": "",
+      "download_url": "https://api.github.com/repos/GTNewHorizons/GT-New-Horizons-Modpack/releases/assets/978938720",
+      "extra_assets": [],
+      "filename": "2.10.0-nightly-2026-12-31.zip",
+      "prerelease": false,
+      "tagged_at": "2026-12-31T16:03:48+00:00",
+      "version_tag": "2.10.0-nightly-2026-12-31"
     }
   ]
 }
