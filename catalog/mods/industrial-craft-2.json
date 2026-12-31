@@ -1,0 +1,11 @@
+{
+  "auto_update": null,
+  "curseforge_project_id": 242638,
+  "expected_mirror_platforms": [],
+  "external_url": "https://www.curseforge.com/minecraft/mc-mods/industrial-craft",
+  "legacy_section": "external_mods",
+  "license": "ARR",
+  "maven": "https://maven.ic2.player.to/net/industrial-craft/industrialcraft-2/",
+  "modrinth_project_id": null,
+  "name": "Industrial Craft 2"
+}

@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/Thaumic_Exploration",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "CC-BY-NC-SA-4.0",
+  "modrinth_project_id": null,
+  "name": "Thaumic_Exploration",
+  "repo_url": "https://github.com/GTNewHorizons/Thaumic_Exploration",
+  "side": "BOTH"
+}

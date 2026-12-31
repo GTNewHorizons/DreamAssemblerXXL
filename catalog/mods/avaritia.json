@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/Avaritia",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "MIT License",
+  "modrinth_project_id": null,
+  "name": "Avaritia",
+  "repo_url": "https://github.com/GTNewHorizons/Avaritia",
+  "side": "BOTH"
+}

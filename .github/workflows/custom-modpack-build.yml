@@ -60,12 +60,9 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.NIGHTLY_GITHUB_TOKEN }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: |
-          uv run python -m daxxl.cli.download_release "${DAXXL_TAG}"
-          uv run python -m daxxl.cli.assemble_release CLIENT "${DAXXL_TAG}"
-          uv run python -m daxxl.cli.assemble_release SERVER "${DAXXL_TAG}"
-          uv run python -m daxxl.cli.assemble_release CLIENT_JAVA9 "${DAXXL_TAG}"
-          uv run python -m daxxl.cli.assemble_release SERVER_JAVA9 "${DAXXL_TAG}"
+          uv run python -m daxxl.cli.assemble_custom "${DAXXL_TAG}"
 
       - name: Save cached mod zips
         uses: actions/cache/save@v5
@@ -82,18 +79,7 @@ jobs:
           echo "# GTNH build ${DAXXL_TAG}" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
 
-          echo "## Github mods" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Mod | Version | Side |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| --- | ------- | ---- |" >> "$GITHUB_STEP_SUMMARY"
-          jq -r '.github_mods | keys[] as $k | ["", $k, .[$k].version, .[$k].side, ""] | join(" | ") | ltrimstr(" ")' "releases/manifests/${DAXXL_TAG}.json" | sort -f >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-
-          echo "## External mods" >> "$GITHUB_STEP_SUMMARY"
-          echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "| Mod | Version | Side |" >> "$GITHUB_STEP_SUMMARY"
-          echo "| --- | ------- | ---- |" >> "$GITHUB_STEP_SUMMARY"
-          jq -r '.external_mods | keys[] as $k | ["", $k, .[$k].version, .[$k].side, ""] | join(" | ") | ltrimstr(" ")' "releases/manifests/${DAXXL_TAG}.json" | sort -f >> "$GITHUB_STEP_SUMMARY"
+          jq -r -f scripts/manifest_summary.jq "releases/manifests/${DAXXL_TAG}.json" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Relocate built zips
         shell: bash

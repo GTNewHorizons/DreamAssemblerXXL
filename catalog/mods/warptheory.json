@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/WarpTheory",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "custom license, allows for redistribution and edit",
+  "modrinth_project_id": null,
+  "name": "WarpTheory",
+  "repo_url": "https://github.com/GTNewHorizons/WarpTheory",
+  "side": "BOTH"
+}

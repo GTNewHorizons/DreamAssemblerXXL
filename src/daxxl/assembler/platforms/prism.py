@@ -17,7 +17,6 @@ from daxxl.defs import (
 from daxxl.models.gtnh_release import GTNHRelease
 from daxxl.models.gtnh_version import GTNHVersion
 from daxxl.models.mod_info import GTNHModInfo
-from daxxl.utils import normalize_archive_permissions
 
 
 class PrismAssembler(GenericAssembler):
@@ -92,33 +91,20 @@ class PrismAssembler(GenericAssembler):
 
         # +1 for the metadata file
         self.delta_progress = 100 / (len(self.get_mods(side)) + self.get_amount_of_files_in_config(side) + self.get_amount_of_files_in_locales() + 1)
-        await GenericAssembler.assemble(self, side, verbose)
+        async with self.open_archive(side) as archive:
+            await self.add_pack_contents(side, archive, verbose)
+            await self.add_localisation_files(archive, self.prism_modpack_files.as_posix())
+            self.add_prism_meta_data(side, archive)
 
-        with ZipFile(self.get_archive_path(side), "a", compression=ZIP_DEFLATED) as archive:
-            await self.add_localisation_files(archive, str(self.prism_modpack_files.as_posix()))  # otherwise file check fails
-            # on windows
-            await normalize_archive_permissions(archive)
-
-        await self.add_prism_meta_data(side)
-
-    async def add_prism_meta_data(self, side: Side) -> None:
-        """
-        Method used to add additional meta data to the prism archive.
-
-        :param side: client side
-        :return: None
-        """
-
-        with ZipFile(self.get_archive_path(side), "a", compression=ZIP_DEFLATED) as archive:
-            if self.task_progress_callback is not None:
-                self.task_progress_callback(self.delta_progress, "adding archive's metadata to the archive")
-            if not side.is_java9():
-                archive.writestr(str(self.prism_archive_root) + "/mmc-pack.json", MMC_PACK_JSON)
-            archive.writestr(
-                str(self.prism_archive_root) + "/instance.cfg",
-                PRISM_PACK_INSTANCE.format(f"GTNH {self.release.get_display_version(self.context.counter, with_date=self.release.is_dev_version)}"),
-            )
-            with archive.open(str(self.prism_archive_root) + "/gtnh_icon.png", "w") as target:
-                with open(PRISM_ASSETS_DIR / "gtnh_icon.png", "rb") as icon:
-                    shutil.copyfileobj(icon, target)
-            await normalize_archive_permissions(archive)
+    def add_prism_meta_data(self, side: Side, archive: ZipFile) -> None:
+        if self.task_progress_callback is not None:
+            self.task_progress_callback(self.delta_progress, "adding archive's metadata to the archive")
+        if not side.is_java9():
+            archive.writestr(str(self.prism_archive_root) + "/mmc-pack.json", MMC_PACK_JSON)
+        archive.writestr(
+            str(self.prism_archive_root) + "/instance.cfg",
+            PRISM_PACK_INSTANCE.format(f"GTNH {self.release.get_display_version(self.context.counter, with_date=self.release.is_dev_version)}"),
+        )
+        with archive.open(str(self.prism_archive_root) + "/gtnh_icon.png", "w") as target:
+            with open(PRISM_ASSETS_DIR / "gtnh_icon.png", "rb") as icon:
+                shutil.copyfileobj(icon, target)

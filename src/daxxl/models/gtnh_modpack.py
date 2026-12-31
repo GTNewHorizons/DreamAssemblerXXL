@@ -19,38 +19,31 @@ class GTNHModpack(GTNHBaseModel):
     client_java9_exclusions: list[str] = Field(default_factory=list)
     server_java9_exclusions: list[str] = Field(default_factory=list)
 
-    def add_exclusion(self, side: Side, exclusion: str) -> bool:
-        if side == Side.CLIENT:
-            if exclusion in self.client_exclusions:
-                log.warn(f"{Fore.YELLOW}{exclusion} is already in {side} side exclusions{Fore.RESET}")
-                return False
-            self.client_exclusions.append(exclusion)
-            log.info(f"{Fore.GREEN}{exclusion} has been added to {side} side exclusions{Fore.RESET}")
-            return True
-        if side == Side.SERVER:
-            if exclusion in self.server_exclusions:
-                log.warn(f"{Fore.YELLOW}{exclusion} is already in {side} side exclusions{Fore.RESET}")
-                return False
-            self.server_exclusions.append(exclusion)
-            log.info(f"{Fore.GREEN}{exclusion} has been added to {side} side exclusions{Fore.RESET}")
-            return True
-        raise ValueError(f"{side} isn't a valid side")
+    @staticmethod
+    def exclusion_field(side: Side, java: str | None = None) -> str:
+        if side not in {Side.CLIENT, Side.SERVER} or java not in {None, "java8", "java9"}:
+            raise ValueError(f"Invalid exclusion scope: {side} / {java}")
+        return f"{side.value.lower()}_{java + '_' if java else ''}exclusions"
 
-    def delete_exclusion(self, side: Side, exclusion: str) -> bool:
-        if side == Side.CLIENT:
-            self.client_exclusions.sort()
-            if exclusion not in self.client_exclusions:
-                log.warn(f"{Fore.YELLOW}{exclusion} is not in {side} side exclusions{Fore.RESET}")
-                return False
-            self.client_exclusions.remove(exclusion)
-            log.info(f"{Fore.GREEN}{exclusion} has been removed from {side} side exclusions{Fore.RESET}")
-            return True
-        if side == Side.SERVER:
-            self.server_exclusions.sort()
-            if exclusion not in self.server_exclusions:
-                log.warn(f"{Fore.YELLOW}{exclusion} is not in {side} side exclusions{Fore.RESET}")
-                return False
-            self.server_exclusions.remove(exclusion)
-            log.info(f"{Fore.GREEN}{exclusion} has been removed from {side} side exclusions{Fore.RESET}")
-            return True
-        raise ValueError(f"{side} isn't a valid side")
+    def add_exclusion(self, side: Side, exclusion: str, *, java: str | None = None) -> bool:
+        field = self.exclusion_field(side, java)
+        paths = getattr(self, field)
+        exclusion = exclusion.replace("\\", "/")
+        if any(path.replace("\\", "/") == exclusion for path in paths):
+            log.warn(f"{Fore.YELLOW}{exclusion} is already in {field}{Fore.RESET}")
+            return False
+        setattr(self, field, [*paths, exclusion])
+        log.info(f"{Fore.GREEN}{exclusion} has been added to {field}{Fore.RESET}")
+        return True
+
+    def delete_exclusion(self, side: Side, exclusion: str, *, java: str | None = None) -> bool:
+        field = self.exclusion_field(side, java)
+        paths = getattr(self, field)
+        exclusion = exclusion.replace("\\", "/")
+        remaining = [path for path in paths if path.replace("\\", "/") != exclusion]
+        if remaining == paths:
+            log.warn(f"{Fore.YELLOW}{exclusion} is not in {field}{Fore.RESET}")
+            return False
+        setattr(self, field, remaining)
+        log.info(f"{Fore.GREEN}{exclusion} has been removed from {field}{Fore.RESET}")
+        return True

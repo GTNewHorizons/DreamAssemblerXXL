@@ -10,7 +10,7 @@ from async_tkinter_loop import async_mainloop
 from ttkthemes import ThemedTk
 
 from daxxl.defs import RELEASE_TECHNIC_DIR, ROOT_DIR, Archive, DevRelease, Position, Side, technic_archive_name
-from daxxl.exceptions import ReleaseNotFoundException, SideAlreadySetException
+from daxxl.exceptions import InvalidReleaseException, ReleaseNotFoundException, SideAlreadySetException
 from daxxl.gtnh_logger import get_logger
 from daxxl.gui.exclusion.exclusion_panel import ExclusionPanel, ExclusionPanelCallback
 from daxxl.gui.external.external_panel import ExternalPanel, ExternalPanelCallback
@@ -21,7 +21,7 @@ from daxxl.models.gtnh_release import GTNHRelease
 from daxxl.models.mod_info import GTNHModInfo
 from daxxl.release_controller import ReleaseController
 from daxxl.services.solder import publish_solder
-from daxxl.services.solder_config import load_solder_config
+from daxxl.services.solder_config import load_solder_config, solder_build_options
 
 logger = get_logger(__name__)
 
@@ -117,11 +117,15 @@ class Window(ThemedTk, Tk):
         self.global_reset_callback: Callable[[], None] = self.modpack_list_frame.action_frame.progress_bar_global.reset
         self.current_task_reset_callback: Callable[[], None] = self.modpack_list_frame.action_frame.progress_bar_current_task.reset
 
+        async def confirm_cache(message: str) -> bool:
+            return askyesno("Use verified legacy cache", message, parent=self, default="no")
+
         self.controller: ReleaseController = ReleaseController(
             progress_callback=self.progress_callback,
             global_callback=self.global_callback,
             global_reset_callback=self.global_reset_callback,
             current_task_reset_callback=self.current_task_reset_callback,
+            confirm_legacy_cache=confirm_cache,
         )
 
         # frame for the github mods
@@ -213,15 +217,7 @@ class Window(ThemedTk, Tk):
         settings = load_solder_config()
         if any(not settings[key].strip() for key in ("url", "pack", "token")):
             raise ValueError(f"Fill in url, pack and token in {ROOT_DIR / 'solder.json'}, then click Publish Solder build again.")
-        build_options: dict[str, Any] = {key: settings[key] for key in ("minecraft", "forge", "min_java", "java_runtime") if settings.get(key)}
-        for key in ("min_memory", "requests_per_minute"):
-            if settings.get(key):
-                try:
-                    build_options[key] = int(settings[key])
-                    if build_options[key] <= 0:
-                        raise ValueError
-                except ValueError:
-                    raise ValueError(f"{key} in solder.json must be a positive integer.") from None
+        build_options = solder_build_options(settings)
         version = self.controller.version
         if not version:
             raise ValueError("Load a release before publishing to Solder.")
@@ -232,13 +228,15 @@ class Window(ThemedTk, Tk):
         self.current_task_reset_callback()
         self.global_reset_callback()
         try:
+            desired_versions, jar_hashes = await self.controller.technic_publication_requirements()
             published = await publish_solder(
                 archive=archive,
                 version=version,
                 url=settings["url"],
                 pack=settings["pack"],
                 token=settings["token"],
-                desired_versions=await self.controller.technic_package_versions(),
+                desired_versions=desired_versions,
+                jar_hashes=jar_hashes,
                 confirm_replace=lambda: askyesno(
                     "Replace Solder build?",
                     f"Solder build {settings['pack']}/{version} already exists. Delete it and publish this build in its place?",
@@ -352,6 +350,9 @@ class Window(ThemedTk, Tk):
         :param side: the default side to apply
         :return: None
         """
+        if not self.toggled:
+            return
+        self.trigger_toggle()
         try:
             if not await self.controller.set_mod_side_default(mod_name, side):
                 showerror(
@@ -360,6 +361,15 @@ class Window(ThemedTk, Tk):
                 )
         except SideAlreadySetException as e:
             showwarning("Side already set up", str(e))
+        except (OSError, ValueError) as error:
+            showerror("Cannot save default side", str(error))
+            context = await self.controller.get_context()
+            mod = context.assets.get_mod(mod_name)
+            for frame in (self.github_panel.mod_info_frame, self.external_mod_frame.mod_info_frame):
+                if frame.current_mod_name == mod_name:
+                    frame.side_default.set(mod.side.value)
+        finally:
+            self.trigger_toggle()
 
     @with_error_dialog(
         title="An error occurred while adding an exclusion",
@@ -519,12 +529,15 @@ class Window(ThemedTk, Tk):
         except ReleaseNotFoundException:
             showerror("incorrect version detected", f"modpack version {release} doesn't exist")
             return
+        except (InvalidReleaseException, OSError, ValueError) as error:
+            name = release if isinstance(release, str) else release.version
+            showerror("Cannot load release", f"{name}: {error}")
+            return
 
+        self.github_panel.modpack_version.set(release_object.config)
+        self.modpack_list_frame.modpack_list.set_loaded_version(release_object.version)
         if not init:
             showinfo("version loaded successfully!", f"modpack version {release_object.version} loaded successfully!")
-        else:
-            # display the loaded version at boot
-            self.modpack_list_frame.modpack_list.set_loaded_version(self.controller.version)
 
     async def add_gtnh_version(self, release_name: str, previous_version: str) -> None:
         """
@@ -534,8 +547,22 @@ class Window(ThemedTk, Tk):
         :param previous_version: the previous modpack version
         :return: None
         """
-        if await self.controller.add_gtnh_version(release_name, previous_version):
+        if not self.toggled:
+            return
+        self.trigger_toggle()
+        try:
+            saved = await self.controller.add_gtnh_version(release_name, previous_version)
+        except (ReleaseNotFoundException, InvalidReleaseException, OSError, ValueError) as error:
+            showerror("Cannot save release", str(error))
+            return
+        finally:
+            self.trigger_toggle()
+        if saved:
+            self.modpack_list_frame.populate_data(await self.controller.get_releases())
+            self.modpack_list_frame.modpack_list.set_loaded_version(release_name)
             showinfo("release successfully generated", f"modpack version {release_name} successfully generated!")
+        else:
+            showerror("Cannot save release", f"Release {release_name!r} already exists. Load it before updating it.")
 
     async def delete_gtnh_version(self, release_name: str) -> None:
         """
@@ -544,9 +571,27 @@ class Window(ThemedTk, Tk):
         :param release_name: name of the release
         :return: None
         """
-        await self.controller.delete_gtnh_version(release_name)
+        if not self.toggled:
+            return
+        try:
+            release = await self.controller.release_for_deletion(release_name)
+            if not askyesno("Delete release?", f"Delete the selected release {release_name}?", parent=self, default="no"):
+                return
+            self.trigger_toggle()
+            try:
+                warning = await self.controller.delete_gtnh_version(release)
+            finally:
+                self.trigger_toggle()
+        except (ReleaseNotFoundException, OSError, ValueError) as error:
+            showerror("Cannot delete release", str(error))
+            return
+        self.modpack_list_frame.populate_data(await self.controller.get_releases())
         self.modpack_list_frame.modpack_list.set_loaded_version(self.controller.version)
-        showinfo("release successfully deleted", f"modpack version {release_name} successfully deleted!")
+        self.github_panel.modpack_version.set(self.controller.gtnh_config)
+        if warning:
+            showwarning("Release deleted", warning)
+        else:
+            showinfo("release successfully deleted", f"modpack version {release_name} successfully deleted!")
 
     def show(self) -> None:
         """
@@ -585,24 +630,28 @@ class Window(ThemedTk, Tk):
 
         :return: None
         """
-        # load last gtnh version if there is any:
-        releases: list[GTNHRelease] = await self.controller.get_releases()
-        if len(releases) > 0:
-            await self.load_gtnh_version(releases[-1], init=True)
-
-        data_github_mods: GithubPanelData = GithubPanelData(
-            github_mod_list=await self.controller.get_repos(),
-            modpack_versions=await self.controller.get_modpack_versions(),
-            current_modpack_version=self.controller.gtnh_config,
-        )
-
+        try:
+            data_github_mods = GithubPanelData(
+                github_mod_list=await self.controller.get_repos(),
+                modpack_versions=await self.controller.get_modpack_versions(),
+                current_modpack_version=self.controller.gtnh_config,
+            )
+            external_mods = await self.controller.get_external_modlist()
+        except (OSError, ValueError) as error:
+            message = str(error)
+            if isinstance(error, FileNotFoundError) and (ROOT_DIR / "gtnh-assets.json").is_file() and not (ROOT_DIR / "catalog/format.json").exists():
+                message += "\n\nInstall the catalog with: uv run --locked python -m daxxl.cli.catalog migrate"
+            showerror("Cannot load catalog", message)
+            return
         self.github_panel.populate_data(data_github_mods)
+        self.external_mod_frame.populate_data(external_mods)
 
-        self.external_mod_frame.populate_data(await self.controller.get_external_modlist())
-
-        self.modpack_list_frame.populate_data(await self.controller.get_releases())
+        releases = await self.controller.get_releases()
+        self.modpack_list_frame.populate_data(releases)
         self.exclusion_frame_server.populate_data(await self.controller.get_modpack_exclusions(Side.SERVER))
         self.exclusion_frame_client.populate_data(await self.controller.get_modpack_exclusions(Side.CLIENT))
+        if releases:
+            await self.load_gtnh_version(releases[-1], init=True)
 
     def run(self) -> None:
         """

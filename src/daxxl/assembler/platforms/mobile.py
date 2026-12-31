@@ -1,6 +1,6 @@
 from collections.abc import Callable
 from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZipFile
 
 from daxxl.app_context import AppContext
 from daxxl.assembler.downloader import get_asset_version_cache_location
@@ -16,7 +16,6 @@ from daxxl.defs import (
 from daxxl.models.gtnh_release import GTNHRelease
 from daxxl.models.gtnh_version import GTNHVersion
 from daxxl.models.mod_info import GTNHModInfo
-from daxxl.utils import normalize_archive_permissions
 
 
 class MobileAssembler(GenericAssembler):
@@ -80,11 +79,6 @@ class MobileAssembler(GenericAssembler):
     def get_archive_path(self, side: Side) -> Path:
         return RELEASE_MOBILE_DIR / f"GT_New_Horizons_{self.release.version}.mrpack"
 
-    async def run_stuff_before_assembling(self, side: Side) -> None:
-        # moving this from last step to first step because right now amethyst has a huge perf issue finding the mrpack
-        # json if it's not in the first zip entry
-        await self.add_mobile_meta_data(side)
-
     async def assemble(self, side: Side, verbose: bool = False) -> None:
         if side is not Side.CLIENT_JAVA9:
             raise ValueError(f"Only valid sides are {Side.CLIENT_JAVA9.value}, got {side.value}")
@@ -92,30 +86,18 @@ class MobileAssembler(GenericAssembler):
         # +1 for the metadata file
         self.delta_progress = 100 / (len(self.get_mods(side)) + self.get_amount_of_files_in_config(side) + self.get_amount_of_files_in_locales() + 1)
 
-        await GenericAssembler.assemble(self, side, verbose)
+        async with self.open_archive(side) as archive:
+            # Amethyst expects the metadata in the first ZIP entry for fast loading.
+            self.add_mobile_meta_data(archive)
+            await self.add_pack_contents(side, archive, verbose)
+            await self.add_localisation_files(archive, self.mobile_modpack_files.as_posix())
 
-        with ZipFile(self.get_archive_path(side), "a", compression=ZIP_DEFLATED) as archive:
-            await self.add_localisation_files(archive, str(self.mobile_modpack_files.as_posix()))  # otherwise file check fails
-            # on windows
-            await normalize_archive_permissions(archive)
-
-    async def add_mobile_meta_data(self, side: Side) -> None:
-        """
-        Method used to add additional meta data to the mobile archive.
-
-        :param side: client side
-        :return: None
-        """
-
-        with ZipFile(self.get_archive_path(side), "a", compression=ZIP_DEFLATED) as archive:
-            if self.task_progress_callback is not None:
-                self.task_progress_callback(self.delta_progress, "adding archive's metadata to the archive")
-
-            version_id = self.release.get_display_version(self.context.counter, with_date=False)
-            name = f"GT:NH {version_id}"  # the version is also added in the name as amethyst does not show
-            archive.writestr("modrinth.index.json", MRPACK_METADATA.format(name, version_id))
-
-            await normalize_archive_permissions(archive)
+    def add_mobile_meta_data(self, archive: ZipFile) -> None:
+        if self.task_progress_callback is not None:
+            self.task_progress_callback(self.delta_progress, "adding archive's metadata to the archive")
+        version_id = self.release.get_display_version(self.context.counter, with_date=False)
+        name = f"GT:NH {version_id}"  # Amethyst doesn't display the version separately.
+        archive.writestr("modrinth.index.json", MRPACK_METADATA.format(name, version_id))
 
     def _modify_lwjgl3ify_config(self, file_entry: str, data: bytes) -> bytes:
         data = self._change_forge_entry_or_raise(data=data, forge_key=LWJGL3IFY_SHARED_CONTEXT_ENTRY, replacement="false", file_entry=file_entry)

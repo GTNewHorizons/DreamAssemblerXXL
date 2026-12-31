@@ -696,10 +696,6 @@
       "version": "1.3.4",
       "side": "CLIENT"
     },
-    "Mobs-Info": {
-      "version": "0.5.6-GTNH",
-      "side": "BOTH"
-    },
     "BeeBetterAtBees-GTNH": {
       "version": "0.4.3-GTNH",
       "side": "CLIENT"
@@ -803,13 +799,21 @@
     "AE2NoUltimatePatterns": {
       "version": "1.0.1",
       "side": "BOTH"
-    }
-  },
-  "external_mods": {
-    "Automagy": {
+    },
+    "Automagy-GTNH": {
       "version": "0.28.2",
       "side": "BOTH"
     },
+    "ThaumicMachina": {
+      "version": "0.2.1",
+      "side": "BOTH"
+    },
+    "CompactKineticGenerators": {
+      "version": "1.0",
+      "side": "BOTH"
+    }
+  },
+  "external_mods": {
     "BiblioCraft": {
       "version": "1.11.7",
       "side": "BOTH"
@@ -862,10 +866,6 @@
       "version": "1.0.5",
       "side": "SERVER"
     },
-    "Thaumic Machina": {
-      "version": "0.2.1",
-      "side": "BOTH"
-    },
     "Advanced Solar Panel For 1.7.10 (Unofficial)": {
       "version": "1.7.10 Edition",
       "side": "BOTH"
@@ -892,10 +892,6 @@
     },
     "TC-4-Tweaks": {
       "version": "1.5.39",
-      "side": "BOTH"
-    },
-    "Compact Kinetic Generators": {
-      "version": "1.0",
       "side": "BOTH"
     },
     "Craft-Presence": {
@@ -928,6 +924,10 @@
     },
     "Bug-Torch": {
       "version": "1.2.14",
+      "side": "BOTH"
+    },
+    "Mobs Info": {
+      "version": "0.5.6-GTNH",
       "side": "BOTH"
     }
   }

@@ -1,7 +1,7 @@
 import bisect
 from functools import cached_property
 
-from pydantic import Field
+from pydantic import Field, PrivateAttr
 
 from daxxl.defs import UNKNOWN_VERSION, Side
 from daxxl.exceptions import NoModAssetFound
@@ -20,10 +20,7 @@ class AvailableAssets(GTNHBaseModel):
     config: GTNHConfig
     translations: GTNHTranslations
     mods: list[GTNHModInfo] = Field(default_factory=list)
-    latest_experimental: int
-    latest_successful_experimental: int
-    latest_daily: int
-    latest_successful_daily: int
+    _catalog_revision: dict[str, bytes] | None = PrivateAttr(default=None)
 
     def add_mod(self, mod: GTNHModInfo) -> None:
         log.info(f"Adding {mod.name}")
@@ -58,6 +55,11 @@ class AvailableAssets(GTNHBaseModel):
 
     def has_mod(self, mod_name: str) -> bool:
         return mod_name in self._modmap
+
+    def mods_by_id(self) -> dict[str, GTNHModInfo]:
+        from daxxl.services.catalog_store import catalog_id
+
+        return {mod._catalog_id or catalog_id(mod.name): mod for mod in self.mods}
 
     def get_mod(self, mod_name: str) -> GTNHModInfo:
         """

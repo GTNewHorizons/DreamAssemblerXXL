@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/Natura",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "Original code is CC0 1.0 Universal Public Domain Dedication, original texutures are Creative Commons 3.0 (no license specified, assuming Creative Commons 3.0 Attribution Unported), GTNH modifications are licensed under the GNU Lesser General Public License v3.0.",
+  "modrinth_project_id": null,
+  "name": "Natura",
+  "repo_url": "https://github.com/GTNewHorizons/Natura",
+  "side": "BOTH"
+}

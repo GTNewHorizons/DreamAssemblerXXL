@@ -1,0 +1,15 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/Automagy-GTNH",
+    "type": "github"
+  },
+  "curseforge_project_id": 222153,
+  "expected_mirror_platforms": [],
+  "external_url": "https://www.curseforge.com/minecraft/mc-mods/automagy",
+  "legacy_section": "github_mods",
+  "license": "All Rights Reserved (fallback)",
+  "modrinth_project_id": null,
+  "name": "Automagy-GTNH",
+  "repo_url": "https://github.com/GTNewHorizons/Automagy-GTNH",
+  "side": "BOTH"
+}

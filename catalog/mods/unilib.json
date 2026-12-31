@@ -1,0 +1,11 @@
+{
+  "auto_update": null,
+  "curseforge_project_id": 1056812,
+  "expected_mirror_platforms": [],
+  "external_url": "https://legacy.curseforge.com/minecraft/mc-mods/unilib",
+  "legacy_section": "external_mods",
+  "license": "MIT",
+  "modrinth_project_id": null,
+  "name": "UniLib",
+  "side": "CLIENT"
+}

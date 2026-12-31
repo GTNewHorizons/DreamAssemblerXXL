@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/ForbiddenMagic",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "Do What The F*ck You Want To Public License",
+  "modrinth_project_id": null,
+  "name": "ForbiddenMagic",
+  "repo_url": "https://github.com/GTNewHorizons/ForbiddenMagic",
+  "side": "BOTH"
+}

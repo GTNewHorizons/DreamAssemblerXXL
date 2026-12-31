@@ -169,8 +169,6 @@ class ReleaseList(LabelFrame, TtkLabelFrame):
             if callback is not None:
                 callback(release_name)
 
-            self.set_loaded_version(release_name)
-
     def btn_add_command(self, callback: Callable[[str, str], Task[None]] | None = None) -> None:
         """
         Callback for the button self.btn_add.
@@ -178,30 +176,18 @@ class ReleaseList(LabelFrame, TtkLabelFrame):
         :param callback: external call back to process added release name.
         :return: None
         """
-        release_name: str = self.modpack.get()
-        listbox_entries: list[str] = self.listbox.get_values()
-        if release_name != "":
-            previous_release: str | None = simpledialog.askstring(
-                title="Enter the previous modpack version", prompt="Please enter the previous modpack version:"
-            )
-            if previous_release is None:  # pressed cancel
-                return
-
-            # invalid input
-            if previous_release not in listbox_entries or previous_release == release_name:
-                showerror(
-                    "Invalid previous version",
-                    "You must provide a valid version corresponding to the previous pack version.",
-                )
-                return
-
-            if callback is not None:
-                callback(release_name, previous_release)
-
-        if release_name not in listbox_entries:
-            self.listbox.insert(-1, release_name)
-
-        self.set_loaded_version(release_name)
+        release_name = self.modpack.get().strip()
+        if not release_name:
+            return
+        previous_release = simpledialog.askstring(title="Enter the previous modpack version", prompt="Please enter the previous modpack version:")
+        if previous_release is None:
+            return
+        previous_release = previous_release.strip()
+        if not previous_release or previous_release == release_name:
+            showerror("Invalid previous version", "Enter the name of a different release.")
+            return
+        if callback is not None:
+            callback(release_name, previous_release)
 
     def btn_delete_command(self, callback: Callable[[str], Task[None]] | None = None) -> None:
         """
@@ -214,7 +200,6 @@ class ReleaseList(LabelFrame, TtkLabelFrame):
         if self.listbox.has_selection():
             index: int = self.listbox.get()
             release_name: str = self.listbox.get_value_at_index(index)
-            self.listbox.delete_value_at_index(index)
             if callback is not None:
                 callback(release_name)
 

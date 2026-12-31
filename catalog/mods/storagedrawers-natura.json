@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/StorageDrawers-Natura",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "MIT",
+  "modrinth_project_id": null,
+  "name": "StorageDrawers-Natura",
+  "repo_url": "https://github.com/GTNewHorizons/StorageDrawers-Natura",
+  "side": "NONE"
+}

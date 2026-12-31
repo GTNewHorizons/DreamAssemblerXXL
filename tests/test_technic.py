@@ -6,13 +6,14 @@ import shlex
 import threading
 import time
 from types import SimpleNamespace
-from unittest.mock import AsyncMock, create_autospec
+from unittest.mock import AsyncMock, Mock, create_autospec
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 import httpx
 import pytest
 
 from daxxl.app_context import AppContext
+from daxxl.assembler.assembler_controller import ReleaseAssemblerController
 from daxxl.assembler.platforms.generic_assembler import GenericAssembler
 from daxxl.assembler.platforms.technic import TechnicAssembler, build_java_args_package, java_args_version
 from daxxl.defs import SERVER_ASSETS_DIR, Archive, ModSource, Side
@@ -270,6 +271,17 @@ def test_single_update_archive_contains_only_new_or_changed_packages(technic, tm
     elif baseline == "java_args_only":
         previous.github_mods = technic.release.github_mods
         previous.external_mods = technic.release.external_mods
+    technic.context.mod_pack.client_exclusions = ["config/common.cfg"]
+    technic.context.mod_pack.client_java8_exclusions = ["config/java8.cfg"]
+    technic.context.mod_pack.client_java9_exclusions = ["config/modern.cfg", "config/modern-only.cfg"]
+    technic.context.mod_pack.server_java9_exclusions = ["config/server.cfg"]
+    technic.context.comparison = Mock(generate_changelog=Mock(return_value={}))
+    controller = ReleaseAssemblerController(technic.context, technic.release)
+    expected_previous = None if baseline == "first_release" else previous
+    assert controller.technic_assembler.previous_release is expected_previous
+    assert technic.context.comparison.generate_changelog.call_args.args[1] is expected_previous
+    technic = controller.technic_assembler
+    monkeypatch.setattr(technic.context.release_service, "get_release", Mock(side_effect=AssertionError("Previous release must stay pinned")))
     mods = technic.get_mods(Side.CLIENT)
     expected = {("regular", "1"), ("lwjgl3ify", "3.0.37"), ("other-java9", "1"), ("external-java9", "1")}
     assert {(mod.name, version.version_tag) for mod, version in mods} == expected
@@ -296,10 +308,13 @@ def test_single_update_archive_contains_only_new_or_changed_packages(technic, tm
             original_packages[mod.name] = buffer.getvalue()
     profile_path = tmp_path / "lwjgl3ify-3.0.37-version.json"
     profile_path.write_bytes(lwjgl_profile())
-    technic.context.downloader = SimpleNamespace(download_version_json=AsyncMock(return_value=profile_path))
+    download = AsyncMock(return_value=profile_path)
+    technic.context.downloader = Mock(download_version_json=download)
     if config_changed:
         with ZipFile(tmp_path / "config.zip", "w") as archive:
             archive.writestr("config/test.cfg", "some config")
+            for name in ("common", "java8", "modern", "modern-only", "server"):
+                archive.writestr(f"config/{name}.cfg", name)
     technic.changelog_path = tmp_path / "changes.md"
     technic.changelog_path.write_text("changes", encoding="utf-8")
     monkeypatch.setattr(module, "get_asset_version_cache_location", lambda mod, version: tmp_path / version.filename)
@@ -315,8 +330,8 @@ def test_single_update_archive_contains_only_new_or_changed_packages(technic, tm
     path = output / "GT_New_Horizons_2.9.0-RC-2_(updated mods).zip"
     assert list(output.iterdir()) == [path]
     assert sum(progress) == pytest.approx(100)
-    download = technic.context.downloader.download_version_json
     download.assert_awaited_once()
+    assert download.await_args is not None
     assert download.await_args.args[1].version_tag == "3.0.37"
     selection, packages = read_technic_packages(path)
     assert selection == dict(desired)
@@ -330,7 +345,9 @@ def test_single_update_archive_contains_only_new_or_changed_packages(technic, tm
             assert archive.read(entry) == original_packages[name], "Nested ZIP bytes/MD5 must not change"
         if config_changed:
             with ZipFile(io.BytesIO(archive.read("mods/config/config-1.zip"))) as nested:
+                assert set(nested.namelist()) == {"config/test.cfg", "config/java8.cfg", "config/server.cfg", "changes.md"}
                 assert nested.read("config/test.cfg") == b"some config"
+                assert nested.read("config/java8.cfg") == b"java8"
                 assert nested.read("changes.md") == b"changes"
         data = archive.read(java.path)
         with ZipFile(io.BytesIO(data)) as nested:
@@ -421,7 +438,7 @@ def test_regenerating_refreshes_lwjgl_profile_at_the_same_tag(technic, tmp_path,
     asyncio.run(run())
 
 
-def test_assembly_cache_tracks_release_edits_and_resets_progress(monkeypatch):
+def test_assembly_rechecks_assets_and_tracks_release_edits(monkeypatch):
     progress = {"task": 0, "global": 0}
 
     def advance(bar, amount):
@@ -452,7 +469,7 @@ def test_assembly_cache_tracks_release_edits_and_resets_progress(monkeypatch):
     monkeypatch.setattr("daxxl.release_controller.ReleaseAssemblerController", TestAssembler)
 
     async def run():
-        await controller.pre_assembling()  # A preceding changelog action cached the first selection.
+        await controller.pre_assembling()
         controller.set_modpack_version("second")
         await controller.assemble_release(Side.CLIENT, Archive.TECHNIC)
         controller.set_github_mod_version("lwjgl3ify", "3.0.40")
@@ -461,5 +478,5 @@ def test_assembly_cache_tracks_release_edits_and_resets_progress(monkeypatch):
 
     asyncio.run(run())
     assert assembled == [("second", "3.0.37"), ("second", "3.0.40"), ("second", "3.0.40")]
-    assert download.await_count == 3  # Only the identical last run can reuse the cached inputs.
+    assert download.await_count == 4  # Even an identical selection rechecks the JARs in the cache.
     assert progress == {"task": 100, "global": 100}

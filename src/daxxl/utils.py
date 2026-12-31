@@ -1,6 +1,8 @@
 import asyncio
 import os
 import stat
+from collections.abc import Awaitable
+from contextlib import contextmanager
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -59,13 +61,42 @@ async def normalize_archive_permissions(archive: ZipFile) -> None:
         await asyncio.sleep(0)
 
 
-def atomic_write_text(path: Path, data: str) -> None:
+async def wait_for_file_io(operation: Awaitable[Any]) -> Any:
+    """Keep handles open until the worker finishes, even when the caller is cancelled."""
+    task = asyncio.ensure_future(operation)
+    try:
+        return await asyncio.shield(task)
+    except asyncio.CancelledError:
+        await asyncio.gather(task, return_exceptions=True)
+        raise
+
+
+def atomic_write_text(path: Path, data: str, *, newline: str | None = None) -> None:
     temporary = path.with_name(f"{path.name}.tmp")
     try:
-        with open(temporary, "w", encoding="utf-8") as f:
+        with open(temporary, "w", encoding="utf-8", newline=newline) as f:
             f.write(data)
             f.flush()
             os.fsync(f.fileno())
         temporary.replace(path)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+@contextmanager
+def file_write_lock(path: Path):
+    path.parent.mkdir(exist_ok=True)
+    with path.open("a+b") as lock:
+        try:
+            if os.name == "nt":
+                import msvcrt
+
+                lock.seek(0)
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+
+                fcntl.flock(lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as error:
+            raise ValueError(f"{path.stem} is locked by another writer. Retry after it finishes.") from error
+        yield

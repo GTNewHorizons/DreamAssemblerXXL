@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/Gravitation-Suite-Neo",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "All Rights Reserved (fallback)",
+  "modrinth_project_id": null,
+  "name": "Gravitation-Suite-Neo",
+  "repo_url": "https://github.com/GTNewHorizons/Gravitation-Suite-Neo",
+  "side": "BOTH"
+}

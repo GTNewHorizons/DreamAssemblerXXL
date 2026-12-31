@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from pydantic import StrictStr
+
 from daxxl.defs import Side
 from daxxl.models.base import GTNHBaseModel
 
@@ -10,8 +12,11 @@ if TYPE_CHECKING:
 
 
 class ModVersionInfo(GTNHBaseModel):
-    version: str
+    version: StrictStr
     side: Side | None = None
+
+    class Config(GTNHBaseModel.Config):
+        extra = "forbid"
 
     @classmethod
     def create(cls, version: str | None = None, mod: GTNHModInfo | None = None, side: Side | None = None) -> ModVersionInfo:

@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/Catwalks-2",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "Explicit Permission",
+  "modrinth_project_id": null,
+  "name": "Catwalks-2",
+  "repo_url": "https://github.com/GTNewHorizons/Catwalks-2",
+  "side": "BOTH"
+}

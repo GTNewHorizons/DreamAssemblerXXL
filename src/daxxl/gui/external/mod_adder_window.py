@@ -15,6 +15,7 @@ from daxxl.gui.lib.button import CustomButton
 from daxxl.gui.lib.radio_choice import RadioChoice
 from daxxl.gui.lib.text_entry import TextEntry
 from daxxl.models import versionable
+from daxxl.models.artifact import CurseForgeOrigin, ExternalOrigin
 from daxxl.models.gtnh_version import CurseFile, GTNHVersion
 from daxxl.models.mod_info import GTNHModInfo
 
@@ -124,7 +125,8 @@ class ModAdderWindow(LabelFrame, TtkLabelFrame):
         context: AppContext = await self.get_context_callback()
 
         # mod exists because the name is from the available mods in the assets.
-        src = 1 if context.assets.get_mod(self.mod_name).source == ModSource.curse else 2  # type: ignore
+        mod = context.assets.get_mod(self.mod_name)  # type: ignore
+        src = 1 if mod.curseforge_project_id or mod.source == ModSource.curse else 2
         self.mod_choice.set(src)
 
     def check_inputs(self) -> dict[str, bool]:
@@ -263,6 +265,25 @@ class ModAdderWindow(LabelFrame, TtkLabelFrame):
         _license: str = self.license.get()
         project_url: str = self.project_url.get()
         project_id: str = self.project_id.get()
+        v2 = context.asset_service.store.schema()["schema_version"] == 2
+        cf_id = None
+        if v2:
+            if curse_src:
+                try:
+                    cf_id = int(project_id)
+                    if not mod_version.curse_file:
+                        raise ValueError("A file ID is required")
+                    mod_version.origin = CurseForgeOrigin(
+                        project_id=cf_id,
+                        file_id=int(mod_version.curse_file.file_no),
+                        download_url=download_url,
+                        browser_download_url=browser_url,
+                    )
+                except ValueError as error:
+                    showerror("Invalid CurseForge reference", str(error))
+                    return
+            else:
+                mod_version.origin = ExternalOrigin(download_url=download_url, browser_download_url=browser_url)
 
         mod: GTNHModInfo = GTNHModInfo(
             latest_version=version,
@@ -278,13 +299,24 @@ class ModAdderWindow(LabelFrame, TtkLabelFrame):
             slug=None,
             versions=[mod_version],
         )
-        # adding mod
+        if v2:
+            mod.auto_update = None
+            mod.curseforge_project_id = cf_id
+            mod.legacy_section = "external_mods"
         if self.add_mod:
-            context.assets.add_mod(mod)
-
-        # adding version
+            try:
+                context.asset_service.add_mod(mod)
+            except ValueError as error:
+                showerror("Error while adding the mod", str(error))
+                return
         else:
             mod = context.assets.get_mod(name)
+            if v2 and mod.has_version(mod_version.version_tag):
+                showerror(
+                    "Tag already present",
+                    "Every release selecting this tag uses the same JAR. Enter a new tag for a different JAR unless the provider confirms a republication.",
+                )
+                return
 
             # if mod has already that version
             if mod.has_version(mod_version.version_tag) and not self.edit_version_mode:
@@ -299,12 +331,12 @@ class ModAdderWindow(LabelFrame, TtkLabelFrame):
             # updating latest version
             if versionable.version_is_newer(mod_version.version_tag, mod.latest_version):
                 mod.latest_version = mod_version.version_tag
-        if self.edit_version_mode:
-            mod.source = ModSource.curse if curse_src else ModSource.other
-            if mod.source == ModSource.curse:
-                mod.project_id = project_id
-        context.assets.update_mod(mod)
-        context.asset_service.save_assets()
+            if self.edit_version_mode:
+                mod.source = ModSource.curse if curse_src else ModSource.other
+                if mod.source == ModSource.curse:
+                    mod.project_id = project_id
+            context.assets.update_mod(mod)
+            context.asset_service.save_assets()
 
         if self.add_mod_version:
             showinfo(
@@ -412,16 +444,14 @@ class ModAdderWindow(LabelFrame, TtkLabelFrame):
             return
         self.name.set(mod.name)
         self.license.set(mod.license)  # type: ignore
-        source = Sources.CURSEFORGE.value if mod.source == ModSource.curse else Sources.OTHERS.value
+        source = Sources.CURSEFORGE.value if mod.curseforge_project_id or mod.source == ModSource.curse else Sources.OTHERS.value
         self.mod_choice.set(source)
         self.project_url.set(mod.external_url)  # type: ignore
-        print(mod.project_id)
-        project_id = "" if mod.project_id is None else mod.project_id
-        self.project_id.set(project_id)
+        self.project_id.set(str(mod.curseforge_project_id or mod.project_id or ""))
 
         if version is None:
             return
 
         self.version.set(version.version_tag)
-        self.download_url.set(version.download_url)  # type: ignore
-        self.browser_url.set(version.browser_download_url)  # type: ignore
+        self.download_url.set(version.jar_url or "")
+        self.browser_url.set(version.jar_page or "")

@@ -1,0 +1,15 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/ThaumicMachina",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "external_url": "https://www.minecraftforum.net/forums/mapping-and-modding-java-edition/minecraft-mods/wip-mods/2200956-wip-1-7-10-open-beta-thaumcraft-4-2-addon-thaumic",
+  "legacy_section": "github_mods",
+  "license": "GNU Lesser General Public License v3.0",
+  "modrinth_project_id": null,
+  "name": "ThaumicMachina",
+  "repo_url": "https://github.com/GTNewHorizons/ThaumicMachina",
+  "side": "BOTH"
+}

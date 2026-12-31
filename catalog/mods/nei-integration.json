@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/NEI-Integration",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "Original code licensed under the MIT License, GTNH modifications licensed under the GNU Lesser General Public License v3.0.",
+  "modrinth_project_id": null,
+  "name": "NEI-Integration",
+  "repo_url": "https://github.com/GTNewHorizons/NEI-Integration",
+  "side": "BOTH"
+}

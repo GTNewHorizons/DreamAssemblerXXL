@@ -4,10 +4,9 @@ import io
 import json
 import re
 import shlex
-from collections.abc import Awaitable
+from functools import cached_property
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from typing import Any
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile, ZipInfo
 
 from colorama import Fore
@@ -21,7 +20,7 @@ from daxxl.models.gtnh_config import GTNHConfig
 from daxxl.models.gtnh_release import GTNHRelease
 from daxxl.models.gtnh_version import GTNHVersion
 from daxxl.models.mod_info import GTNHModInfo
-from daxxl.utils import normalize_archive_entry_permissions, normalize_archive_permissions
+from daxxl.utils import normalize_archive_entry_permissions, normalize_archive_permissions, wait_for_file_io
 
 log = get_logger("technic process")
 
@@ -88,16 +87,6 @@ def _build_mod_zip(source: Path, destination: Path) -> None:
             normalize_archive_entry_permissions(entry)
 
 
-async def _wait_for_zip_io(operation: Awaitable[Any]) -> Any:
-    """Keep ZIP handles and temporary files alive until workers finish, even on cancellation."""
-    task = asyncio.ensure_future(operation)
-    try:
-        return await asyncio.shield(task)
-    except asyncio.CancelledError:
-        await asyncio.gather(task, return_exceptions=True)
-        raise
-
-
 class TechnicAssembler(GenericAssembler):
     """Assemble the packages to upload for a Technic release."""
 
@@ -118,7 +107,21 @@ class TechnicAssembler(GenericAssembler):
             versions[slug] = technify(tag)
         return versions
 
-    def _previous_release(self) -> GTNHRelease | None:
+    def get_publication_requirements(self) -> tuple[dict[str, str], dict[str, str]]:
+        versions = self.get_package_versions(Side.CLIENT)
+        hashes = {}
+        missing = []
+        for mod, version in self.get_mods(Side.CLIENT):
+            if version.sha256 is None:
+                missing.append(f"{mod.name} {version.version_tag}")
+            else:
+                hashes[technify(mod.name)] = version.sha256
+        if missing:
+            raise ValueError("Prepare the Technic update ZIP to verify the selected JARs first:\n- " + "\n- ".join(missing))
+        return versions, hashes
+
+    @cached_property
+    def previous_release(self) -> GTNHRelease | None:
         if self.release.last_version is None:
             return None
         previous = self.context.release_service.get_release(self.release.last_version)
@@ -134,7 +137,7 @@ class TechnicAssembler(GenericAssembler):
                 batch = mods[start : start + 4]
                 paths = [Path(staging_dir) / f"{index}.zip" for index in range(len(batch))]
                 sources = [get_asset_version_cache_location(mod, version) for mod, version in batch]
-                results = await _wait_for_zip_io(
+                results = await wait_for_file_io(
                     asyncio.gather(
                         *(asyncio.to_thread(_build_mod_zip, source, path) for source, path in zip(sources, paths)),
                         return_exceptions=True,
@@ -145,7 +148,7 @@ class TechnicAssembler(GenericAssembler):
                         raise result
                 for (mod, version), path in zip(batch, paths):
                     name = _package_path(mod.name, version.version_tag)
-                    await _wait_for_zip_io(asyncio.to_thread(archive.write, path, arcname=name, compress_type=ZIP_STORED))
+                    await wait_for_file_io(asyncio.to_thread(archive.write, path, arcname=name, compress_type=ZIP_STORED))
                     path.unlink()
                     if self.task_progress_callback is not None:
                         self.task_progress_callback(self.delta_progress, f"adding mod {mod.name} : version {version.version_tag} to the archive")
@@ -162,7 +165,7 @@ class TechnicAssembler(GenericAssembler):
 
             # technic wants the config as a single nested zip rather than as loose files in the archive
             with ZipFile(temp_zip_path, "w", compression=ZIP_DEFLATED) as temp_zip:
-                await self._add_config_files(side, config_file, temp_zip)
+                await self._add_config_files(Side.CLIENT_JAVA9, config_file, temp_zip)
 
                 # adding the locales
                 await self.add_localisation_files(temp_zip)
@@ -172,7 +175,7 @@ class TechnicAssembler(GenericAssembler):
                 await normalize_archive_permissions(temp_zip)
 
             # writing the config zip in the technic archive
-            await _wait_for_zip_io(asyncio.to_thread(archive.write, temp_zip_path, arcname=name, compress_type=ZIP_STORED))
+            await wait_for_file_io(asyncio.to_thread(archive.write, temp_zip_path, arcname=name, compress_type=ZIP_STORED))
 
     async def load_lwjgl3ify_version_json(self) -> bytes:
         selected = next(((mod, version) for mod, version in self.get_mods(Side.CLIENT) if mod.name == "lwjgl3ify"), None)
@@ -203,7 +206,7 @@ class TechnicAssembler(GenericAssembler):
         if side != Side.CLIENT:
             raise ValueError(f"Only valid side is {Side.CLIENT}, got {side}")
         selection = self.get_package_versions(side)
-        previous = self._previous_release()
+        previous = self.previous_release
         previous_versions = {}
         if previous is not None:
             valid_sides = Side.CLIENT_JAVA9.valid_mod_sides()
@@ -218,7 +221,7 @@ class TechnicAssembler(GenericAssembler):
         java_version = java_args_version(self.release.version, hashlib.md5(java_args, usedforsecurity=False).hexdigest())
         steps = len(mods) + 1  # JVM argument package
         if config_changed:
-            steps += self.get_amount_of_files_in_config(side) + self.get_amount_of_files_in_locales() + (self.changelog_path is not None)
+            steps += self.get_amount_of_files_in_config(Side.CLIENT_JAVA9) + self.get_amount_of_files_in_locales() + (self.changelog_path is not None)
         self.delta_progress = 100 / steps
 
         path = self.get_archive_path(side)

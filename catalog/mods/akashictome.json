@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/AkashicTome",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "All Rights Reserved (fallback)",
+  "modrinth_project_id": null,
+  "name": "AkashicTome",
+  "repo_url": "https://github.com/GTNewHorizons/AkashicTome",
+  "side": "BOTH"
+}

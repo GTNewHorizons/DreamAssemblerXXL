@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/BuildCraft",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "Mod licensed under the Minecraft Mod Public License v1.0.1, BuildCraft API licensed under the MIT License (https://github.com/GTNewHorizons/BuildCraft).",
+  "modrinth_project_id": null,
+  "name": "BuildCraft",
+  "repo_url": "https://github.com/GTNewHorizons/BuildCraft",
+  "side": "BOTH"
+}

@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/EnderZoo",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "CC0-1.0",
+  "modrinth_project_id": null,
+  "name": "EnderZoo",
+  "repo_url": "https://github.com/GTNewHorizons/EnderZoo",
+  "side": "BOTH"
+}

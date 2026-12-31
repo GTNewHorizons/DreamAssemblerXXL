@@ -1,0 +1,11 @@
+{
+  "auto_update": null,
+  "curseforge_project_id": 665627,
+  "expected_mirror_platforms": [],
+  "external_url": "https://www.curseforge.com/minecraft/mc-mods/fplib",
+  "legacy_section": "external_mods",
+  "license": "GNU",
+  "modrinth_project_id": null,
+  "name": "FalsepatternLib",
+  "side": "BOTH"
+}

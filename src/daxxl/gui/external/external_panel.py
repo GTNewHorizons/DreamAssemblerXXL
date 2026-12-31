@@ -280,8 +280,14 @@ class ExternalPanel(LabelFrame, TtkLabelFrame):
         index: int = self.listbox.get()
         mod_name: str = self.listbox.get_value_at_index(index)
         context: AppContext = await self.get_context_callback()
+        try:
+            if not await context.asset_service.delete_mod(mod_name):
+                return
+        except (OSError, ValueError) as error:
+            showerror("Cannot delete mod", str(error))
+            return
         self.listbox.delete_value_at_index(index)
-        await context.asset_service.delete_mod(mod_name)
+        self.delete_mod_from_memory(mod_name)
 
     async def add_new_version(self) -> None:
         """

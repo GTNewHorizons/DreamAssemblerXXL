@@ -1,0 +1,12 @@
+{
+  "auto_update": null,
+  "curseforge_project_id": 69118,
+  "expected_mirror_platforms": [],
+  "external_url": "https://www.curseforge.com/minecraft/mc-mods/morpheus",
+  "legacy_section": "external_mods",
+  "license": "ARR",
+  "modrinth_project_id": null,
+  "name": "Morpheus",
+  "repo_url": "https://github.com/Quetzi/Morpheus",
+  "side": "SERVER"
+}

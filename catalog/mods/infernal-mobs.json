@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/Infernal-Mobs",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "Custom License, Non-Commercial clause for modpacks.",
+  "modrinth_project_id": null,
+  "name": "Infernal-Mobs",
+  "repo_url": "https://github.com/GTNewHorizons/Infernal-Mobs",
+  "side": "BOTH"
+}

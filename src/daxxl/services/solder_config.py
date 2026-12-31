@@ -1,6 +1,7 @@
 import json
 import os
 from pathlib import Path
+from typing import Any
 
 from daxxl.defs import ROOT_DIR
 
@@ -22,3 +23,16 @@ def load_solder_config(path: Path = ROOT_DIR / "solder.json") -> dict[str, str]:
     if not isinstance(data, dict) or not data.keys() <= allowed_fields or any(not isinstance(value, str) for value in data.values()):
         raise ValueError(f"Invalid Solder configuration {path}. Expected a JSON object with string fields: {', '.join(sorted(allowed_fields))}.")
     return defaults | {key: value.strip() for key, value in data.items()}
+
+
+def solder_build_options(settings: dict[str, str]) -> dict[str, Any]:
+    options: dict[str, Any] = {key: settings[key] for key in ("minecraft", "forge", "min_java", "java_runtime") if settings.get(key)}
+    for key in ("min_memory", "requests_per_minute"):
+        if value := settings.get(key):
+            try:
+                options[key] = int(value)
+                if options[key] <= 0:
+                    raise ValueError
+            except ValueError:
+                raise ValueError(f"{key} in solder.json must be a positive integer.") from None
+    return options

@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/Steve-s-Factory-Manager",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "MIT License - granted permissions by mod author to anyone that has access to the source code: https://twitter.com/Steves_Carts/status/795197105849729024",
+  "modrinth_project_id": null,
+  "name": "Steve-s-Factory-Manager",
+  "repo_url": "https://github.com/GTNewHorizons/Steve-s-Factory-Manager",
+  "side": "BOTH"
+}

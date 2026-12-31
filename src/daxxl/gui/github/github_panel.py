@@ -324,15 +324,15 @@ class GithubPanel(LabelFrame, TtkLabelFrame):
 
         context: AppContext = await self.get_context_callback()
         try:
-            await context.asset_service.add_github_mod(repo_name)
-            context.asset_service.save_assets()
-            repo = await context.gh_client.get_latest_github_release(repo_name)
-            assert repo
-            version = repo.tag_name
-            self.add_mod_to_memory(repo_name, version)
+            mod = await context.asset_service.add_github_mod(repo_name)
+            if mod is None:
+                showwarning("Repository already in the assets", f"{repo_name} is already in the assets.")
+                return
+            if mod.has_version(mod.latest_version):
+                self.add_mod_to_memory(mod.name, mod.latest_version)
 
             if name_override is None:  # no need to readd the mod if this is called by refresh_repo
-                repo_list += [repo_name]
+                repo_list += [mod.name]
                 self.listbox.set_values(sorted(repo_list))
 
                 # not showing the info if this is called by refresh_mod
@@ -341,11 +341,13 @@ class GithubPanel(LabelFrame, TtkLabelFrame):
         except RepoNotFoundException:
             showerror(
                 "Error while adding the repository",
-                f"{repo_name} is not a valid NH repository. A couple things to check:"
+                f"{repo_name} is not a valid repository. A couple things to check:"
                 "\n- Did you used the repository's url instead of its name?"
                 "\n- Did you spelled it correctly?"
                 "\n- Did you registered your token in DreamAssemblerXXL in case of a private repo?",
             )
+        except ValueError as error:
+            showerror("Error while adding the repository", str(error))
 
     async def delete_repo(self, verbose: bool = True) -> None:
         """
@@ -361,13 +363,19 @@ class GithubPanel(LabelFrame, TtkLabelFrame):
             showerror("No repository name selected.", "Please select a repository before trying to edit it.")
             return
 
+        try:
+            if not await context.asset_service.delete_mod(repo_name):
+                return
+        except (OSError, ValueError) as error:
+            showerror("Cannot delete repository", str(error))
+            return
         repo_list: list[str] = sorted([name for name in self.listbox.get_values() if name != repo_name])
         self.listbox.set_values(repo_list)
         self.reset_mod_info_callback()
 
         self.delete_mod_from_memory(repo_name)
 
-        if await context.asset_service.delete_mod(repo_name) and verbose:
+        if verbose:
             showinfo("Repository successfully deleted", f"{repo_name} has been successfully deleted from assets.")
 
     async def refresh_repo(self) -> None:
@@ -383,7 +391,9 @@ class GithubPanel(LabelFrame, TtkLabelFrame):
             return
 
         context: AppContext = await self.get_context_callback()
-        await context.asset_service.regen_github_repo_asset(repo_name)
+        if not await context.asset_service.regen_github_repo_asset(repo_name):
+            showwarning("Repository not refreshed", f"No versions found for {repo_name}; existing history kept.")
+            return
         await self.on_listbox_click()
         showinfo("Repository refreshed successfully", f"{repo_name} has been refreshed successfully!")
 
@@ -408,5 +418,8 @@ class GithubPanel(LabelFrame, TtkLabelFrame):
         self.reset_current_task_progress_bar()
 
         context: AppContext = await self.get_context_callback()
-        await context.asset_service.regen_github_assets(callback=self._update_callback)
+        skipped = await context.asset_service.regen_github_assets(callback=self._update_callback)
+        if skipped:
+            showwarning("Some repositories were not refreshed", f"No versions found; existing histories kept for:\n{', '.join(skipped)}")
+            return
         showinfo("Github assets had been updated successfully", "All the github assets had been updated successfully!")

@@ -1,0 +1,14 @@
+{
+  "auto_update": {
+    "repo": "GTNewHorizons/Nodal-Mechanics",
+    "type": "github"
+  },
+  "curseforge_project_id": null,
+  "expected_mirror_platforms": [],
+  "legacy_section": "github_mods",
+  "license": "Custom License, code must be open source, no derivative license specified.",
+  "modrinth_project_id": null,
+  "name": "Nodal-Mechanics",
+  "repo_url": "https://github.com/GTNewHorizons/Nodal-Mechanics",
+  "side": "BOTH"
+}
