@@ -1,6 +1,6 @@
 # GT New Horizons Mod Pack
 
-Version daily is out 2026-12-31
+Version daily is out 2027-01-01
 
 ## What is GT New Horizons?
 
@@ -267,7 +267,7 @@ Downloads can be found at https://www.gtnewhorizons.com/downloads/ - do not try 
 | [AlchemyGrate](https://github.com/GTNewHorizons/AlchemyGrate) | 1.4.3-GTNH |
 | [Amazing-Trophies](https://github.com/GTNewHorizons/Amazing-Trophies) | 1.5.1 |
 | [amunra](https://github.com/GTNewHorizons/amunra) | 0.9.4 |
-| [Angelica](https://github.com/GTNewHorizons/Angelica) | 2.3.0 |
+| [Angelica](https://github.com/GTNewHorizons/Angelica) | 2.3.1 |
 | [AngerMod](https://github.com/GTNewHorizons/AngerMod) | 1.1.0 |
 | [AppleCore](https://github.com/GTNewHorizons/AppleCore) | 3.4.0 |
 | [Applied-Energistics-2-NH](https://github.com/GTNewHorizons/Applied-Energistics-2-NH) | 1.0.41 |
@@ -360,7 +360,7 @@ Downloads can be found at https://www.gtnewhorizons.com/downloads/ - do not try 
 | [Gravitation-Suite-Neo](https://github.com/GTNewHorizons/Gravitation-Suite-Neo) | 1.4.2 |
 | [Gravitation-Suite-old](https://forum.industrial-craft.net/thread/6915-ic2-exp-1-7-10-gravitation-suite-v2-0-3/) | 2.0.3 |
 | [GregoryTweaksForCrafting](https://github.com/GTNewHorizons/GregoryTweaksForCrafting) | 1.1.0 |
-| [GT5-Unofficial](https://github.com/GTNewHorizons/GT5-Unofficial) | 5.09.55.120 |
+| [GT5-Unofficial](https://github.com/GTNewHorizons/GT5-Unofficial) | 5.09.55.121 |
 | [GTNH-Credits](https://github.com/GTNewHorizons/GTNH-Credits) | 1.5.0 |
 | [GTNH-TC-Wands](https://github.com/GTNewHorizons/GTNH-TC-Wands) | 1.5.2 |
 | [GTNHExtLib](https://github.com/GTNewHorizons/GTNHExtLib) | 1.1.3 |
@@ -415,7 +415,7 @@ Downloads can be found at https://www.gtnewhorizons.com/downloads/ - do not try 
 | [Nei-Recipe-Panels](https://github.com/GTNewHorizons/Nei-Recipe-Panels) | 1.0.4 |
 | [neiaddons](https://github.com/GTNewHorizons/neiaddons) | 1.19.2 |
 | [NetherPortalFix](https://github.com/GTNewHorizons/NetherPortalFix) | 1.5.0 |
-| [NewHorizonsCoreMod](https://github.com/GTNewHorizons/NewHorizonsCoreMod) | 2.10.35 |
+| [NewHorizonsCoreMod](https://github.com/GTNewHorizons/NewHorizonsCoreMod) | 2.10.37 |
 | [Nodal-Mechanics](https://github.com/GTNewHorizons/Nodal-Mechanics) | 1.4.1-GTNH |
 | [NoHotbarNeeded](https://github.com/GTNewHorizons/NoHotbarNeeded) | 0.1.0 |
 | [NotEnoughItems](https://github.com/GTNewHorizons/NotEnoughItems) | 2.9.45-GTNH |
@@ -435,7 +435,7 @@ Downloads can be found at https://www.gtnewhorizons.com/downloads/ - do not try 
 | [PlanNH](https://github.com/GTNewHorizons/PlanNH) | 0.5.0 |
 | [Postea](https://github.com/GTNewHorizons/Postea) | 1.4.0 |
 | [ProjectBlue](https://github.com/GTNewHorizons/ProjectBlue) | 1.3.4-GTNH |
-| [ProjectRed](https://github.com/GTNewHorizons/ProjectRed) | 4.13.7-GTNH |
+| [ProjectRed](https://github.com/GTNewHorizons/ProjectRed) | 4.13.8-GTNH |
 | [Railcraft](https://github.com/GTNewHorizons/Railcraft) | 9.18.4 |
 | [Random-Things](https://github.com/GTNewHorizons/Random-Things) | 2.8.4 |
 | [RandomBoubles](https://github.com/GTNewHorizons/RandomBoubles) | 1.2.0 |
@@ -489,7 +489,7 @@ Downloads can be found at https://www.gtnewhorizons.com/downloads/ - do not try 
 | [UniLib](https://legacy.curseforge.com/minecraft/mc-mods/unilib) | 1.2.1 |
 | [UniMixins](https://github.com/LegacyModdingMC/UniMixins) | 0.3.1 |
 | [Universal-Singularities](https://github.com/GTNewHorizons/Universal-Singularities) | 8.16.0 |
-| [VendingMachine](https://github.com/GTNewHorizons/VendingMachine) | 1.0.2 |
+| [VendingMachine](https://github.com/GTNewHorizons/VendingMachine) | 1.0.3 |
 | [VillageNames](https://github.com/GTNewHorizons/VillageNames) | 4.6.2-GTNH |
 | [VisualProspecting](https://github.com/GTNewHorizons/VisualProspecting) | 1.6.2 |
 | [waila](https://github.com/GTNewHorizons/waila) | 1.20.5 |

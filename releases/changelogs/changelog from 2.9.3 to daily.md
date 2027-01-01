@@ -58,11 +58,22 @@
 ## What's Changed:
 >* Patch trophies looking broken on texture packs by @Connor-Colenso in https://github.com/GTNewHorizons/Amazing-Trophies/pull/33 (1.5.1)
 
-# Updated - Angelica - 2.2.53 --> 2.3.0
+# Updated - Angelica - 2.2.53 --> 2.3.1
 Mod is client-side only.
-**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.53...2.3.0
+**Full Changelog**: https://github.com/GTNewHorizons/Angelica/compare/2.2.53...2.3.1
 
 ## What's Changed:
+>* Skip the block light workaround on ChunkAPI 0.8.5 and newer by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2484 (2.3.1)
+>* Store only the copied block volume in WorldSlice by @brandyyn in https://github.com/GTNewHorizons/Angelica/pull/2490 (2.3.1)
+>* Light adjustment by @Armisael5 in https://github.com/GTNewHorizons/Angelica/pull/2499 (2.3.1)
+>* Show block properties in the F3 menu by @Armisael5 in https://github.com/GTNewHorizons/Angelica/pull/2498 (2.3.1)
+>* Look up terrain sprites in a grid instead of a quadtree by @brandyyn in https://github.com/GTNewHorizons/Angelica/pull/2489 (2.3.1)
+>* Fix entity and TESR batching with DragonAPI by @brandyyn in https://github.com/GTNewHorizons/Angelica/pull/2485 (2.3.1)
+>* Fix animated PBR textures without their own .mcmeta being dropped by @Summxx in https://github.com/GTNewHorizons/Angelica/pull/2456 (2.3.1)
+>* Skip the read lock for VAO and sampler lookups with SDL GPU by @brandyyn in https://github.com/GTNewHorizons/Angelica/pull/2491 (2.3.1)
+>* Fix Psychedelicraft effects with SDL GPU by @brandyyn in https://github.com/GTNewHorizons/Angelica/pull/2500 (2.3.1)
+>* Mesh Forge fluids off-thread by @brandyyn in https://github.com/GTNewHorizons/Angelica/pull/2502 (2.3.1)
+>* Shader pack and SDL GPU fixes, effects over shader packs by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2510 (2.3.1)
 >* Fix shader packs with compute effects freezing the game with SDL GPU by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2476 (2.3.0)
 >* Compile shader packs during the loading screen and reduce freezes with them by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2478 (2.3.0)
 >* Fix log spam with VSync enabled by @mitchej123 in https://github.com/GTNewHorizons/Angelica/pull/2479 (2.3.0)
@@ -946,10 +957,12 @@ Mod is client-side only.
 >* fix(mixins): use ModifyExpressionValue for fullbright gamma by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/23 (1.1.0)
 >* fix(camera): Disable movement if game is paused by @Caedis in https://github.com/GTNewHorizons/Freecam/pull/24 (1.1.0)
 
-# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.120
-**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.120
+# Updated - GT5-Unofficial - 5.09.54.279 --> 5.09.55.121
+**Full Changelog**: https://github.com/GTNewHorizons/GT5-Unofficial/compare/5.09.54.279...5.09.55.121
 
 ## What's Changed:
+>* Tidy up long distance pipeline targets by @Connor-Colenso in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9241 (5.09.55.121)
+>* stone plate cutting recipes by @LazyFlesh in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9292 (5.09.55.121)
 >* fix qft render and shape by @MLGfruitshoot in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9029 (5.09.55.120)
 >* Fix Manual Transformer constantly playing the shutdown sound by @Kyium in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9376 (5.09.55.120)
 >* Fix IsaMill accepting only the first ore variant by @kuba6000 in https://github.com/GTNewHorizons/GT5-Unofficial/pull/9221 (5.09.55.119)
@@ -1949,10 +1962,11 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 ## What's Changed:
 >* Add image of BlayTheNinth giving permission to continue development by @koolkrafter5 in https://github.com/GTNewHorizons/NetherPortalFix/pull/2 (1.5.0)
 
-# Updated - NewHorizonsCoreMod - 2.9.108 --> 2.10.35
-**Full Changelog**: https://github.com/GTNewHorizons/NewHorizonsCoreMod/compare/2.9.108...2.10.35
+# Updated - NewHorizonsCoreMod - 2.9.108 --> 2.10.37
+**Full Changelog**: https://github.com/GTNewHorizons/NewHorizonsCoreMod/compare/2.9.108...2.10.37
 
 ## What's Changed:
+>* add circuit to efr slab recipes by @LazyFlesh in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2107 (2.10.37)
 >* Added lemonade, gooseberry, and banana juice recipes to the extractor by @SSM121 in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2105 (2.10.35)
 >* Add recipes for the Bounce and Flurry music discs by @shironakoushi in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2104 (2.10.34)
 >* Remove the Shadow Ore furnace recipe by @mgomezch in https://github.com/GTNewHorizons/NewHorizonsCoreMod/pull/2102 (2.10.33)
@@ -2311,10 +2325,11 @@ Mod is client-side only.
 >* fix world client leaks in ControlPanelRenderer by @Alexdoru in https://github.com/GTNewHorizons/ProjectBlue/pull/11 (1.3.1-GTNH)
 >* Fix control panel labels: second line drawn inside the control by @micvog in https://github.com/GTNewHorizons/ProjectBlue/pull/10 (1.3.0-GTNH)
 
-# Updated - ProjectRed - 4.12.53-GTNH --> 4.13.7-GTNH
-**Full Changelog**: https://github.com/GTNewHorizons/ProjectRed/compare/4.12.53-GTNH...4.13.7-GTNH
+# Updated - ProjectRed - 4.12.53-GTNH --> 4.13.8-GTNH
+**Full Changelog**: https://github.com/GTNewHorizons/ProjectRed/compare/4.12.53-GTNH...4.13.8-GTNH
 
 ## What's Changed:
+>* Tidy up gate, pipe and chip packets by @Connor-Colenso in https://github.com/GTNewHorizons/ProjectRed/pull/120 (4.13.8-GTNH)
 >* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/ProjectRed/pull/119 (4.13.7-GTNH)
 >* Improve Filtered Importer inventory handling by @Worive in https://github.com/GTNewHorizons/ProjectRed/pull/121 (4.13.7-GTNH)
 >* Improve Block Placer stack handling by @Worive in https://github.com/GTNewHorizons/ProjectRed/pull/122 (4.13.7-GTNH)
@@ -2713,10 +2728,11 @@ Mod is client-side only.
 ## What's Changed:
 >* Add inverted singularity by @FourIsTheNumber in https://github.com/GTNewHorizons/Universal-Singularities/pull/21 (8.16.0)
 
-# Updated - VendingMachine - 0.4.107 --> 1.0.2
-**Full Changelog**: https://github.com/GTNewHorizons/VendingMachine/compare/0.4.107...1.0.2
+# Updated - VendingMachine - 0.4.107 --> 1.0.3
+**Full Changelog**: https://github.com/GTNewHorizons/VendingMachine/compare/0.4.107...1.0.3
 
 ## What's Changed:
+>* Tidy up machine messages by @Connor-Colenso in https://github.com/GTNewHorizons/VendingMachine/pull/190 (1.0.3)
 >* Update readme by @cubefury in https://github.com/GTNewHorizons/VendingMachine/pull/192 (1.0.2)
 >* Add Label Test Workflow by @UltraProdigy in https://github.com/GTNewHorizons/VendingMachine/pull/189 (1.0.1)
 >* Tidy up uplink hatch by @Connor-Colenso in https://github.com/GTNewHorizons/VendingMachine/pull/191 (1.0.1)
@@ -2999,4 +3015,4 @@ DreamAssemblerXXL wasn't able to find the changelog related to this update. It i
 >* Fix TTRenderStack by @evgengoldwar in https://github.com/GTNewHorizons/waila/pull/75 (1.20.0)
 
 # Credits
-Special thanks to @0hwx, @2ndDerivative, @abdelhadi703, @abel1502, @ABKQPO, @Ableytner, @ah-OOG-ah, @AlbusSparrow, @AlexDaichendt, @Alexdoru, @Algent, @alppp, @Angry3vilbot, @AnrDaemon, @AnsonYeung, @Antaresque, @ArkanLabsTeam, @Armisael5, @AsgerJon, @asiekierka, @Aspy1, @AuroraAeon, @Auynonymous, @AyaSapphire, @Azusfin, @barsikus007, @basdxz, @BoringDolphin312, @boubou19, @Brandonbr1, @Brownshome, @C0bra5, @Caedis, @Caleb-T-Owens, @Cardinalstars, @Charsy89, @Chitak985, @chrombread, @combusterf, @Connor-Colenso, @CPFe1, @cubefury, @czqwq, @Dalphus, @danyadev, @DarkShadow44, @daxsc, @dfddgge, @Discreater, @DreamYao520, @DrParadox7, @dvdmandt, @DylanTaylor1, @Eclipse-Sol, @Eldrinn-Elantey, @Elios5014, @EnderNon, @erialsan, @EthanGraber, @evgengoldwar, @fehling135, @felixfour, @fengluo2, @fluffle, @FourIsTheNumber, @foxwhite25, @freemanovec, @FYWinds, @GDCloudstrike, @Georggi, @github-actions[bot], @glacialvitality, @Glease, @glektarssza, @glowredman, @gorbit99, @Graymare, @GreatBrandon, @grimly, @ham-corp, @HaraldKorneliussen, @HeaoYe, @HFPTetraUro, @hinyb, @HistyFisty, @hussain-najeb, @hxync, @HyperKrille, @Indemnity83, @iocmet, @JackOfNoneTrades, @Jakfut, @JL2210, @jspkoimettre, @jude123412, @june-dev-username, @JustRomanBZK, @K44tz, @KAMKEEL, @kevku, @Kikismine, @Kogepan229, @koolkrafter5, @kuba6000, @kurrycat2004, @Kyium, @KyleAvalani, @Kynake, @label-sync-bot-gtnh[bot], @LazyFlesh, @leagris, @LightInTheFire, @loenaaaa, @lolmat13, @LooseEthics, @lstringslunar, @Luca-Guettinger, @luoyangyuli2001, @lynxx131, @m4a1j9, @Majora320, @MalTeeez, @MarkinoTeck, @MarloGr, @Maselkov, @mattiasploesch-cpu, @mcmlevi, @merlish, @mgomezch, @micvog, @MisterSzled, @mitchej123, @MLGfruitshoot, @Moraquui, @mosesyu1028, @N0t-Brian, @NAMER3334, @NeutronSelector, @nh-labelbot[bot], @niklasstich, @Nikolay-Sitnikov, @nimuck, @nullorator, @Nydixia233, @OneEyeMaker, @onion-evan, @OrderedSet86, @OvermindDL1, @pali6, @paulzzh, @pheonic, @Pilad, @Pilzinsel64, @PLASMAchicken, @PopovNx, @Pxx500, @querns, @RainVaporeon, @Ranzuu, @RealSilverMoon, @RecursivePineapple, @Ressed, @Riccardo-Bill, @rieverholic, @Ruling-0, @Rwqzni, @Sanduhr32, @sawyergt, @sbancuz, @serenibyss, @Sersium, @shimotsuki113, @shinyashen, @shironakoushi, @Simolater, @sivaDog, @slprime, @Spaghetti-OberNub, @SSM121, @StellarLunarr, @suichanwa, @Summxx, @sunshinekitsune, @SuperSoupr, @Tahkeh, @Taskeren, @thehoblit, @theTh1rt3en, @thewisking, @TheYoingLad, @ticarex, @tiffit, @Tntmister, @toenailsin, @tomasz-brak, @TotallyNotOndre, @UltraProdigy, @Vaneyk1973, @vcwdfca, @vermz99, @Viptunbeqwfwew, @VortexSo4, @vVvDAPPA, @wlhlm, @Worive, @Xela10001, @Yoshy2002, @Yucheng-0909, @YueLengM, @yuhan3958, @zach2039, @zaru-noodles, @ZHAY10086, @ZnxTech, @zTotto, @zyf051520, for their code contributions listed above, and to everyone else who helped, including all of our beta testers! <3
+Special thanks to @0hwx, @2ndDerivative, @abdelhadi703, @abel1502, @ABKQPO, @Ableytner, @ah-OOG-ah, @AlbusSparrow, @AlexDaichendt, @Alexdoru, @Algent, @alppp, @Angry3vilbot, @AnrDaemon, @AnsonYeung, @Antaresque, @ArkanLabsTeam, @Armisael5, @AsgerJon, @asiekierka, @Aspy1, @AuroraAeon, @Auynonymous, @AyaSapphire, @Azusfin, @barsikus007, @basdxz, @BoringDolphin312, @boubou19, @Brandonbr1, @brandyyn, @Brownshome, @C0bra5, @Caedis, @Caleb-T-Owens, @Cardinalstars, @Charsy89, @Chitak985, @chrombread, @combusterf, @Connor-Colenso, @CPFe1, @cubefury, @czqwq, @Dalphus, @danyadev, @DarkShadow44, @daxsc, @dfddgge, @Discreater, @DreamYao520, @DrParadox7, @dvdmandt, @DylanTaylor1, @Eclipse-Sol, @Eldrinn-Elantey, @Elios5014, @EnderNon, @erialsan, @EthanGraber, @evgengoldwar, @fehling135, @felixfour, @fengluo2, @fluffle, @FourIsTheNumber, @foxwhite25, @freemanovec, @FYWinds, @GDCloudstrike, @Georggi, @github-actions[bot], @glacialvitality, @Glease, @glektarssza, @glowredman, @gorbit99, @Graymare, @GreatBrandon, @grimly, @ham-corp, @HaraldKorneliussen, @HeaoYe, @HFPTetraUro, @hinyb, @HistyFisty, @hussain-najeb, @hxync, @HyperKrille, @Indemnity83, @iocmet, @JackOfNoneTrades, @Jakfut, @JL2210, @jspkoimettre, @jude123412, @june-dev-username, @JustRomanBZK, @K44tz, @KAMKEEL, @kevku, @Kikismine, @Kogepan229, @koolkrafter5, @kuba6000, @kurrycat2004, @Kyium, @KyleAvalani, @Kynake, @label-sync-bot-gtnh[bot], @LazyFlesh, @leagris, @LightInTheFire, @loenaaaa, @lolmat13, @LooseEthics, @lstringslunar, @Luca-Guettinger, @luoyangyuli2001, @lynxx131, @m4a1j9, @Majora320, @MalTeeez, @MarkinoTeck, @MarloGr, @Maselkov, @mattiasploesch-cpu, @mcmlevi, @merlish, @mgomezch, @micvog, @MisterSzled, @mitchej123, @MLGfruitshoot, @Moraquui, @mosesyu1028, @N0t-Brian, @NAMER3334, @NeutronSelector, @nh-labelbot[bot], @niklasstich, @Nikolay-Sitnikov, @nimuck, @nullorator, @Nydixia233, @OneEyeMaker, @onion-evan, @OrderedSet86, @OvermindDL1, @pali6, @paulzzh, @pheonic, @Pilad, @Pilzinsel64, @PLASMAchicken, @PopovNx, @Pxx500, @querns, @RainVaporeon, @Ranzuu, @RealSilverMoon, @RecursivePineapple, @Ressed, @Riccardo-Bill, @rieverholic, @Ruling-0, @Rwqzni, @Sanduhr32, @sawyergt, @sbancuz, @serenibyss, @Sersium, @shimotsuki113, @shinyashen, @shironakoushi, @Simolater, @sivaDog, @slprime, @Spaghetti-OberNub, @SSM121, @StellarLunarr, @suichanwa, @Summxx, @sunshinekitsune, @SuperSoupr, @Tahkeh, @Taskeren, @thehoblit, @theTh1rt3en, @thewisking, @TheYoingLad, @ticarex, @tiffit, @Tntmister, @toenailsin, @tomasz-brak, @TotallyNotOndre, @UltraProdigy, @Vaneyk1973, @vcwdfca, @vermz99, @Viptunbeqwfwew, @VortexSo4, @vVvDAPPA, @wlhlm, @Worive, @Xela10001, @Yoshy2002, @Yucheng-0909, @YueLengM, @yuhan3958, @zach2039, @zaru-noodles, @ZHAY10086, @ZnxTech, @zTotto, @zyf051520, for their code contributions listed above, and to everyone else who helped, including all of our beta testers! <3

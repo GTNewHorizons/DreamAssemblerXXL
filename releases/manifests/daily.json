@@ -1,6 +1,6 @@
 {
   "config": "2.10.0-nightly-2026-12-31",
-  "last_updated": "2026-12-31T20:49:09.284003+00:00",
+  "last_updated": "2027-01-01T11:14:43.032239+00:00",
   "last_version": "previous_daily",
   "mods": {
     "advanced-solar-panel-for-1-7-10-unofficial": {
@@ -33,7 +33,7 @@
     },
     "angelica": {
       "side": "CLIENT",
-      "version_tag": "2.3.0"
+      "version_tag": "2.3.1"
     },
     "angermod": {
       "side": "BOTH",
@@ -405,7 +405,7 @@
     },
     "gt5-unofficial": {
       "side": "BOTH",
-      "version_tag": "5.09.55.120"
+      "version_tag": "5.09.55.121"
     },
     "gtnh-credits": {
       "side": "CLIENT",
@@ -625,7 +625,7 @@
     },
     "newhorizonscoremod": {
       "side": "BOTH",
-      "version_tag": "2.10.35"
+      "version_tag": "2.10.37"
     },
     "nodal-mechanics": {
       "side": "BOTH",
@@ -705,7 +705,7 @@
     },
     "projectred": {
       "side": "BOTH",
-      "version_tag": "4.13.7-GTNH"
+      "version_tag": "4.13.8-GTNH"
     },
     "railcraft": {
       "side": "BOTH",
@@ -921,7 +921,7 @@
     },
     "vendingmachine": {
       "side": "BOTH",
-      "version_tag": "1.0.2"
+      "version_tag": "1.0.3"
     },
     "villagenames": {
       "side": "BOTH",

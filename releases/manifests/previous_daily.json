@@ -1,6 +1,6 @@
 {
-  "config": "2.10.0-nightly-2026-12-27",
-  "last_updated": "2026-12-30T10:52:50.027356+00:00",
+  "config": "2.10.0-nightly-2026-12-31",
+  "last_updated": "2026-12-31T20:49:09.284003+00:00",
   "last_version": null,
   "mods": {
     "advanced-solar-panel-for-1-7-10-unofficial": {
@@ -33,7 +33,7 @@
     },
     "angelica": {
       "side": "CLIENT",
-      "version_tag": "2.2.62"
+      "version_tag": "2.3.0"
     },
     "angermod": {
       "side": "BOTH",
@@ -45,7 +45,7 @@
     },
     "applied-energistics-2-nh": {
       "side": "BOTH",
-      "version_tag": "1.0.39"
+      "version_tag": "1.0.41"
     },
     "archaicfix": {
       "side": "BOTH",
@@ -65,7 +65,7 @@
     },
     "automagy-gtnh": {
       "side": "BOTH",
-      "version_tag": "0.30.1-GTNH"
+      "version_tag": "0.30.2-GTNH"
     },
     "avaritia": {
       "side": "BOTH",
@@ -89,7 +89,7 @@
     },
     "bdlib": {
       "side": "BOTH",
-      "version_tag": "1.12.1-GTNH"
+      "version_tag": "1.12.2-GTNH"
     },
     "beebetteratbees-gtnh": {
       "side": "CLIENT",
@@ -157,7 +157,7 @@
     },
     "botania": {
       "side": "BOTH",
-      "version_tag": "1.14.5-GTNH"
+      "version_tag": "1.14.6-GTNH"
     },
     "botanic-horizons": {
       "side": "BOTH",
@@ -169,7 +169,7 @@
     },
     "buildcraft": {
       "side": "BOTH",
-      "version_tag": "7.2.3"
+      "version_tag": "7.2.4"
     },
     "buildcraftcompat": {
       "side": "BOTH",
@@ -189,7 +189,7 @@
     },
     "chisel": {
       "side": "BOTH",
-      "version_tag": "2.18.8-GTNH"
+      "version_tag": "2.18.9-GTNH"
     },
     "chiseltones": {
       "side": "BOTH",
@@ -225,7 +225,7 @@
     },
     "controlling": {
       "side": "CLIENT",
-      "version_tag": "2.2.7"
+      "version_tag": "2.2.9"
     },
     "cookingforblockheads": {
       "side": "BOTH",
@@ -277,7 +277,7 @@
     },
     "draconic-evolution": {
       "side": "BOTH",
-      "version_tag": "1.6.6-GTNH"
+      "version_tag": "1.6.7-GTNH"
     },
     "dummycore": {
       "side": "BOTH",
@@ -297,7 +297,7 @@
     },
     "enderio": {
       "side": "BOTH",
-      "version_tag": "2.11.8"
+      "version_tag": "2.11.9"
     },
     "enderstorage": {
       "side": "BOTH",
@@ -317,7 +317,7 @@
     },
     "et-futurum-requiem": {
       "side": "BOTH",
-      "version_tag": "2.7.15-GTNH"
+      "version_tag": "2.7.19-GTNH"
     },
     "eternal-singularity": {
       "side": "BOTH",
@@ -353,7 +353,7 @@
     },
     "forestrymc": {
       "side": "BOTH",
-      "version_tag": "4.12.6"
+      "version_tag": "4.12.7"
     },
     "forgelin": {
       "side": "BOTH",
@@ -361,7 +361,7 @@
     },
     "forgemultipart": {
       "side": "BOTH",
-      "version_tag": "2.1.0"
+      "version_tag": "2.1.2"
     },
     "forgerelocation": {
       "side": "BOTH",
@@ -381,7 +381,7 @@
     },
     "galacticraft": {
       "side": "BOTH",
-      "version_tag": "3.5.11-GTNH"
+      "version_tag": "3.5.12-GTNH"
     },
     "galaxy-space-gtnh": {
       "side": "BOTH",
@@ -405,7 +405,7 @@
     },
     "gt5-unofficial": {
       "side": "BOTH",
-      "version_tag": "5.09.55.115"
+      "version_tag": "5.09.55.120"
     },
     "gtnh-credits": {
       "side": "CLIENT",
@@ -413,7 +413,7 @@
     },
     "gtnh-tc-wands": {
       "side": "BOTH",
-      "version_tag": "1.5.1"
+      "version_tag": "1.5.2"
     },
     "gtnhextlib": {
       "side": "BOTH",
@@ -421,7 +421,7 @@
     },
     "gtnhlib": {
       "side": "BOTH",
-      "version_tag": "0.12.29"
+      "version_tag": "0.12.32"
     },
     "guidenh": {
       "side": "BOTH",
@@ -429,11 +429,11 @@
     },
     "hardcore-ender-expansion": {
       "side": "BOTH",
-      "version_tag": "1.14.13-GTNH"
+      "version_tag": "1.14.16-GTNH"
     },
     "harvestcraft": {
       "side": "BOTH",
-      "version_tag": "1.4.1-GTNH"
+      "version_tag": "1.4.2-GTNH"
     },
     "healer": {
       "side": "BOTH",
@@ -445,7 +445,7 @@
     },
     "hodgepodge": {
       "side": "BOTH",
-      "version_tag": "2.8.41"
+      "version_tag": "2.8.46"
     },
     "holoinventory": {
       "side": "BOTH",
@@ -521,11 +521,11 @@
     },
     "littletiles": {
       "side": "BOTH",
-      "version_tag": "1.7.20"
+      "version_tag": "1.7.21"
     },
     "logisticspipes": {
       "side": "BOTH",
-      "version_tag": "1.6.5-GTNH"
+      "version_tag": "1.6.6-GTNH"
     },
     "lootgames": {
       "side": "BOTH",
@@ -581,7 +581,7 @@
     },
     "modularui2": {
       "side": "BOTH",
-      "version_tag": "2.4.11-1.7.10"
+      "version_tag": "2.4.12-1.7.10"
     },
     "mousetweaks": {
       "side": "CLIENT",
@@ -637,7 +637,7 @@
     },
     "notenoughitems": {
       "side": "BOTH",
-      "version_tag": "2.9.44-GTNH"
+      "version_tag": "2.9.45-GTNH"
     },
     "nuclear-control": {
       "side": "BOTH",
@@ -661,7 +661,7 @@
     },
     "opencomputers": {
       "side": "BOTH",
-      "version_tag": "1.13.10-GTNH"
+      "version_tag": "1.13.11-GTNH"
     },
     "openmodslib": {
       "side": "BOTH",
@@ -781,7 +781,7 @@
     },
     "steve-s-factory-manager": {
       "side": "BOTH",
-      "version_tag": "1.4.2-GTNH"
+      "version_tag": "1.4.3-GTNH"
     },
     "stevesaddons": {
       "side": "BOTH",
@@ -841,11 +841,11 @@
     },
     "thaumic-exploration": {
       "side": "BOTH",
-      "version_tag": "1.6.2-GTNH"
+      "version_tag": "1.6.3-GTNH"
     },
     "thaumicbases": {
       "side": "BOTH",
-      "version_tag": "1.10.2"
+      "version_tag": "1.10.3"
     },
     "thaumicboots": {
       "side": "BOTH",
@@ -857,7 +857,7 @@
     },
     "thaumicinsurgence": {
       "side": "BOTH",
-      "version_tag": "0.4.1"
+      "version_tag": "0.5.0"
     },
     "thaumicmachina": {
       "side": "BOTH",
@@ -865,7 +865,7 @@
     },
     "thaumictinkerer": {
       "side": "BOTH",
-      "version_tag": "2.13.10"
+      "version_tag": "2.13.11"
     },
     "tic-tooltips": {
       "side": "CLIENT",
@@ -933,7 +933,7 @@
     },
     "waila": {
       "side": "BOTH",
-      "version_tag": "1.20.4"
+      "version_tag": "1.20.5"
     },
     "wailaharvestability": {
       "side": "BOTH",
@@ -957,7 +957,7 @@
     },
     "wirelessredstone-cbe": {
       "side": "BOTH",
-      "version_tag": "1.8.5"
+      "version_tag": "1.8.6"
     },
     "witchery": {
       "side": "BOTH",
