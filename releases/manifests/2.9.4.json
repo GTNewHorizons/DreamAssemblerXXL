@@ -1,6 +1,6 @@
 {
   "config": "2.9.3",
-  "last_updated": "2027-01-01T23:19:44.107876+00:00",
+  "last_updated": "2027-01-02T00:57:42.731447+00:00",
   "last_version": "2.9.3",
   "mods": {
     "advanced-solar-panel-for-1-7-10-unofficial": {
@@ -69,7 +69,7 @@
     },
     "automagy-gtnh": {
       "side": "BOTH",
-      "version_tag": "0.29.9-GTNH"
+      "version_tag": "0.29.10-GTNH"
     },
     "avaritia": {
       "side": "BOTH",
@@ -93,7 +93,7 @@
     },
     "bdlib": {
       "side": "BOTH",
-      "version_tag": "1.11.2-GTNH"
+      "version_tag": "1.11.3-GTNH"
     },
     "beebetteratbees-gtnh": {
       "side": "CLIENT",
@@ -177,7 +177,7 @@
     },
     "buildcraft": {
       "side": "BOTH",
-      "version_tag": "7.1.67"
+      "version_tag": "7.1.68"
     },
     "buildcraftcompat": {
       "side": "BOTH",
@@ -281,7 +281,7 @@
     },
     "draconic-evolution": {
       "side": "BOTH",
-      "version_tag": "1.5.39-GTNH"
+      "version_tag": "1.5.40-GTNH"
     },
     "dummycore": {
       "side": "BOTH",
@@ -301,7 +301,7 @@
     },
     "enderio": {
       "side": "BOTH",
-      "version_tag": "2.10.57"
+      "version_tag": "2.10.58"
     },
     "enderstorage": {
       "side": "BOTH",
@@ -409,7 +409,7 @@
     },
     "gt5-unofficial": {
       "side": "BOTH",
-      "version_tag": "5.09.54.280"
+      "version_tag": "5.09.54.281"
     },
     "gtnh-credits": {
       "side": "CLIENT",
@@ -425,7 +425,7 @@
     },
     "gtnhlib": {
       "side": "BOTH",
-      "version_tag": "0.11.61"
+      "version_tag": "0.11.62"
     },
     "guidenh": {
       "side": "BOTH",
@@ -437,7 +437,7 @@
     },
     "harvestcraft": {
       "side": "BOTH",
-      "version_tag": "1.3.16-GTNH"
+      "version_tag": "1.3.17-GTNH"
     },
     "healer": {
       "side": "BOTH",
@@ -449,7 +449,7 @@
     },
     "hodgepodge": {
       "side": "BOTH",
-      "version_tag": "2.7.230"
+      "version_tag": "2.7.231"
     },
     "holoinventory": {
       "side": "BOTH",
@@ -461,7 +461,7 @@
     },
     "hydroenergy": {
       "side": "BOTH",
-      "version_tag": "1.4.27"
+      "version_tag": "1.4.28"
     },
     "ifu": {
       "side": "BOTH",
@@ -521,11 +521,11 @@
     },
     "littletiles": {
       "side": "BOTH",
-      "version_tag": "1.6.68"
+      "version_tag": "1.6.69"
     },
     "logisticspipes": {
       "side": "BOTH",
-      "version_tag": "1.5.40-GTNH"
+      "version_tag": "1.5.41-GTNH"
     },
     "lootgames": {
       "side": "BOTH",
@@ -581,7 +581,7 @@
     },
     "modularui2": {
       "side": "BOTH",
-      "version_tag": "2.3.100-1.7.10"
+      "version_tag": "2.3.101-1.7.10"
     },
     "mousetweaks": {
       "side": "CLIENT",
@@ -701,11 +701,11 @@
     },
     "projectblue": {
       "side": "BOTH",
-      "version_tag": "1.2.14-GTNH"
+      "version_tag": "1.2.15-GTNH"
     },
     "projectred": {
       "side": "BOTH",
-      "version_tag": "4.12.54-GTNH"
+      "version_tag": "4.12.55-GTNH"
     },
     "railcraft": {
       "side": "BOTH",
@@ -713,7 +713,7 @@
     },
     "random-things": {
       "side": "BOTH",
-      "version_tag": "2.7.15"
+      "version_tag": "2.7.16"
     },
     "randomboubles": {
       "side": "BOTH",
@@ -745,7 +745,7 @@
     },
     "schematica": {
       "side": "CLIENT",
-      "version_tag": "1.12.9-GTNH"
+      "version_tag": "1.12.10-GTNH"
     },
     "serverutilities": {
       "side": "BOTH",
@@ -773,7 +773,7 @@
     },
     "specialmobs": {
       "side": "BOTH",
-      "version_tag": "3.7.11"
+      "version_tag": "3.7.12"
     },
     "spiceoflife": {
       "side": "BOTH",
@@ -837,11 +837,11 @@
     },
     "thaumic-exploration": {
       "side": "BOTH",
-      "version_tag": "1.5.30-GTNH"
+      "version_tag": "1.5.31-GTNH"
     },
     "thaumicbases": {
       "side": "BOTH",
-      "version_tag": "1.9.24"
+      "version_tag": "1.9.25"
     },
     "thaumicboots": {
       "side": "BOTH",
@@ -897,7 +897,7 @@
     },
     "translocators": {
       "side": "BOTH",
-      "version_tag": "1.4.5"
+      "version_tag": "1.4.6"
     },
     "twilightforest": {
       "side": "BOTH",
@@ -921,7 +921,7 @@
     },
     "vendingmachine": {
       "side": "BOTH",
-      "version_tag": "0.4.108"
+      "version_tag": "0.4.109"
     },
     "villagenames": {
       "side": "BOTH",
@@ -929,7 +929,7 @@
     },
     "visualprospecting": {
       "side": "BOTH",
-      "version_tag": "1.5.42"
+      "version_tag": "1.5.43"
     },
     "waila": {
       "side": "BOTH",
